@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/11/28 09:15:09",
+  "last_synced_at": "2026/11/28 10:16:41",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -40,18 +40,18 @@
         "latest_round": "10:00 轮",
         "violations": 0,
         "order_alerts": 0,
-        "balance": 1813.38,
+        "balance": 1487,
         "balance_threshold": 1000,
         "rfq_quota": 5,
         "rfq_expire": "2026-11-30",
-        "rfq_used_detail": "本月已用 9 条（按业务员：Celin Wang 4 条、Daniel Wang 3 条、Lily Qie 2 条）",
+        "rfq_used_detail": "本月已用 10 条（按业务员：Celin Wang 5 条、Daniel Wang 3 条、Lily Qie 2 条）",
         "status": "warning",
         "rfq_warning": "普通报价权益剩余 5 条",
         "product_radar": "0 个 (暂无待整改任务)",
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
-        "balance_source": "广告消耗快照 (09:00轮)",
-        "balance_at": 1795827480000
+        "balance_source": "风险监控 (10:00 轮)",
+        "balance_at": 1795832201332.0483
       },
       "inquiry_sync": {
         "latest_round": "2026-11-28 09:12 轮",
@@ -233,9 +233,9 @@
         "breakdown_text": "纠纷 0 ｜ 拒付 0 ｜ 售后 0",
         "terminal_text": "完结 51 / 撤销 16 ｜ 银行已判责 7 ｜ 预警完结 2",
         "items": [],
-        "captured_at": "2026-11-28T00:51:40.895Z",
+        "captured_at": "2026-11-28T02:16:18.143Z",
         "round": "10:00 轮",
-        "at": 1795827100896.8445
+        "at": 1795832178144.2688
       },
       "review": {
         "available": true,
@@ -245,12 +245,12 @@
         "items": [],
         "window_items": [],
         "window_days": 30,
-        "window_start": "2026-10-29 08:51",
-        "in_window_count": 2,
-        "latest_time": "2026-11-17 03:40",
-        "captured_at": "2026-11-28T00:51:41.321Z",
+        "window_start": "2026-10-29 10:16",
+        "in_window_count": 1,
+        "latest_time": "2026-11-17 03:12",
+        "captured_at": "2026-11-28T02:16:18.536Z",
         "round": "10:00 轮",
-        "at": 1795827101322.0728
+        "at": 1795832178536.6213
       }
     },
     "nova": {
@@ -278,18 +278,18 @@
         "latest_round": "10:00 轮",
         "violations": 0,
         "order_alerts": 0,
-        "balance": 6116,
+        "balance": 5984.18,
         "balance_threshold": 1000,
         "rfq_quota": 51,
         "rfq_expire": "2026-12-27",
-        "rfq_used_detail": "本月已用 54 条（按业务员：IVA ZHANG 27 条、Mark Zhang 24 条、Hale He 3 条）",
+        "rfq_used_detail": "本月已用 56 条（按业务员：IVA ZHANG 27 条、Mark Zhang 26 条、Hale He 3 条）",
         "status": "normal",
         "rfq_warning": "权益充裕",
         "product_radar": "0 个 (暂无待整改任务)",
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
-        "balance_source": "广告消耗快照 (09:00轮)",
-        "balance_at": 1795827480000
+        "balance_source": "风险监控 (10:00 轮)",
+        "balance_at": 1795832201332.0483
       },
       "inquiry_sync": {
         "latest_round": "2026-11-28 09:12 轮",
@@ -429,9 +429,9 @@
         "breakdown_text": "纠纷 0 ｜ 拒付 0 ｜ 售后 0",
         "terminal_text": "完结 3 / 撤销 1 ｜ 银行已判责 0 ｜ 预警完结 0",
         "items": [],
-        "captured_at": "2026-11-28T00:51:41.093Z",
+        "captured_at": "2026-11-28T02:16:18.334Z",
         "round": "10:00 轮",
-        "at": 1795827101095.9495
+        "at": 1795832178335.5645
       },
       "review": {
         "available": true,
@@ -441,12 +441,12 @@
         "items": [],
         "window_items": [],
         "window_days": 30,
-        "window_start": "2026-10-29 08:51",
+        "window_start": "2026-10-29 10:16",
         "in_window_count": 1,
         "latest_time": "2026-11-06 17:51",
-        "captured_at": "2026-11-28T00:51:41.565Z",
+        "captured_at": "2026-11-28T02:16:18.742Z",
         "round": "10:00 轮",
-        "at": 1795827101566.0732
+        "at": 1795832178742.5566
       }
     }
   },
@@ -494,7 +494,7 @@
       "target": "双店 (贝诺美 + 诺瓦)",
       "status": "待运行",
       "last_run": "2026-10-22 10:00:23",
-      "next_run": "2026-11-28 10:00:00",
+      "next_run": "2026-11-29 10:00:00",
       "sheets": []
     },
     {
@@ -603,9 +603,9 @@
       "schedule": "30 16 * * 1-5",
       "type": "产品主图补录 (工作日 16:30)",
       "target": "贝诺美 (benomibeauty)",
-      "status": "待运行",
-      "last_run": "2026-10-30 16:30:00",
-      "next_run": "2026-11-28 16:30:00",
+      "status": "已完成",
+      "last_run": "2026-11-28 09:20:32",
+      "next_run": "2026-11-29 16:30:00",
       "sheets": [
         {
           "store": "贝诺美",
