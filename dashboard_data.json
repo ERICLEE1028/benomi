@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/1 09:04:38",
+  "last_synced_at": "2026/12/1 10:17:43",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -37,21 +37,21 @@
         "sheet_url": "https://alidocs.dingtalk.com/i/nodes/Obva6QBXJwkOZloBu7pq6xmYJn4qY5Pr"
       },
       "risk": {
-        "latest_round": "14:30 轮",
+        "latest_round": "10:00 轮",
         "violations": 0,
         "order_alerts": 0,
-        "balance": 9010.71,
+        "balance": 8812.41,
         "balance_threshold": 1000,
-        "rfq_quota": 2,
+        "rfq_quota": 3,
         "rfq_expire": "2026-12-28",
         "rfq_used_detail": "本月已用 14 条（按业务员：Celin Wang 5 条、Daniel Wang 3 条、Lily Qie 3 条、Yuli Guo 3 条）",
         "status": "warning",
-        "rfq_warning": "普通报价权益剩余 2 条",
+        "rfq_warning": "普通报价权益剩余 3 条",
         "product_radar": "0 个 (暂无待整改任务)",
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
-        "balance_source": "广告消耗快照 (09:00轮)",
-        "balance_at": 1796086941000
+        "balance_source": "风险监控 (10:00 轮)",
+        "balance_at": 1796091446802.5188
       },
       "inquiry_sync": {
         "latest_round": "2026-11-30 15:00 轮",
@@ -213,9 +213,9 @@
         "breakdown_text": "纠纷 0 ｜ 拒付 0 ｜ 售后 0",
         "terminal_text": "完结 51 / 撤销 16 ｜ 银行已判责 7 ｜ 预警完结 2",
         "items": [],
-        "captured_at": "2026-11-30T06:43:13.168Z",
-        "round": "14:30 轮",
-        "at": 1796020993169.3257
+        "captured_at": "2026-12-01T02:15:55.122Z",
+        "round": "10:00 轮",
+        "at": 1796091355127.919
       },
       "review": {
         "available": true,
@@ -225,12 +225,12 @@
         "items": [],
         "window_items": [],
         "window_days": 30,
-        "window_start": "2026-10-31 14:43",
+        "window_start": "2026-11-01 10:15",
         "in_window_count": 2,
         "latest_time": "2026-11-17 03:40",
-        "captured_at": "2026-11-30T06:43:28.296Z",
-        "round": "14:30 轮",
-        "at": 1796021008297.3164
+        "captured_at": "2026-12-01T02:15:55.824Z",
+        "round": "10:00 轮",
+        "at": 1796091355825.747
       }
     },
     "nova": {
@@ -255,21 +255,21 @@
         "sheet_url": "https://alidocs.dingtalk.com/i/nodes/qnYMoO1rWxX2mloBiReqQgLyW47Z3je9"
       },
       "risk": {
-        "latest_round": "14:30 轮",
+        "latest_round": "10:00 轮",
         "violations": 0,
         "order_alerts": 0,
         "balance": 4030.28,
         "balance_threshold": 1000,
-        "rfq_quota": 49,
-        "rfq_expire": "2026-12-29",
-        "rfq_used_detail": "本月已用 59 条（按业务员：IVA ZHANG 29 条、Mark Zhang 26 条、Hale He 4 条）",
+        "rfq_quota": 47,
+        "rfq_expire": "2027-02-17",
+        "rfq_used_detail": "本月已用 61 条（按业务员：IVA ZHANG 30 条、Mark Zhang 27 条、Hale He 4 条）",
         "status": "normal",
         "rfq_warning": "权益充裕",
         "product_radar": "0 个 (暂无待整改任务)",
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
-        "balance_source": "广告消耗快照 (09:00轮)",
-        "balance_at": 1796086949000
+        "balance_source": "风险监控 (10:00 轮)",
+        "balance_at": 1796091446802.5188
       },
       "inquiry_sync": {
         "latest_round": "2026-11-30 15:00 轮",
@@ -396,9 +396,9 @@
         "breakdown_text": "纠纷 0 ｜ 拒付 0 ｜ 售后 0",
         "terminal_text": "完结 3 / 撤销 1 ｜ 银行已判责 0 ｜ 预警完结 0",
         "items": [],
-        "captured_at": "2026-11-30T06:43:13.391Z",
-        "round": "14:30 轮",
-        "at": 1796020993393.805
+        "captured_at": "2026-12-01T02:15:55.447Z",
+        "round": "10:00 轮",
+        "at": 1796091355449.0105
       },
       "review": {
         "available": true,
@@ -408,12 +408,12 @@
         "items": [],
         "window_items": [],
         "window_days": 30,
-        "window_start": "2026-10-31 14:43",
+        "window_start": "2026-11-01 10:15",
         "in_window_count": 1,
         "latest_time": "2026-11-06 17:51",
-        "captured_at": "2026-11-30T06:43:13.834Z",
-        "round": "14:30 轮",
-        "at": 1796020993834.9573
+        "captured_at": "2026-12-01T02:15:56.173Z",
+        "round": "10:00 轮",
+        "at": 1796091356174.1794
       }
     }
   },
@@ -461,7 +461,7 @@
       "target": "双店 (贝诺美 + 诺瓦)",
       "status": "待运行",
       "last_run": "2026-10-22 10:00:23",
-      "next_run": "2026-12-01 10:00:00",
+      "next_run": "2026-12-02 10:00:00",
       "sheets": []
     },
     {
