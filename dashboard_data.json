@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/2 10:20:29",
+  "last_synced_at": "2026/12/2 11:11:59",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -51,7 +51,7 @@
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
         "balance_source": "风险监控 (10:00 轮)",
-        "balance_at": 1796178001386.9043
+        "balance_at": 1796178170585.881
       },
       "inquiry_sync": {
         "latest_round": "2026-12-01 15:00 轮",
@@ -61,17 +61,17 @@
         "sheet_url": "https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz"
       },
       "daily_quality": {
-        "latest_round": "2026-11-30（16:00 轮）",
-        "target_date": "2026-11-30",
-        "total_checked": 8,
-        "passed": 7,
-        "failed": 1,
+        "latest_round": "2026-12-01（11:00 轮）",
+        "target_date": "2026-12-01",
+        "total_checked": 4,
+        "passed": 4,
+        "failed": 0,
         "pending": 0,
-        "pass_rate": 87.5,
+        "pass_rate": 100,
         "gate_pass_rate": 100,
         "night_relax_hits": 1,
-        "sheet_name": "贝诺美询盘回复质量检查（11.30·16时）",
-        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/2Amq4vjg89EnZqdMuYzoj95183kdP0wQ",
+        "sheet_name": "贝诺美询盘回复质量检查（12.01·11时）",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/dQPGYqjpJYDYR0bjs96BZM2LVakx1Z5N",
         "records": [
           {
             "inquiry_time": "2026-10-14 03:56:12",
@@ -100,84 +100,44 @@
         ],
         "samples": [
           {
-            "inquiry_time": "2026-11-30 00:18:55",
-            "buyer": "Nathaly Santos",
-            "sales": "Daniel Wang",
+            "inquiry_time": "2026-12-01 02:20:20",
+            "buyer": "akram issa",
+            "sales": "Yuli Guo",
             "verdict": "合格",
             "reason": "无",
-            "resp_time": "6 小时 41 分钟",
-            "track_count": "5",
-            "summary": "买家咨询 6 合 1 超级沙龙面部美容仪（紧致提拉／深层清洁／祛皱，US$200–320，1 件起订），希望确认下单配置。业务员 Daniel Wang 先为时差致歉，随后发送实拍图与部件说明图，介绍该机 8 大功能（去黑头＋水加热、雾化补水、杀菌消炎、激活细胞导入、提拉紧致抗衰、眼部循环、促代谢、促面膜精华吸收）并请买家回复。已读：买家未读卖家最后一条消息（2026-11-30 11:21:11）"
-          },
-          {
-            "inquiry_time": "2026-11-30 07:07:23",
-            "buyer": "Mario Matijevic",
-            "sales": "Daniel Wang",
-            "verdict": "合格",
-            "reason": "无",
-            "resp_time": "50 分钟",
-            "track_count": "4",
-            "summary": "奥地利买家就 400ml 水磨／水漾焕肤＋精华液询盘（采购 3 件），问 10 件寄到奥地利的运费。业务员 Daniel Wang 用德语索要详细地址和邮编核算运费，随后发实拍图、技术参数图并说明深层清洁、杀菌祛痘、舒缓保湿、抗皱等功效；买家答复用于自己的沙龙、想先试用，业务员报 10 套精华 DDP 空运到手价 265 美元并提供公司银行账户。已读：买家未读卖家最后一条消息（2026-12-01 05:16:39）"
-          },
-          {
-            "inquiry_time": "2026-11-30 07:34:31",
-            "buyer": "AntonioHamilton Pedris",
-            "sales": "Jay Li",
-            "verdict": "合格",
-            "reason": "无",
-            "resp_time": "1 分钟",
+            "resp_time": "2 小时 38 分钟",
             "track_count": "3",
-            "summary": "西语买家就 1600W 四波长 TEC 制冷半导体激光脱毛机（1 台）询盘，索要技术参数表、说明书及所报版本的欧盟符合性声明。业务员 Jay Li 先回执称在路上稍后回复并发视频，次日补发产品视频与 755/808/940/1064nm 四波长、双层 TEC 制冷、整机 5000W、2 亿发激光寿命、整机 1 年保修、免费语言与 LOGO 定制等参数，附 Q&A 清单与实拍图并因年中会议延误致歉。已读：买家未读卖家最后一条消息（2026-12-01 11:17:54）"
+            "summary": "以色列买家就 755/808/940/1064nm 四波长半导体激光脱毛机（US$800–1,200，1 台起订）询盘。业务员 Yuli 说明公司 18 年制造、Intertek 认证与 CE/MDR/ROHS 资质，介绍手柄采用美国 Coherent 激光条、蓝宝石+TEC+风冷+水冷四重制冷、多语言界面等配置，发送多张实拍与配置图，报价 2,580 美元（1600W 手柄），并询问是否需要核算发往以色列的运费。买家除首条询盘卡外未回复。已读：买家未读卖家最后一条消息（2026-12-02 09:47:26）"
           },
           {
-            "inquiry_time": "2026-11-30 11:31:36",
-            "buyer": "Jordan Johnson",
-            "sales": "Jay Li",
-            "verdict": "合格",
-            "reason": "无",
-            "resp_time": "5 分钟",
-            "track_count": "3",
-            "summary": "美国买家就半导体激光脱毛机（US$550–599，1 套）询盘，询问运费、制冷技术与 1 年保修细节。业务员 Jay Li 先回执，次日给出台式三波长机型、整机 1 年保修、免费语言与 LOGO 定制，报 DDP 总价 US$782（机器 690＋空运含清关税费 92），说明生产测试约 3–5 天，并为年中会议延误致歉，另提出订购大型设备时可考虑赠送小机型。已读：买家已读卖家最后一条消息（2026-12-01 11:09:11）"
-          },
-          {
-            "inquiry_time": "2026-11-30 13:05:36",
-            "buyer": "Dana hajaig",
-            "sales": "Daniel Wang",
-            "verdict": "合格",
-            "reason": "无",
-            "resp_time": "27 分钟",
-            "track_count": "3",
-            "summary": "尼日利亚买家就 755/808/940/1064nm 四波长半导体激光脱毛机（1 套）询盘。业务员 Daniel Wang 介绍整机 4500W、手柄功率 1000/1200/1600/1800/2000W 可选（美国 Coherent 激光条、100W/条）、各配置日接诊 8–45 人、16 国语言界面、MW 电源可 24/7 连续工作，并询问用于沙龙还是转售及所需配置；买家此后未回复。已读：买家已读卖家最后一条消息（2026-11-30 14:14:05）"
-          },
-          {
-            "inquiry_time": "2026-11-30 13:27:40",
-            "buyer": "Yamara Rodriguez",
+            "inquiry_time": "2026-12-01 02:43:52",
+            "buyer": "Leonardo RamalhoRochaRamosDias",
             "sales": "Harper Mu",
             "verdict": "合格",
             "reason": "无",
-            "resp_time": "3 分钟",
-            "track_count": "5",
-            "summary": "买家就台式 150W 755/808/1064nm 风冷家用半导体激光脱毛机（1 套）询盘，并表示希望成为该产品线的长期合作伙伴。业务员 Harper Mu 介绍 18 年制造经验、整机仅 3kg、治疗头约 3 分钟结冰的强冷、40J/cm² 能量密度、1000 万发无能量衰减、55℃ 过温保护，并发送实拍图、使用视频和无尘车间照片。已读：买家已读卖家最后一条消息（2026-12-01 10:00:08）"
+            "resp_time": "4 小时 25 分钟",
+            "track_count": "6",
+            "summary": "葡语买家就 755/808/940/1064nm 四波长半导体激光脱毛机（1 套）询盘。自动接待先用葡语确认用途；业务员 Harper 接手后自我介绍并说明 18 年制造经验，发送多张实拍图，介绍美国 Coherent 激光条、TEC+蓝宝石+风冷/水冷制冷、水温 24℃ 触发主动制冷可连续工作等配置，并补发机器实拍视频。买家未再回复。已读：买家未读卖家最后一条消息（2026-12-02 10:10:56）"
           },
           {
-            "inquiry_time": "2026-11-30 13:41:55",
-            "buyer": "A S",
+            "inquiry_time": "2026-12-01 04:47:42",
+            "buyer": "spazone snc",
             "sales": "Miya Zhang",
             "verdict": "合格",
             "reason": "无",
             "resp_time": "1 分钟",
-            "track_count": "3",
-            "summary": "买家就便携式 150W 755/808/1064nm CE 认证半导体激光脱毛机（1 套）询盘，索要培训手册。业务员 Miya Zhang 先自我介绍，次日起连发图文介绍 3kg 轻量机身、半导体＋风冷、150W／40J 能量、4–6 次永久脱毛、手柄联动、4.3 英寸触屏、双模式与六级制冷强度，并说明 18 年制造与 CE/FDA 认证，未直接提供培训手册。已读：买家未读卖家最后一条消息（2026-12-01 13:45:01）"
+            "track_count": "4",
+            "summary": "意大利买家就便携式 755/808/1064nm 半导体激光脱毛机（US$550–599，1 台）询盘，首条即问是否有可在意大利销售的认证。业务员 Miya 用意大利语介绍整机 3kg、150W／40J 能量、4–6 次永久脱毛、手柄联动、4.3 英寸触屏、双模式与六级风冷，发送多张产品图，并说明 18 年制造、CE/FDA 认证、无尘车间及 1 年整机保修与终身维护，但未直接出示针对意大利市场的认证文件。已读：买家未读卖家最后一条消息（2026-12-02 08:24:59）"
           },
           {
-            "inquiry_time": "2026-11-30 20:22:34",
-            "buyer": "david alonso",
-            "sales": "Harper Mu",
-            "verdict": "不合格",
-            "reason": "S3 前3次追踪无图文同批",
-            "resp_time": "1 分钟",
-            "track_count": "3",
-            "summary": "西班牙美学公司买家寻找可贴牌给旗下诊所的 3D／多光谱面部分析仪，最关注软件——需 SDK/API 以便自研 App。业务员 Harper Mu 告知由同事 Angela 跟进，并确认 Benomi 与山东月光电子为同一公司且自有工厂；买家表示后续直接与 Angela 对接，卖家最后仅回复表情。已读：买家已读卖家最后一条消息（2026-11-30 22:49:14）"
+            "inquiry_time": "2026-12-01 07:08:21",
+            "buyer": "lelis Soto",
+            "sales": "Celin Wang",
+            "verdict": "合格",
+            "reason": "无",
+            "resp_time": "2 分钟",
+            "track_count": "4",
+            "summary": "西语买家就便携式 755/808/1064nm 半导体激光脱毛机（1 套）询盘。业务员 Celin 用西语自我介绍并说明 18 年制造经验，发送多张产品图，介绍手柄强冷（22℃ 以下 3 分钟内结霜）、40J/cm² 能量密度与 1,000 万发无能量衰减、3.5 英寸触屏等卖点。买家除询盘卡外未回复。已读：买家未读卖家最后一条消息（2026-12-01 11:15:37）"
           }
         ]
       },
@@ -319,7 +279,7 @@
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
         "balance_source": "风险监控 (10:00 轮)",
-        "balance_at": 1796178001386.9043
+        "balance_at": 1796178170585.881
       },
       "inquiry_sync": {
         "latest_round": "2026-12-01 15:00 轮",
@@ -329,29 +289,49 @@
         "sheet_url": "https://alidocs.dingtalk.com/i/nodes/ZgpG2NdyVX9gQO0MF7GypobKJMwvDqPk"
       },
       "daily_quality": {
-        "latest_round": "2026-11-30（16:00 轮）",
-        "target_date": "2026-11-30",
-        "total_checked": 1,
-        "passed": 1,
-        "failed": 0,
+        "latest_round": "2026-12-01（11:00 轮）",
+        "target_date": "2026-12-01",
+        "total_checked": 3,
+        "passed": 2,
+        "failed": 1,
         "pending": 0,
-        "pass_rate": 100,
+        "pass_rate": 66.67,
         "gate_pass_rate": 100,
         "night_relax_hits": 0,
         "notice": "源表截至11:00尚无10-14新增记录（最新为10-13 22:14:31），待15:00同步后于16:00轮全量复检",
-        "sheet_name": "诺瓦询盘回复质量检查（11.30·16时）",
-        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/14lgGw3P8vNPwloBunxEDexQ85daZ90D",
+        "sheet_name": "诺瓦询盘回复质量检查（12.01·11时）",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/amweZ92PV6EzOZd9uRwMKppOWxEKBD6p",
         "records": [],
         "samples": [
           {
-            "inquiry_time": "2026-11-30 01:01:37",
-            "buyer": "Bernice Darkwah",
-            "sales": "IVA ZHANG",
+            "inquiry_time": "2026-12-01 01:49:32",
+            "buyer": "Dal Henry",
+            "sales": "Mark Zhang",
             "verdict": "合格",
             "reason": "无",
-            "resp_time": "5 小时 34 分钟",
+            "resp_time": "6 小时 43 分钟",
+            "track_count": "7",
+            "summary": "牙买加买家就 20kW/25kVA 静音柴油发电机组（1 台）询盘，要求报 FOB 价，指定 Weichai 水冷 1,500rpm 发动机、全铜电机与 SX460 AVR 等配置，自安排运输。业务员 Mark 复述需求后报价 3,860 美元（Weichai WP2.3D33E200＋全铜无刷电机＋加厚防雨静音箱），发送多张实拍图并表示可定制颜色；买家称超预算，业务员按其 2,500 美元预算改推 NOVA 自有 Ricardo 系列机型，双方就 Ricardo/Weichai/Isuzu 的可靠性、配件供应与噪音继续争论。已读：买家已读卖家最后一条消息（2026-12-01 11:37:39）"
+          },
+          {
+            "inquiry_time": "2026-12-01 02:06:39",
+            "buyer": "Roger Mavisi",
+            "sales": "IVA ZHANG",
+            "verdict": "不合格",
+            "reason": "S3 前3次追踪无图文同批",
+            "resp_time": "4 小时 27 分钟",
             "track_count": "3",
-            "summary": "加纳买家为冷藏食品店铺选购 20kW 静音水冷柴油发电机组（US$300–600，1 套起订），说明负载为 2 台 1000L 冷冻柜、1 台小冰箱和 1 台切肉机，电压 400V，关注油耗。自动接待先按启动电流与 ATS 建议作答；业务员接手后追问所需功率与所带设备，介绍诺瓦 20 年发电机组制造经验并发送机组图片。已读：买家未读卖家最后一条消息（2026-11-30 17:12:05）"
+            "summary": "刚果（金）买家就 30kW/40kVA 380/220V 三相静音柴油发电机组（1 套）询盘。自动接待先用法语确认所需功率；业务员先用法语追问额定功率（kW），再以英语自我介绍 Nova 20 年发电机组制造经验、请买家提供用电需求，最后发送一张机组图片。买家全程未回复。已读：买家未读卖家最后一条消息（2026-12-01 16:29:29）"
+          },
+          {
+            "inquiry_time": "2026-12-01 02:42:13",
+            "buyer": "Marcel Thommes",
+            "sales": "Mark Zhang",
+            "verdict": "合格",
+            "reason": "无",
+            "resp_time": "5 小时 51 分钟",
+            "track_count": "6",
+            "summary": "买家就 550kVA Cummins 发动机三相静音柴油发电机组（1 套）询盘。业务员 Mark 介绍 7,000㎡ 工厂、现货支持、Perkins/Weichai/Yuchai 等品牌发动机选配与 OEM/ODM 服务，发送多张机组图片及 ISO9001/CE/RoHS/FDA 认证说明，并追问常用功率还是备用功率等需求；买家后要求改用 WhatsApp 沟通并提供巴西号码，业务员回复将添加。已读：买家未读卖家最后一条消息（2026-12-01 22:47:44）"
           }
         ]
       },
@@ -520,19 +500,19 @@
       "schedule": "0 11 * * *",
       "type": "询盘质检 (上午初检)",
       "target": "双店 (贝诺美 + 诺瓦)",
-      "status": "待运行",
-      "last_run": "2026-12-01 11:25:48",
-      "next_run": "2026-12-02 11:00:00",
+      "status": "已完成",
+      "last_run": "2026-12-02 11:11:25",
+      "next_run": "2026-12-03 11:00:00",
       "sheets": [
         {
           "store": "贝诺美",
-          "name": "贝诺美询盘回复质量检查（11.30·11时）",
-          "url": "https://alidocs.dingtalk.com/i/nodes/N7dx2rn0JbzAa9qmfblZkGZOJMGjLRb3"
+          "name": "贝诺美询盘回复质量检查（12.01·11时）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/dQPGYqjpJYDYR0bjs96BZM2LVakx1Z5N"
         },
         {
           "store": "诺瓦",
-          "name": "诺瓦询盘回复质量检查（11.30·11时）",
-          "url": "https://alidocs.dingtalk.com/i/nodes/7NkDwLng8ZgeQ3YripnNlndAWKMEvZBY"
+          "name": "诺瓦询盘回复质量检查（12.01·11时）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/amweZ92PV6EzOZd9uRwMKppOWxEKBD6p"
         }
       ]
     },
