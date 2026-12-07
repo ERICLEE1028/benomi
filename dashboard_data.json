@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/7 10:31:09",
+  "last_synced_at": "2026/12/7 11:12:11",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -52,7 +52,7 @@
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
         "balance_source": "风险监控 (10:00 轮)",
-        "balance_at": 1796610661255.0415
+        "balance_at": 1796610970914.148
       },
       "inquiry_sync": {
         "latest_round": "2026-12-04 15:00 轮",
@@ -62,17 +62,17 @@
         "sheet_url": "https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz"
       },
       "daily_quality": {
-        "latest_round": "2026-12-04（11:00 轮）",
-        "target_date": "2026-12-04",
-        "total_checked": 2,
-        "passed": 1,
-        "failed": 1,
+        "latest_round": "2026-12-06（11:00 轮）",
+        "target_date": "2026-12-06",
+        "total_checked": 3,
+        "passed": 3,
+        "failed": 0,
         "pending": 0,
-        "pass_rate": 50,
+        "pass_rate": 100,
         "gate_pass_rate": 100,
         "night_relax_hits": 1,
-        "sheet_name": "贝诺美询盘回复质量检查（12.04·11时）",
-        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/14lgGw3P8vNPwloBunLYMKg985daZ90D",
+        "sheet_name": "贝诺美询盘回复质量检查（12.06·11时）",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/kDnRL6jAJMn7NAkOsAeYMeRN8yMoPYe1",
         "records": [
           {
             "inquiry_time": "2026-10-14 03:56:12",
@@ -101,24 +101,34 @@
         ],
         "samples": [
           {
-            "inquiry_time": "2026/12/4 11:16:35",
-            "buyer": "enczobz mffhzfeo",
-            "sales": "Celin Wang",
-            "verdict": "不合格",
-            "reason": "S3 前 3 次人工追踪无图文同批：仅 1 次人工追踪且为纯文字（11:22 那条为表情回复，不算图片/视频）",
-            "resp_time": "2 分钟",
-            "track_count": "1",
-            "summary": "买家仅发送「5」并推送一张物流货代名片（Vx: SUR00888，自称承接普货与敏感货出口），未说明所询产品与采购需求；自动接待按「5 台」应答，业务员追问想看哪款产品后买家未再回复。已读：买家已读卖家最后一条消息（2026-12-04 11:22:45）"
-          },
-          {
-            "inquiry_time": "2026/12/4 12:38:56",
-            "buyer": "Lumineux soleil",
+            "inquiry_time": "2026/12/6 03:02:51",
+            "buyer": "roz me",
             "sales": "Daniel Wang",
             "verdict": "合格",
             "reason": "无",
-            "resp_time": "1 分钟",
-            "track_count": "6",
-            "summary": "荷兰买家询盘 BIA 体成分分析仪（页面价 US$799-1,099），确认要能用法语操作、用于医院与沙龙；业务员发送机型图片、操作视频、测试报告与技术规格，说明整机 689 美元、屏幕加 logo 739 美元，并解释 DDP 含运费与清关，买家称需与终端客户确认价格与细节。已读：买家未读卖家最后一条消息（2026-12-05 06:04:49）"
+            "resp_time": "4 小时 55 分钟",
+            "track_count": "2",
+            "summary": "买家咨询 1470/980nm Endolift 激光溶脂紧致设备是否有货与价格，并留下 WhatsApp 号码；业务员确认有该机型、发送机器图片，告知将添加其联系方式并请查收消息，未给出报价；此后买家未再回复。已读：买家未读卖家最后一条消息（2026-12-06 08:33:53）"
+          },
+          {
+            "inquiry_time": "2026/12/6 09:41:59",
+            "buyer": "sam medical",
+            "sales": "Harper Mu",
+            "verdict": "合格",
+            "reason": "无",
+            "resp_time": "3 分钟",
+            "track_count": "2",
+            "summary": "以色列买家（SAM MEDICAL，Nof HaGalil 1767201）针对 emslim Neo RF 双把手增肌塑形设备询 DAP 价格与交期；自动接待先答交期与保修，业务员随后自我介绍并发送设备图片、说明该机型为主推款，另回复将向物流公司确认运费、生产周期通常 3–5 天。已读：买家已读卖家最后一条消息（2026-12-06 16:39:50）"
+          },
+          {
+            "inquiry_time": "2026/12/6 23:25:20",
+            "buyer": "Alex S",
+            "sales": "Jay Li",
+            "verdict": "合格",
+            "reason": "无",
+            "resp_time": "8 小时 9 分钟",
+            "track_count": "1",
+            "summary": "俄语买家询问 808nm TEC 冰点半导体脱毛机单台价格；业务员用俄语致意后发送该机型视频，未给出报价；买家未再回复。已读：买家未读卖家最后一条消息（2026-12-07 07:34:20）"
           }
         ]
       },
@@ -261,7 +271,7 @@
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
         "balance_source": "风险监控 (10:00 轮)",
-        "balance_at": 1796610661255.0415
+        "balance_at": 1796610970914.148
       },
       "inquiry_sync": {
         "latest_round": "2026-12-04 15:00 轮",
@@ -271,8 +281,8 @@
         "sheet_url": "https://alidocs.dingtalk.com/i/nodes/ZgpG2NdyVX9gQO0MF7GypobKJMwvDqPk"
       },
       "daily_quality": {
-        "latest_round": "2026-12-04（11:00 轮）",
-        "target_date": "2026-12-04",
+        "latest_round": "2026-12-06（11:00 轮）",
+        "target_date": "2026-12-06",
         "total_checked": 2,
         "passed": 1,
         "failed": 1,
@@ -281,29 +291,29 @@
         "gate_pass_rate": 100,
         "night_relax_hits": 0,
         "notice": "源表截至11:00尚无10-14新增记录（最新为10-13 22:14:31），待15:00同步后于16:00轮全量复检",
-        "sheet_name": "诺瓦询盘回复质量检查（12.04·11时）",
-        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/oP0MALyR8kYwn9oxSMekLbZkV3bzYmDO",
+        "sheet_name": "诺瓦询盘回复质量检查（12.06·11时）",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/ZgpG2NdyVX9gQO0MF5rwd9KbJMwvDqPk",
         "records": [],
         "samples": [
           {
-            "inquiry_time": "2026/12/4 07:31:15",
-            "buyer": "Gildas MBOUROUANDOMBO",
-            "sales": "Mark Zhang",
+            "inquiry_time": "2026/12/6 12:18:21",
+            "buyer": "Leroy Weinreich",
+            "sales": "IVA ZHANG",
             "verdict": "合格",
             "reason": "无",
-            "resp_time": "1 小时 11 分钟",
-            "track_count": "6",
-            "summary": "加蓬买家用法语询 15kVA 柴油发电机组报价；业务员用法语确认配置与电压，发送 15kVA 静音机型视频、图片与认证说明，随后给出标准配置出厂价 2650 美元（运费另议）；买家回复加蓬已是深夜，次日再谈。已读：买家已读卖家最后一条消息（2026-12-05 09:27:01）"
+            "resp_time": "54 分钟",
+            "track_count": "8",
+            "summary": "美国买家（巴尔的摩 21219）经 RFQ 询 20kW 柴油发电机组，明确单相 240V/60Hz、备用电源、静音机罩且无自有货代；自动接待完成配置确认后业务员接手报价：潍柴 20kW 静音机组 3700 美元 + DDP 运费 2250 美元，合计 5950 美元；买家反馈偏高、预算 3500 美元全包，业务员改推 16kW（2700 + 750 = 3450 美元）并发送图片与规格参数。已读：买家未读卖家最后一条消息（2026-12-07 10:25:43）"
           },
           {
-            "inquiry_time": "2026/12/4 13:38:47",
-            "buyer": "Vellmann globaltrade",
-            "sales": "Mark Zhang",
+            "inquiry_time": "2026/12/6 22:34:30",
+            "buyer": "Besart B",
+            "sales": "IVA ZHANG",
             "verdict": "不合格",
-            "reason": "S3 前 3 次人工追踪无图文同批：2 次追踪分别为纯文字与 PDF 文件卡，均未同时发送产品图片/视频与文字",
+            "reason": "S3 前 3 次人工追踪均无图文同批：3 次追踪全为纯文字，未同时发送图片/视频与文字",
             "resp_time": "3 分钟",
-            "track_count": "2",
-            "summary": "厄瓜多尔买家（Oscar）用西语询 4 台 600kVA 潍柴发电机组，要求单价、技术资料与交期并留下手机号；业务员先确认配置要求，随后发送 Weichai 600kVA 报价 PDF，买家此后未回复。已读：买家未读卖家最后一条消息（2026-12-04 13:52:21）"
+            "track_count": "3",
+            "summary": "买家询问康明斯/潍柴 15/100/400/700/1000/1250kW 静音柴油发电机组，要求发目录并报 EXW 价，用于自用与转售；业务员逐项确认功率、品牌、静音与运输方式后，按 15/100/400/700/1000kW 报出单价（3700/6650/24000/78800/88000 美元），未附图片或视频，1250kW 未报价。已读：买家未读卖家最后一条消息（2026-12-07 08:46:15）"
           }
         ]
       },
@@ -472,19 +482,19 @@
       "schedule": "0 11 * * *",
       "type": "询盘质检 (上午初检)",
       "target": "双店 (贝诺美 + 诺瓦)",
-      "status": "待运行",
-      "last_run": "2026-12-05 11:11:39",
-      "next_run": "2026-12-07 11:00:00",
+      "status": "已完成",
+      "last_run": "2026-12-07 11:11:34",
+      "next_run": "2026-12-08 11:00:00",
       "sheets": [
         {
           "store": "贝诺美",
-          "name": "贝诺美询盘回复质量检查（12.04·11时）",
-          "url": "https://alidocs.dingtalk.com/i/nodes/14lgGw3P8vNPwloBunLYMKg985daZ90D"
+          "name": "贝诺美询盘回复质量检查（12.06·11时）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/kDnRL6jAJMn7NAkOsAeYMeRN8yMoPYe1"
         },
         {
           "store": "诺瓦",
-          "name": "诺瓦询盘回复质量检查（12.04·11时）",
-          "url": "https://alidocs.dingtalk.com/i/nodes/oP0MALyR8kYwn9oxSMekLbZkV3bzYmDO"
+          "name": "诺瓦询盘回复质量检查（12.06·11时）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/ZgpG2NdyVX9gQO0MF5rwd9KbJMwvDqPk"
         }
       ]
     },
