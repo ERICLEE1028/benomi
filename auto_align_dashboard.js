@@ -47,9 +47,12 @@ function alignAdsData(dashboardData) {
       dashboardData.stores.benomi.ads.cvr3_leads = parseInt(state.total_cvr3 || 0, 10);
       dashboardData.stores.benomi.ads.active_campaigns = state.spend_campaigns || 2;
       dashboardData.stores.benomi.ads.latest_round = `${roundName.includes('-9') ? '09:00' : '14:00'} 轮 (PT ${state.pt_date} 真实数据)`;
-      if (state.doc_url) dashboardData.stores.benomi.ads.sheet_url = state.doc_url;
+       if (state.doc_url) dashboardData.stores.benomi.ads.sheet_url = state.doc_url;
+       // 表名/日期随本轮新建表格同步（避免看板残留旧日期表名）
+       if (state.doc_name) dashboardData.stores.benomi.ads.sheet_name = state.doc_name;
+       if (state.pt_date) dashboardData.stores.benomi.ads.date = state.pt_date;
 
-      // 提取广告快照中的直通车账户实时余额（2026-10-20 用户要求：随广告快照一并统计并同步看板）
+       // 提取广告快照中的直通车账户实时余额（2026-10-20 用户要求：随广告快照一并统计并同步看板）
       // 优先 build_state.balance（prep 阶段从 account_balance.cashBalance 解析），兜底 ads-daily.json
       let benomiAdsBal = (typeof state.balance === 'number') ? state.balance : null;
       let benomiAdsTs = Date.parse(state.snapshot || '') || 0;
@@ -88,7 +91,11 @@ function alignAdsData(dashboardData) {
       dashboardData.stores.nova.ads.cvr3_leads = parseInt(state.total_cvr3 || 0, 10);
       dashboardData.stores.nova.ads.active_campaigns = state.spend_campaigns || 1;
       dashboardData.stores.nova.ads.latest_round = `${roundName.includes('-9') ? '09:00' : '14:00'} 轮 (PT ${state.pt_date} 真实数据)`;
-      if (state.doc_url) dashboardData.stores.nova.ads.sheet_url = state.doc_url;
+       if (state.doc_url) dashboardData.stores.nova.ads.sheet_url = state.doc_url;
+       // 表名/日期随本轮新建表格同步（避免看板残留旧日期表名）
+       if (state.doc_name) dashboardData.stores.nova.ads.sheet_name = state.doc_name;
+       if (state.pt_date) dashboardData.stores.nova.ads.date = state.pt_date;
+
 
       // 提取广告快照中的直通车账户实时余额（2026-10-20 用户要求：随广告快照一并统计并同步看板）
       let novaAdsBal = (typeof state.balance === 'number') ? state.balance : null;
@@ -213,7 +220,12 @@ function alignRiskData(dashboardData) {
       try {
         const d = JSON.parse(fs.readFileSync(bRfqJson, 'utf8'));
         const q = parseInt(d.availableQuoteEquity, 10);
-        if (!isNaN(q)) dashboardData.stores.benomi.risk.rfq_quota = q;
+        const qFromBase = parseInt(String(d.availBase || '').replace(/[^\d]/g, ''), 10);
+        const qFinal = !isNaN(q) ? q : qFromBase;
+        if (!isNaN(qFinal)) {
+          dashboardData.stores.benomi.risk.rfq_quota = qFinal;
+          dashboardData.stores.benomi.risk.rfq_warning = `普通报价权益剩余 ${qFinal} 条`;
+        }
         // 优先：按「权益使用明细」原始行现算（结构稳定，不受 usageByAccount 形状漂移影响）
         if (!applied && Array.isArray(d.equityPages) && d.equityPages.length) {
           const allRows = [];
@@ -235,7 +247,7 @@ function alignRiskData(dashboardData) {
           });
           if (total > 0) { dashboardData.stores.benomi.risk.rfq_used_detail = fmtRfqUsedDetail({ total, by }); applied = true; }
         }
-        const exp = extractExpireDate(d.expiryText);
+        const exp = extractExpireDate(d.expiryText || d.expiryNotice);
         if (exp) dashboardData.stores.benomi.risk.rfq_expire = exp;
       } catch (e) {
         console.error('[AutoAlign] 解析 benomi_D_equity.json 失败:', e.message);
@@ -254,7 +266,28 @@ function alignRiskData(dashboardData) {
       }
     }
   }
-  dashboardData.stores.benomi.risk.product_radar = '0 个 (暂无待整改任务)';
+  // 2026-11-17 修正：原为写死 0，改为按本轮落盘的 benomi_E_radar.json 解析（解析失败保留原值）
+  try {
+    const bRadarJson = path.join(targetDir, 'benomi_E_radar.json');
+    let radarText = null;
+    if (fs.existsSync(bRadarJson)) {
+      const rj = JSON.parse(fs.readFileSync(bRadarJson, 'utf8'));
+      radarText = (rj.taskLines || rj.lines || []).join('\n');
+    }
+    if (radarText) {
+      const mAll = radarText.match(/全部\((\d+)\)/);
+      const mRisk = radarText.match(/下架\/删品风险\((\d+)\)/) || radarText.match(/下架\/删品风险\s*(\d+)(?!\s*问题)/);
+      const mPick = mRisk || mAll;
+      if (mPick) {
+        const n = parseInt(mPick[1], 10);
+        dashboardData.stores.benomi.risk.product_radar = n === 0
+          ? '0 个 (暂无待整改任务)'
+          : `${n} 个${mRisk ? ` (下架/删品风险 ${mRisk[1]})` : ''}`;
+      } else if (/暂无待整改任务/.test(radarText)) {
+        dashboardData.stores.benomi.risk.product_radar = '0 个 (暂无待整改任务)';
+      }
+    }
+  } catch (e) { console.error('[AutoAlign] 解析 benomi_E_radar.json 失败:', e.message); }
   if (benomiRiskBal !== null && riskTs >= (dashboardData.stores.benomi.risk.balance_at || 0)) {
     dashboardData.stores.benomi.risk.balance = benomiRiskBal;
     dashboardData.stores.benomi.risk.balance_source = `风险监控 (${roundLabel})`;
@@ -447,11 +480,9 @@ function computeRfqUsageFromRows(rows, monthKey) {
     if (monthKey && !time.startsWith(monthKey)) return;
     if (type.indexOf('报价消耗') < 0) return;
     if (acct === 'alibaba') return;
-    const raw = String(r[3] || '-1').replace(/[^\d.-]/g, '');
-    let n = Math.abs(parseInt(raw, 10));
-    if (isNaN(n) || n === 0) n = 1;
-    total += n;
-    by[acct] = (by[acct] || 0) + n;
+    // 口径（用户 2026-10-19 确认）：按「报价消耗」行数计条数，不累加行内数量（批量行仍算 1 条）
+    total += 1;
+    by[acct] = (by[acct] || 0) + 1;
   });
   return { total, by };
 }
@@ -500,10 +531,129 @@ function parseCsvSimple(content) {
   return rows;
 }
 
+// ============ 质检状态自愈（2026-11-19 新增） ============
+// 背景：11:00 / 16:00 轮的执行体常漏跑 spec/save_quality_state.js，导致看板任务卡回退到硬编码历史值
+// （如「待运行 / 2026-10-22」）、且日检模块看不到该轮结果。此处以 evidence_<round>_<MMDD>/ 下的
+// 真实明细 CSV 为准自动补写 quality_state_<round>.json，不再依赖执行者记忆。
+function findEvidenceRounds() {
+  const out = [];
+  let entries = [];
+  try { entries = fs.readdirSync(QUALITY_DIR); } catch (e) { return out; }
+  for (const d of entries) {
+    if (!d.startsWith('evidence_')) continue;
+    const full = path.join(QUALITY_DIR, d);
+    let st; try { st = fs.statSync(full); } catch (e) { continue; }
+    if (!st.isDirectory()) continue;
+    const mm = d.match(/^evidence_(?:(\d{2})|wk)_(\d{4})$/);
+    if (!mm) continue;
+    const round = mm[1] || 'wk';
+    const dirDate = mm[2];
+    if (!/^\d{2}$/.test(round)) continue; // 周检不参与日检自愈
+    let csvs = [];
+    try { csvs = fs.readdirSync(full).filter(f => new RegExp(`^(benomi|nova)_${round}_(\\d{4}|\\d{8})\\.csv$`).test(f)); } catch (e) {}
+    if (!csvs.length) continue;
+    const newest = csvs.map(f => ({ f, m: fs.statSync(path.join(full, f)).mtimeMs })).sort((a, b) => b.m - a.m)[0];
+    out.push({ dir: full, dirName: d, dirDate, round, newestM: newest.m, newestFile: newest.f });
+  }
+  return out.sort((a, b) => b.newestM - a.newestM);
+}
+
+function statCsv(fp) {
+  const rows = parseCsvSimple(fs.readFileSync(fp, 'utf8'));
+  const cnt = v => rows.filter(r => (r[3] || '').trim() === v).length;
+  return { total: rows.length, passed: cnt('合格'), failed: cnt('不合格'), pending: cnt('未判定') };
+}
+
+function selfHealQualityStates() {
+  const deliverDir = path.join(QUALITY_DIR, 'deliver');
+  if (!fs.existsSync(deliverDir)) return [];
+  const healed = [];
+  const all = findEvidenceRounds();
+  for (const rr of ['11', '16']) {
+    const ev = all.find(e => e.round === rr);
+    if (!ev) continue;
+    const stateFile = path.join(deliverDir, `quality_state_${rr}.json`);
+    const stateM = fs.existsSync(stateFile) ? fs.statSync(stateFile).mtimeMs : 0;
+    if (stateM >= ev.newestM) continue; // 状态已覆盖本轮明细，无需自愈
+
+    let meta = null;
+    try { meta = JSON.parse(fs.readFileSync(path.join(ev.dir, 'nodes.json'), 'utf8')); } catch (e) { meta = null; }
+    if (!meta) {
+      meta = {};
+      for (const store of ['benomi', 'nova']) {
+        try {
+          const cd = JSON.parse(fs.readFileSync(path.join(ev.dir, `create_${store}.json`), 'utf8'));
+          if (cd && cd.nodeId) meta[store] = { name: cd.name, url: cd.docUrl };
+        } catch (e) {}
+      }
+    }
+
+    const pick = store => {
+      let f = null;
+      try { f = fs.readdirSync(ev.dir).find(n => new RegExp(`^${store}_${rr}_(\\d{4}|\\d{8})\\.csv$`).test(n)); } catch (e) {}
+      if (!f) return null;
+      const fp = path.join(ev.dir, f);
+      return { file: f, path: fp, stat: statCsv(fp) };
+    };
+    const b = pick('benomi');
+    const n = pick('nova');
+    if (!b && !n) continue;
+
+    // evidence_11_1119 = 11/19 运行 → 检查日 = 11/18（日检固定查前一日）
+    // dd = 运行日 MMDD；年份取北京时间当年，若构造出的日期比今天超前（跨年边界）则回退一年。
+    const dd = ev.dirDate;
+    const mmNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Shanghai' }));
+    const runDate = new Date(mmNow.getFullYear(), parseInt(dd.slice(0, 2), 10) - 1, parseInt(dd.slice(2, 4), 10));
+    if (runDate.getTime() - mmNow.getTime() > 180 * 24 * 3600 * 1000) runDate.setFullYear(runDate.getFullYear() - 1);
+    if (isNaN(runDate.getTime())) { console.warn('[AutoAlign] 🩹 自愈跳过：无法解析 evidence 目录日期 ' + ev.dirName); continue; }
+    runDate.setDate(runDate.getDate() - 1);
+    const checkDate = `${runDate.getFullYear()}-${String(runDate.getMonth() + 1).padStart(2, '0')}-${String(runDate.getDate()).padStart(2, '0')}`;
+
+    // updatedAt 取「本轮证据最后落地时间」（明细/表格回读/SUMMARY 的最新 mtime），而不是自愈时刻，
+    // 否则任务卡的「上次运行」会显示成补写时间，与实际 11:16 之类的真实完成时刻不符。
+    let endM = 0;
+    try {
+      for (const f of fs.readdirSync(ev.dir)) {
+        try { const s2 = fs.statSync(path.join(ev.dir, f)); if (s2.isFile() && s2.mtimeMs > endM) endM = s2.mtimeMs; } catch (e) {}
+      }
+    } catch (e) {}
+    const stamp = new Date(endM || Date.now()).toLocaleString('sv-SE', { timeZone: 'Asia/Shanghai' }).slice(0, 19);
+    const mk = (store, c) => {
+      const s = c ? c.stat : { total: 0, passed: 0, failed: 0, pending: 0 };
+      const m = (meta && meta[store]) || {};
+      const label = store === 'benomi' ? '贝诺美' : '诺瓦';
+      return {
+        total: s.total, passed: s.passed, failed: s.failed, pending: s.pending,
+        passRate: s.total ? parseFloat(((s.passed / s.total) * 100).toFixed(2)) : 0,
+        sheetName: m.name || m.sheetName || `${label}询盘回复质量检查（${dd.slice(0, 2)}.${dd.slice(2)}·${rr}时）`,
+        sheetUrl: m.url || m.sheetUrl || '',
+        csvFile: c ? c.file : '',
+        csvPath: c ? c.path : ''
+      };
+    };
+    const stateObj = {
+      round: `${rr}:00`, roundNum: rr, checkDate, roundLabel: `${checkDate}（${rr}:00 轮）`,
+      updatedAt: stamp, healedBy: 'auto_align_dashboard.selfHealQualityStates',
+      benomi: mk('benomi', b), nova: mk('nova', n)
+    };
+    try {
+      fs.writeFileSync(stateFile, JSON.stringify(stateObj, null, 2), 'utf8');
+      healed.push(`quality_state_${rr}.json ← ${ev.dirName}/${ev.newestFile}`);
+      console.warn(`[AutoAlign] 🩹 自愈：${rr} 点轮状态落后于明细，已补写 quality_state_${rr}.json（检查日 ${checkDate} ｜ 贝诺美 ${stateObj.benomi.passed}/${stateObj.benomi.total} ｜ 诺瓦 ${stateObj.nova.passed}/${stateObj.nova.total}）`);
+    } catch (e) {
+      console.warn('[AutoAlign] 🩹 自愈写盘失败: ' + e.message);
+    }
+  }
+  return healed;
+}
+
 // 3. 对齐质检日检与周检数据 (全动态解析)
 function alignQualityData(dashboardData) {
   const deliverDir = path.join(QUALITY_DIR, 'deliver');
   if (!fs.existsSync(deliverDir)) return false;
+
+  // 先自愈缺失/落后的 quality_state，再进入解析（否则任务卡与日检模块会静默回退旧数据）
+  selfHealQualityStates();
 
   const notifyFiles = fs.readdirSync(deliverDir)
     .filter(name => name.startsWith('notify') && name.endsWith('.json'))
@@ -514,17 +664,63 @@ function alignQualityData(dashboardData) {
     }))
     .sort((a, b) => b.mtime - a.mtime);
 
+  // 【2026-10-31 新增】轮次新鲜度守卫：
+  // 若某轮次的最新明细 CSV 比对应 quality_state_<round>.json 更新，说明本轮漏执行 spec/save_quality_state.js，
+  // 下面的循环会按 mtime 取到「别的轮次」的旧文件 → 看板日检模块静默回退。此处必须大声报出来。
+  try {
+    const csvNewest = {};
+    // ⭐ 2026-11-19：扫描范围从 deliver/ 扩展到 evidence_*/，并兼容 4 位与 8 位日期命名。
+    // 原实现只扫 deliver/ 且只认 4 位日期，明细落在 evidence 目录时守卫完全静默（11/18、11/19 两次漏报的根因）。
+    const scanDirs = [deliverDir];
+    try {
+      for (const d of fs.readdirSync(QUALITY_DIR)) {
+        const full = path.join(QUALITY_DIR, d);
+        if (!d.startsWith('evidence_')) continue;
+        try { if (fs.statSync(full).isDirectory()) scanDirs.push(full); } catch (e) {}
+      }
+    } catch (e) {}
+    for (const dir of scanDirs) {
+      let files = [];
+      try { files = fs.readdirSync(dir); } catch (e) { continue; }
+      for (const f of files) {
+        const mm = f.match(/^(benomi|nova)_(\d{2})_(\d{4}|\d{8})\.csv$/);
+        if (!mm) continue;
+        const rr = mm[2];
+        let st; try { st = fs.statSync(path.join(dir, f)); } catch (e) { continue; }
+        if (!csvNewest[rr] || st.mtimeMs > csvNewest[rr].mtime) {
+          csvNewest[rr] = { mtime: st.mtimeMs, file: f, dir: path.basename(dir) };
+        }
+      }
+    }
+    for (const rr of Object.keys(csvNewest).sort()) {
+      const sf = path.join(deliverDir, `quality_state_${rr}.json`);
+      const sm = fs.existsSync(sf) ? fs.statSync(sf).mtimeMs : 0;
+      if (csvNewest[rr].mtime > sm) {
+        console.warn('[AutoAlign] ⛔⛔ 轮次新鲜度告警：' + rr + ' 点轮最新明细 CSV（' + csvNewest[rr].dir + '/' + csvNewest[rr].file + '）比 quality_state_' + rr + '.json 更新 → 本轮漏执行 spec/save_quality_state.js，看板日检将回退到其他轮次的旧数据！');
+        console.warn('[AutoAlign] ⛔ 补救：node spec/save_quality_state.js --round ' + rr + ' --date <检查日 YYYY-MM-DD> --b-csv <benomi csv> --n-csv <nova csv> --b-name <贝诺美表名> --b-url <贝诺美表链接> --n-name <诺瓦表名> --n-url <诺瓦表链接>，然后重跑本脚本。');
+      }
+    }
+  } catch (e) { /* 守卫自身失败不影响主流程 */ }
+
   // A. 对齐日检
   // 【解耦架构优先】：优先直接消费本地结构化质检状态文件（quality_state_*.json），完全不依赖钉钉群通知发送与回读
   let dailyFound = false;
+  // ⭐ 2026-11-19：不再单纯按 mtime 取文件——补写旧轮次（如 11 点）会把 mtime 顶到最新，
+  // 反而把当天更晚的 16 点轮挤掉。改按「检查日 desc → 轮次 desc → mtime desc」排序。
   const qualityStateFiles = fs.readdirSync(deliverDir)
     .filter(name => (name.startsWith('quality_state_') || name.startsWith('quality_summary_')) && name.endsWith('.json') && !name.includes('wk'))
-    .map(name => ({
-      name,
-      path: path.join(deliverDir, name),
-      mtime: fs.statSync(path.join(deliverDir, name)).mtimeMs
-    }))
-    .sort((a, b) => b.mtime - a.mtime);
+    .map(name => {
+      const p = path.join(deliverDir, name);
+      let checkDate = '';
+      let roundNum = '';
+      try {
+        const q = JSON.parse(fs.readFileSync(p, 'utf8'));
+        checkDate = q.checkDate || '';
+        roundNum = String(q.roundNum || (q.round ? String(q.round).replace(':00', '') : ''));
+      } catch (e) {}
+      return { name, path: p, mtime: fs.statSync(p).mtimeMs, checkDate, roundNum };
+    })
+    .sort((a, b) => (b.checkDate.localeCompare(a.checkDate)) || (b.roundNum.localeCompare(a.roundNum)) || (b.mtime - a.mtime));
 
   for (const qsf of qualityStateFiles) {
     try {
@@ -942,9 +1138,84 @@ function alignQualityData(dashboardData) {
   return true;
 }
 
-// 4. 对齐 8 大定时任务的真实执行时间、自然日与产出表 (当天动态实探引擎)
+// 3.5. 对齐询盘统计分配数据
+function alignInquirySync(dashboardData) {
+  // 2026-11-02 修复：原先硬编码 inquiry_stat_1030.json + 写死 '2026-10-30 15:00 轮'，
+  // 导致每次同步后询盘块都会回退到旧值。改为动态取 deliver 下 mtime 最新的 inquiry_stat_*.json，
+  // 轮次优先取文件内 round 字段，其次由文件 mtime 推导；并支持 latest_assign_time。
+  const dir = path.join(QUALITY_DIR, 'deliver');
+  let files = [];
+  try {
+    files = fs.readdirSync(dir)
+      .filter(f => /^inquiry_stat_\d+\.json$/.test(f))
+      .map(f => ({ f, m: fs.statSync(path.join(dir, f)).mtimeMs }))
+      .sort((a, b) => b.m - a.m);
+  } catch (e) {
+    return;
+  }
+  if (!files.length) return;
+  const inqJson = path.join(dir, files[0].f);
+  try {
+    const idata = JSON.parse(fs.readFileSync(inqJson, 'utf8'));
+    const mt = new Date(fs.statSync(inqJson).mtime);
+    const derived = mt.getFullYear() + '-' + String(mt.getMonth() + 1).padStart(2, '0') + '-' +
+      String(mt.getDate()).padStart(2, '0') + ' ' + String(mt.getHours()).padStart(2, '0') + ':' +
+      String(mt.getMinutes()).padStart(2, '0') + ' 轮';
+    const roundLabel = idata.round || derived;
+    const applied = [];
+    // 兼容两种形态：① 已解析（含 store/incremental_count）② 原始群消息抓取（只有 text）
+    const parseMsg = (m) => {
+      if (m.store) return m;
+      const t = String(m.text || '');
+      const g = (re) => { const r = t.match(re); return r ? r[1].trim() : null; };
+      const store = g(/\*\*店铺\*\*[:：]\s*(\S+)/);
+      if (!store) return null;
+      const inc = g(/\*\*新增条数\*\*[:：]\s*(\d+)\s*条/);
+      const url = g(/\*{0,2}在线表格\*{0,2}[:：].*?\((https:\/\/alidocs\.dingtalk\.com\/i\/nodes\/[^)]+)\)/);
+      return {
+        store,
+        incremental_count: inc ? parseInt(inc, 10) : 0,
+        sheet_url: url || undefined,
+        sheet_name: store === '贝诺美' ? '贝诺美询盘分配与客户沉淀总表' : '诺瓦询盘分配与客户沉淀总表'
+      };
+    };
+    (idata.messages || []).map(parseMsg).filter(Boolean).forEach(m => {
+      const storeKey = m.store === '贝诺美' ? 'benomi' : 'nova';
+      const s = dashboardData.stores && dashboardData.stores[storeKey] && dashboardData.stores[storeKey].inquiry_sync;
+      if (!s) return;
+      s.latest_round = roundLabel;
+      s.incremental_count = m.incremental_count || 0;
+      if (m.latest_assign_time) s.latest_assign_time = m.latest_assign_time;
+      if (m.sheet_name) s.sheet_name = m.sheet_name;
+      if (m.sheet_url) s.sheet_url = m.sheet_url;
+      applied.push(`${storeKey} ${s.incremental_count} 条`);
+    });
+    console.log(`[AutoAlign] 询盘分配统计已对齐 (${roundLabel})：${applied.join('，')} ｜ 源=${files[0].f}`);
+  } catch (e) {
+    console.warn('[AutoAlign] 对齐询盘分配统计失败:', e.message);
+  }
+}
+
+// 4. 对齐 9 大定时任务的真实执行时间、自然日与产出表 (当天动态实探引擎)
 function alignCronJobsData(dashboardData) {
   if (!dashboardData.cron_jobs || !Array.isArray(dashboardData.cron_jobs)) return;
+
+  // 确保包含全部 9 项任务
+  if (!dashboardData.cron_jobs.find(j => j.id === 'cron-1792569485324-y80m6yn2')) {
+    dashboardData.cron_jobs.splice(7, 0, {
+      id: 'cron-1792569485324-y80m6yn2',
+      name: '贝诺美询盘统计-产品主图补录',
+      schedule: '30 16 * * 1-5',
+      type: '产品主图补录 (工作日 16:30)',
+      target: '贝诺美 (benomibeauty)',
+      status: '已完成',
+      last_run: '2026-10-30 16:30:00',
+      next_run: '2026-11-02 16:30:00',
+      sheets: [
+        { store: '贝诺美', name: '贝诺美询盘统计在线表格(含G列主图)', url: 'https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz' }
+      ]
+    });
+  }
 
   // 1. 获取当前北京时间 (Asia/Shanghai)
   const beijingDate = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Shanghai' }));
@@ -1131,7 +1402,17 @@ function alignCronJobsData(dashboardData) {
   let todayWkTime = null;
   let todayWkSheets = [];
   if (fs.existsSync(qDeliverDir)) {
-    const qStateWk = path.join(qDeliverDir, 'quality_state_wk.json');
+    // ⭐ 2026-11-19：原只认固定名 quality_state_wk.json（1 个月前的老文件），
+    // 而实际每轮写的是 quality_state_wk_<MMDD>.json → 周检卡长期停在「待运行 / 10-26」。
+    // 改为取最新的 quality_state_wk*.json。
+    let qStateWk = path.join(qDeliverDir, 'quality_state_wk.json');
+    try {
+      const wkFiles = fs.readdirSync(qDeliverDir)
+        .filter(f => f.startsWith('quality_state_wk') && f.endsWith('.json'))
+        .map(f => ({ p: path.join(qDeliverDir, f), m: fs.statSync(path.join(qDeliverDir, f)).mtimeMs }))
+        .sort((a, b) => b.m - a.m);
+      if (wkFiles.length) qStateWk = wkFiles[0].p;
+    } catch (e) {}
     if (fs.existsSync(qStateWk)) {
       try {
         const qs = JSON.parse(fs.readFileSync(qStateWk, 'utf8'));
@@ -1162,6 +1443,58 @@ function alignCronJobsData(dashboardData) {
   }
 
   // ================= 8 大定时任务配置与最新状态裁决 =================
+  // ⭐ 2026-11-19：产品主图补录无独立落盘产物，改为读取调度运行时 trace（真实执行记录）判断当日是否完成。
+  // 原「纯时钟推断」会在过了 16:30 后无条件报已完成，即使当天没跑。
+  const mainImgRun = (() => {
+    const TRACE_DIR = 'C:/Users/Administrator/AccioWork/automation-2026-09-30-15-00-01-291-b62b053d/.scheduled-workflows/generic/traces';
+    try {
+      // 优先使用显式标记（若执行体写 deliver/mainimage_<MMDD>.json）
+      const mk = path.join(QUALITY_DIR, 'deliver', `mainimage_${todayMMDD}.json`);
+      if (fs.existsSync(mk)) {
+        const md = JSON.parse(fs.readFileSync(mk, 'utf8'));
+        if (md && md.completed) return { at: md.finishedAt || `${todayStr} 16:30:00`, date: todayStr, src: 'marker' };
+      }
+      if (!fs.existsSync(TRACE_DIR)) return null;
+      const cands = fs.readdirSync(TRACE_DIR).filter(f => f.endsWith('.json'))
+        .map(f => ({ p: path.join(TRACE_DIR, f), m: fs.statSync(path.join(TRACE_DIR, f)).mtimeMs }))
+        .sort((a, b) => b.m - a.m).slice(0, 8);
+      for (const it of cands) {
+        let t; try { t = JSON.parse(fs.readFileSync(it.p, 'utf8')); } catch (e) { continue; }
+        // 提示词不在 request 字段里（request 只有任务摘要），特征词出现在 calls 中 → 按整份 trace 文本匹配
+        let raw = '';
+        try { raw = fs.readFileSync(it.p, 'utf8'); } catch (e) { continue; }
+        if (!raw.includes('主图') || !raw.includes('write-image')) continue;
+        if ((t.status || '') !== 'completed') continue;
+        const bj = new Date(it.m).toLocaleString('sv-SE', { timeZone: 'Asia/Shanghai' });
+        return { at: bj.slice(0, 19), date: bj.slice(0, 10), src: 'trace' };
+      }
+    } catch (e) {}
+    return null;
+  })();
+
+  // ⭐ 2026-11-19：未运行时的「上次运行」不再回退到写死的 2026-10-22，改为读取该轮次最新的 quality_state，
+  // 否则每天凌晨到该轮次运行前，任务卡都会把上次运行显示成 3 周前的硬编码值。
+  const stateSheetHist = round => {
+    try {
+      const dir = path.join(QUALITY_DIR, 'deliver');
+      const files = fs.readdirSync(dir)
+        .filter(f => round === 'wk'
+          ? (f.startsWith('quality_state_wk') && f.endsWith('.json'))
+          : (f === `quality_state_${round}.json`))
+        .map(f => ({ p: path.join(dir, f), m: fs.statSync(path.join(dir, f)).mtimeMs }))
+        .sort((a, b) => b.m - a.m);
+      if (!files.length) return null;
+      const qs = JSON.parse(fs.readFileSync(files[0].p, 'utf8'));
+      const sheets = [];
+      if (qs.benomi && qs.benomi.sheetUrl) sheets.push({ store: '贝诺美', name: qs.benomi.sheetName, url: qs.benomi.sheetUrl });
+      if (qs.nova && qs.nova.sheetUrl) sheets.push({ store: '诺瓦', name: qs.nova.sheetName, url: qs.nova.sheetUrl });
+      return { updatedAt: qs.updatedAt, sheets };
+    } catch (e) { return null; }
+  };
+  const hist11 = stateSheetHist('11');
+  const hist16 = stateSheetHist('16');
+  const histWk = stateSheetHist('wk');
+
   const jobConfig = {
     // 9点广告快照 (每天 09:00)
     'cron-1791593405507-bbdz97ef': {
@@ -1190,8 +1523,8 @@ function alignCronJobsData(dashboardData) {
       completedToday: today11QualityCompleted,
       runTimeToday: today11QualityTime,
       sheetsToday: today11QualitySheets,
-      latestRunHistorical: '2026-10-22 11:11:00',
-      historicalSheets: [
+      latestRunHistorical: (hist11 && hist11.updatedAt) || '2026-10-22 11:11:00',
+      historicalSheets: (hist11 && hist11.sheets.length) ? hist11.sheets : [
         { store: '贝诺美', name: '贝诺美询盘回复质量检查（10.21·11时）', url: 'https://alidocs.dingtalk.com/i/nodes/a9E05BDRVQbGeLzquZv9oK9eJ63zgkYA' },
         { store: '诺瓦', name: '诺瓦询盘回复质量检查（10.21·11时）', url: 'https://alidocs.dingtalk.com/i/nodes/kDnRL6jAJMn7NAkOsA4Okyrv8yMoPYe1' }
       ]
@@ -1235,8 +1568,8 @@ function alignCronJobsData(dashboardData) {
       completedToday: today16QualityCompleted,
       runTimeToday: today16QualityTime,
       sheetsToday: today16QualitySheets,
-      latestRunHistorical: '2026-10-22 16:41:00',
-      historicalSheets: [
+      latestRunHistorical: (hist16 && hist16.updatedAt) || '2026-10-22 16:41:00',
+      historicalSheets: (hist16 && hist16.sheets.length) ? hist16.sheets : [
         { store: '贝诺美', name: '贝诺美询盘回复质量检查（10.21·16时）', url: 'https://alidocs.dingtalk.com/i/nodes/QOG9lyrgJP0XLO25TR9r8B72JzN67Mw4' },
         { store: '诺瓦', name: '诺瓦询盘回复质量检查（10.21·16时）', url: 'https://alidocs.dingtalk.com/i/nodes/kDnRL6jAJMn7NAkOsA4Okyrv8yMoPYe1' }
       ]
@@ -1250,10 +1583,25 @@ function alignCronJobsData(dashboardData) {
         { store: '贝诺美', name: '贝诺美询盘回复质量检查（10.18-10.24）', url: 'https://alidocs.dingtalk.com/i/nodes/R1zknDm0WRYLzeZKSdl6padl8BQEx5rG' },
         { store: '诺瓦', name: '诺瓦询盘回复质量检查（10.18-10.24）', url: 'https://alidocs.dingtalk.com/i/nodes/QG53mjyd80EKgjdeuzRMNLrdW6zbX04v' }
       ],
-      latestRunHistorical: '2026-10-19 16:24:51',
+      latestRunHistorical: (histWk && histWk.updatedAt) || '2026-10-26 16:46:48',
+      historicalSheets: (histWk && histWk.sheets.length) ? histWk.sheets : [
+        { store: '贝诺美', name: '贝诺美询盘回复质量检查（10.18-10.24）', url: 'https://alidocs.dingtalk.com/i/nodes/R1zknDm0WDYLzeZKSdl6padl8BQEx5rG' },
+        { store: '诺瓦', name: '诺瓦询盘回复质量检查（10.18-10.24）', url: 'https://alidocs.dingtalk.com/i/nodes/QG53mjyd80EKgjdeuzRMNLrdW6zbX04v' }
+      ]
+    },
+    // 产品主图补录 (周一至周五 16:30)
+    // ⭐ 2026-11-19：原为「纯时钟推断」——过了 16:30 就无条件报「已完成 / 今天 16:30」，即使当天根本没跑。
+    // 改为读真实落盘标记 deliver/mainimage_<MMDD>.json（{"completed":true}），无标记一律按未完成处理。
+    'cron-1792569485324-y80m6yn2': {
+      targetHour: 16, targetMin: 30,
+      completedToday: !!(mainImgRun && mainImgRun.date === todayStr),
+      runTimeToday: (mainImgRun && mainImgRun.date === todayStr) ? mainImgRun.at : `${todayStr} 16:30:00`,
+      sheetsToday: [
+        { store: '贝诺美', name: '贝诺美询盘统计在线表格(含G列主图)', url: 'https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz' }
+      ],
+      latestRunHistorical: '2026-10-30 16:30:00',
       historicalSheets: [
-        { store: '贝诺美', name: '贝诺美询盘回复质量检查（10.11-10.17）', url: 'https://alidocs.dingtalk.com/i/nodes/20eMKjyp81E4MNdLuZ6NRAZR8xAZB1Gv' },
-        { store: '诺瓦', name: '诺瓦询盘回复质量检查（10.11-10.17）', url: 'https://alidocs.dingtalk.com/i/nodes/Obva6QBXJwkOZloBu7Xj54ggJn4qY5Pr' }
+        { store: '贝诺美', name: '贝诺美询盘统计在线表格(含G列主图)', url: 'https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz' }
       ]
     }
   };
@@ -1327,6 +1675,7 @@ function main() {
   const data = JSON.parse(fs.readFileSync(DASHBOARD_DATA_PATH, 'utf-8'));
   alignAdsData(data);
   alignRiskData(data);
+  alignInquirySync(data);
   alignQualityData(data);
   alignCronJobsData(data);
 

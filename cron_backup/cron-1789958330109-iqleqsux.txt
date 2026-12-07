@@ -1,0 +1,49 @@
+每日定时任务（2026-10-09 起固定为「双通道 · 双店顺序 · 各发一条」）：按 **贝诺美 → 诺瓦** 的顺序，两家各自增量更新自己的表，并**各发一条**钉钉通知（共两条，不要合并），优先由 Accio 机器人 Webhook 推送至通知群并 @李冰。
+
+【第一步·必读】用 read 工具完整读取：
+1. SOP（§0 双店路由表、六通道分工、六步流程、两道守卫）
+   C:\Users\Administrator\AccioWork\2026-09-21-09-43-56-994-8c86a82e\贝诺美询盘统计_在线表格与每日更新SOP.md
+2. 技能与其本地补充（含全部已验证接口与坑位）
+   C:\Users\Administrator\.accio\accounts\1771426563_410002\agents\DID-F456DA-03F456DAU1781751-6927-67BD0B\agent-core\skills\alibaba-inquiry-online-sheet\SKILL.md
+   同目录下 SKILL.patch.md、references\interfaces.md、references\pitfalls.md
+严格按它们执行，不要自行重新探索接口与选择器。
+
+【两店配置（sheetId 均为 kgqie6hm）】
+- 贝诺美 benomi：x_lid/mid=benomibeauty；nodeId YQBnd5ExVErqam47T602eEwnJyeZqMmz；URL https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz
+- 诺瓦 jnnova：x_lid/mid=jnnova；nodeId ZgpG2NdyVX9gQO0MF7GypobKJMwvDqPk；URL https://alidocs.dingtalk.com/i/nodes/ZgpG2NdyVX9gQO0MF7GypobKJMwvDqPk
+
+【通道分工（2026-10-09 打通，勿混用）】
+- **贝诺美 → 中继扩展**：派 browser 子代理（task 里不要写「内置浏览器」），驱动用户默认 profile 的 Chrome（中继端口 127.0.0.1:9236）。
+- **诺瓦 → CDP 直连**：sessions_spawn(agent_id="browser", browser_options={"cdp_endpoint":"127.0.0.1:9222"})。ChromeProfile2 必须处于「经典调试参数」启动状态：chrome.exe --user-data-dir=C:\Users\Administrator\ChromeProfile2 --remote-debugging-port=9222 --remote-allow-origins=* --no-first-run --no-default-browser-check。⚠️ 新版内置远程调试（chrome://inspect/#remote-debugging）会让 /json/version 返回 404，运行时直接拒绝 cdp_endpoint，不要用；内置浏览器（tab-iab-*）当前在 Settings 里被禁用，也不可用。
+- ⚠️ 诺瓦窗口的 xman_us_t 是**会话型 cookie**，窗口关闭即失效：若发现被重定向到 login.alibaba.com（只剩 mid / x_user 痕迹），停止该店并告警，**禁止自动登录**。
+- 某条通道连不上 → 该店停止并告警；不要用另一条通道硬凑，也不要猜店铺。
+
+【每店执行六步】
+Step 0 身份校验：读 x_lid / mid / x_user；决定性证据 = 本次返回记录的「负责人」去重集合命中该表既有负责人集合。身份未定前一律不写入。
+Step 1 断点：dws sheet csv-get --node <nodeId> --sheet-id kgqie6hm --range A1:F400，取最后一行「分配时间」。
+Step 2 增量窗口：startTime = 断点 + 1 秒（毫秒）；endTime = 运行时刻（毫秒）。必须传毫秒。
+Step 3 抓取 + 补全：接口 POST //message.alibaba.com/message/ajax/log/assignList.htm（**无** /feedback/）；买家名在 data.list[].contact.contactName；ctoken 现场取自 xman_us_t 且 ≠ csrf；subjectList 与 subjectListExtraInfo 的路径**必须含 /feedback/**；OKKI 面板等待 ≥15 秒并轮询、并发 ≤4；中文国家名只取 .alicrm-customer-detail-card 内 span.country-flag-label。
+Step 4 守卫 B + 写入：本次「负责人」去重集合与目标表既有负责人集合完全不相交（且本次 ≥2 个不同负责人）→ 疑似取到别家数据，停止写入并告警。通过后追加写入 A<下一个空行>（纯数据、无表头；日期格式如 2026/10/8 15:24:03，月/日/时不补零）。
+Step 5 回读验证 + 通知：csv-get 回读校验行数与首末行；再通过 Accio 机器人 Webhook 发送通知：`dws chat +messages-send-by-webhook --token e0409e2a025a2400fcf9ce75f0addfd8e4d858ea7f12182da134059a2288b673 --title "【询盘统计 · 已更新】" --text "<多行通知内容>" --at-users 0910526967840738 -y`；若 Webhook 异常则降级用 `dws chat +dm --to "李冰" --yes`。
+
+【⭐ 通知模板（硬性规范：必须使用列表项 - 分行、表格必须带名字，严禁单行堆叠与裸露URL）】：
+### 【询盘统计 · 已更新】
+
+- **店铺**：<贝诺美/诺瓦>
+- **增量窗口**：<起> → <止>
+- **新增条数**：N 条（另过滤 M 条表内已存在记录，其中 K 条为窗口边界重复）
+- **表格总记录**：X 条
+- **新增层级分布**：L0=a；L1=b；L2=c；L3=d；L4=e
+- **新增负责人分布**：<负责人>=n；<负责人>=n
+- **同步状态**：另一张表「<另一店名>」本次同步更新
+- **在线表格**：[📊 <贝诺美/诺瓦>询盘统计在线表格](<该店表格 URL>)
+
+- 每家**各发一条**，共两条。
+- 负责人分布口径（2026-09-29 用户要求，每次必带）：统计对象 = 本次**实际新增**行（不含被过滤的重复/边界重复行）；口径 = 新增行「负责人」列逐行计数；排序按条数降序、同数按负责人名升序；合计必须等于新增条数（自检）；无新增写「无」。
+- 无新增也要发，写明「今日无新增」。
+
+【硬性要求】
+1. 贝诺美用用户已登录的 Google Chrome（中继）；诺瓦用 CDP 直连。**禁止自动登录、禁止用账号密码登录、禁止改写用户 Chrome 会话。**
+2. 只写各自店铺的那一张表，绝不交叉写入。
+3. 任何字段拿不到就如实记「未获取」并在通知里说明缺口，严禁编造数据。
+4. 完成后回复说明：两店各自的通道与身份依据、增量窗口、新增条数、表格当前总行数、**本次新增的负责人分布**、通知发送结果（含 messageId 与回读校验结果）；被守卫拦住时说明是哪道守卫以及实际观察到的证据。

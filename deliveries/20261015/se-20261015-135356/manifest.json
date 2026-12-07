@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "status": "completed",
+  "subagent_id": "alibaba-rfq-discovery",
+  "selected_skill": "alibaba-rfq-discovery",
+  "delivery_dir": "C:\\Users\\Administrator\\AccioWork\\2026-10-15-11-55-15-676-b194600f\\deliveries\\20261015\\se-20261015-135356",
+  "entry": "F. 报价权益",
+  "summary_path": "",
+  "artifacts": [
+    {
+      "path": "C:\\Users\\Administrator\\AccioWork\\2026-10-15-11-55-15-676-b194600f\\deliveries\\20261015\\se-20261015-135356\\direct_answer.md",
+      "type": "document",
+      "visibility": "internal",
+      "summary": "RFQ 报价权益实时查询结论正文"
+    }
+  ],
+  "facts": {
+    "店铺": "Alibaba店铺1号",
+    "普通报价权益可用条数": 9,
+    "金牌商机报价权益可用条数": 5,
+    "银牌优享商机权益可用条数": 2,
+    "畅行权益可用条数": 5,
+    "报价置顶权益可用条数": 5,
+    "当月服务预测分": 12,
+    "上月服务评定分": 25,
+    "本月已使用报价权益条数": 1,
+    "本月6h内报价数": 1,
+    "本月买家回复数": 0,
+    "本月RFQ实收GMV": "0.0"
+  },
+  "coverage": {
+    "status": "complete",
+    "sources": [
+      {
+        "name": "workctl icbu rfq rfq-quote-rights-detail --format json",
+        "status": "complete",
+        "records": 11,
+        "missing": ""
+      }
+    ]
+  },
+  "evidence_refs": [
+    {
+      "fact": "普通报价权益剩余 9 条",
+      "source": "tool",
+      "ref": "workctl icbu rfq rfq-quote-rights-detail",
+      "field": "availableQuoteEquity"
+    },
+    {
+      "fact": "金牌商机报价权益 5 条",
+      "source": "tool",
+      "ref": "workctl icbu rfq rfq-quote-rights-detail",
+      "field": "availableGoldQuoteEquity"
+    },
+    {
+      "fact": "银牌优享商机权益 2 条",
+      "source": "tool",
+      "ref": "workctl icbu rfq rfq-quote-rights-detail",
+      "field": "availableSilverEnjoyEquity"
+    },
+    {
+      "fact": "畅行权益 5 条",
+      "source": "tool",
+      "ref": "workctl icbu rfq rfq-quote-rights-detail",
+      "field": "availableTravelEquity"
+    },
+    {
+      "fact": "报价置顶权益 5 条",
+      "source": "tool",
+      "ref": "workctl icbu rfq rfq-quote-rights-detail",
+      "field": "availableTopQuoteEquity"
+    },
+    {
+      "fact": "当月服务预测分 12，上月服务评定分 25",
+      "source": "tool",
+      "ref": "workctl icbu rfq rfq-quote-rights-detail",
+      "field": "currentMonthPredictScore/lastMonthEvaluateScore"
+    },
+    {
+      "fact": "本月已使用报价权益 1 条、6h 内报价数 1、买家回复数 0、RFQ 实收 GMV 0.0",
+      "source": "tool",
+      "ref": "workctl icbu rfq rfq-quote-rights-detail",
+      "field": "currentMonthUsedEquityCount/currentMonth6HourQuoteCount/currentMonthQuoteReplyCount/currentMonthRfqGmv"
+    }
+  ]
+}

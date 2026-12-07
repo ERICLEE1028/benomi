@@ -11,6 +11,90 @@ const HTML_FILE = path.join(__dirname, 'dashboard.html');
 
 const data = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
 
+// ===== F 段：退款/售后「进行中」单量（2026-10-29 新增，缺省兜底） =====
+function refundOf(storeKey) {
+  const s = (data.stores && data.stores[storeKey]) || {};
+  const r = s.refund || {};
+  const has = r.available === true && r.total !== null && r.total !== undefined && Number.isFinite(Number(r.total));
+  return {
+    has,
+    total: has ? Number(r.total) : null,
+    breakdown: r.breakdown_text || '纠纷 – ｜ 拒付 – ｜ 售后 –',
+    terminal: r.terminal_text || '',
+    items: Array.isArray(r.items) ? r.items : [],
+    captured: r.captured_at ? String(r.captured_at).replace('T', ' ').slice(5, 16) : '',
+    round: r.round || (s.risk && s.risk.latest_round) || ''
+  };
+}
+const rfB = refundOf('benomi');
+const rfN = refundOf('nova');
+
+function refundItemHtml(rf, accent) {
+  const alert = rf.has && rf.total > 0;
+  const style = alert ? 'background: #FEF2F2; padding: 6px 8px; border-radius: 4px;' : '';
+  const titleStyle = alert ? 'color: #991B1B; font-weight: 700;' : '';
+  const valueColor = alert ? '#DC2626' : (rf.has ? (accent || '#059669') : '#94A3B8');
+  const valueText = rf.has
+    ? `${rf.total} 条 (${rf.breakdown})`
+    : '未获取';
+  const stamp = rf.captured ? `<span style="color: #94A3B8; font-weight: 400; font-size: 11px;"> · ${rf.captured}</span>` : '';
+  return `<div class="detail-item" style="${style}">
+              <span class="detail-title" style="${titleStyle}">
+                ${alert ? '🚨 ' : ''}退款/售后进行中
+              </span>
+              <span class="detail-value" style="color: ${valueColor}; font-size: 13px; font-weight: 700;">
+                ${valueText}${stamp}
+              </span>
+            </div>`;
+}
+
+// ===== G 段：新增不足五星评价（2026-10-29 新增，缺省兜底） =====
+function reviewOf(storeKey) {
+  const s = (data.stores && data.stores[storeKey]) || {};
+  const r = s.review || {};
+  const has = r.available === true && Number.isFinite(Number(r.new_count));
+  return {
+    has,
+    newCount: has ? Number(r.new_count) : null,
+    lowStar: has && Number.isFinite(Number(r.low_star_total)) ? Number(r.low_star_total) : null,
+    items: Array.isArray(r.items) ? r.items : [],
+    windowItems: Array.isArray(r.window_items) ? r.window_items : [],
+    windowDays: Number.isFinite(Number(r.window_days)) ? Number(r.window_days) : 30,
+    captured: r.captured_at ? String(r.captured_at).replace('T', ' ').slice(5, 16) : ''
+  };
+}
+const rvB = reviewOf('benomi');
+const rvN = reviewOf('nova');
+
+function reviewItemHtml(rv, accent) {
+  const winLabel = `近${rv.windowDays}天`;
+  const low = rv.lowStar === null ? null : rv.lowStar;
+  const alert = rv.has && low !== null && low > 0;
+  const style = alert ? 'background: #FEF2F2; padding: 6px 8px; border-radius: 4px;' : '';
+  const titleStyle = alert ? 'color: #991B1B; font-weight: 700;' : '';
+  const valueColor = alert ? '#DC2626' : (rv.has ? (accent || '#059669') : '#94A3B8');
+  let valueText = !rv.has ? '未获取' : `${winLabel}差评 ${low === null ? '未获取' : low + ' 条'}`;
+  if (rv.has && rv.newCount > 0) valueText += `（本轮新增 ${rv.newCount} 条）`;
+  if (alert) {
+    const first = (rv.windowItems[0] || rv.items[0] || {});
+    const bits = [];
+    if (first.rating) bits.push(`${first.rating} 星`);
+    if (first.buyer) bits.push(first.buyer);
+    if (first.country) bits.push(first.country);
+    if (first.time) bits.push(first.time);
+    if (bits.length) valueText += ` · ${bits.join(' · ')}${low > 1 ? ' 等' : ''}`;
+  }
+  const stamp = rv.captured ? `<span style="color: #94A3B8; font-weight: 400; font-size: 11px;"> · ${rv.captured}</span>` : '';
+  return `<div class="detail-item" style="${style}">
+              <span class="detail-title" style="${titleStyle}">
+                ${alert ? '🚨 ' : ''}近${rv.windowDays}天差评
+              </span>
+              <span class="detail-value" style="color: ${valueColor}; font-size: 13px; font-weight: 700;">
+                ${valueText}${stamp}
+              </span>
+            </div>`;
+}
+
 const htmlContent = `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -543,6 +627,8 @@ const htmlContent = `<!DOCTYPE html>
               <span class="detail-title">平台严重违规</span>
               <span class="detail-value" style="color: #059669;">0 条未读通知 (安全)</span>
             </div>
+            ${refundItemHtml(rfB, '#059669')}
+            ${reviewItemHtml(rvB, '#059669')}
             <div class="detail-item">
               <span class="detail-title">待发货履约管控</span>
               <span class="detail-value" style="color: #059669;">0 逾期 / 0 临期 (共 6 单，最近 14.02 天)</span>
@@ -581,6 +667,8 @@ const htmlContent = `<!DOCTYPE html>
               <span class="detail-title">平台严重违规</span>
               <span class="detail-value" style="color: #059669;">0 条未读通知 (安全)</span>
             </div>
+            ${refundItemHtml(rfN, '#059669')}
+            ${reviewItemHtml(rvN, '#059669')}
             <div class="detail-item">
               <span class="detail-title">待发货履约管控</span>
               <span class="detail-value" style="color: #059669;">0 逾期 / 0 临期 (共 4 单，最近 40.06 天)</span>
@@ -684,6 +772,8 @@ const htmlContent = `<!DOCTYPE html>
           <div style="font-size: 13px; font-weight: 700; color: #2563EB; margin-bottom: 8px;">平台风控与资金 (含商品雷达补充项)</div>
           <div class="detail-list">
             <div class="detail-item"><span class="detail-title">商品雷达待整改</span><span class="detail-value" style="color: #059669;">${data.stores.benomi.risk.product_radar}</span></div>
+            <div class="detail-item"><span class="detail-title">退款/售后进行中</span><span class="detail-value" style="color: ${rfB.has && rfB.total > 0 ? '#DC2626' : (rfB.has ? '#059669' : '#94A3B8')}; font-weight: 700;">${rfB.has ? `${rfB.total} 条 (${rfB.breakdown})` : '未获取'}</span></div>
+            <div class="detail-item"><span class="detail-title">近${rvB.windowDays}天差评</span><span class="detail-value" style="color: ${rvB.has && rvB.lowStar > 0 ? '#DC2626' : (rvB.has ? '#059669' : '#94A3B8')}; font-weight: 700;">${rvB.has ? `${rvB.lowStar === null ? '未获取' : rvB.lowStar + ' 条'}${rvB.newCount > 0 ? `（本轮新增 ${rvB.newCount} 条）` : ''}` : '未获取'}</span></div>
             <div class="detail-item"><span class="detail-title">直通车当前可用余额</span><span class="detail-value" style="font-weight: 700; color: #2563EB;">¥${data.stores.benomi.risk.balance.toFixed(2)} (${data.stores.benomi.risk.balance_source || '实时同步'})</span></div>
             <div class="detail-item"><span class="detail-title">RFQ 普通报价权益</span><span class="detail-value" style="color: #059669; font-weight: 600;">${data.stores.benomi.risk.rfq_quota} 条剩余 (${data.stores.benomi.risk.rfq_used_detail})</span></div>
             <div class="detail-item"><span class="detail-title">最新质检日检 (${data.stores.benomi.daily_quality.target_date})</span><span class="detail-value" style="color: #059669; font-weight: 700;">${data.stores.benomi.daily_quality.passed}/${data.stores.benomi.daily_quality.total_checked} 合格 (${data.stores.benomi.daily_quality.pass_rate}%)</span></div>
@@ -810,6 +900,8 @@ const htmlContent = `<!DOCTYPE html>
           <div style="font-size: 13px; font-weight: 700; color: #7C3AED; margin-bottom: 8px;">平台风控与资金 (含商品雷达补充项)</div>
           <div class="detail-list">
             <div class="detail-item"><span class="detail-title">商品雷达待整改</span><span class="detail-value" style="color: #059669;">${data.stores.nova.risk.product_radar}</span></div>
+            <div class="detail-item"><span class="detail-title">退款/售后进行中</span><span class="detail-value" style="color: ${rfN.has && rfN.total > 0 ? '#DC2626' : (rfN.has ? '#059669' : '#94A3B8')}; font-weight: 700;">${rfN.has ? `${rfN.total} 条 (${rfN.breakdown})` : '未获取'}</span></div>
+            <div class="detail-item"><span class="detail-title">近${rvN.windowDays}天差评</span><span class="detail-value" style="color: ${rvN.has && rvN.lowStar > 0 ? '#DC2626' : (rvN.has ? '#059669' : '#94A3B8')}; font-weight: 700;">${rvN.has ? `${rvN.lowStar === null ? '未获取' : rvN.lowStar + ' 条'}${rvN.newCount > 0 ? `（本轮新增 ${rvN.newCount} 条）` : ''}` : '未获取'}</span></div>
             <div class="detail-item"><span class="detail-title">直通车当前可用余额</span><span class="detail-value" style="font-weight: 700; color: #7C3AED;">¥${data.stores.nova.risk.balance.toFixed(2)} (${data.stores.nova.risk.balance_source || '实时同步'})</span></div>
             <div class="detail-item"><span class="detail-title">可用报价权益 (直读真实)</span><span class="detail-value" style="color: #DC2626; font-weight: 700;">${data.stores.nova.risk.rfq_quota} 条剩余 (${data.stores.nova.risk.rfq_used_detail})</span></div>
             <div class="detail-item"><span class="detail-title">最新质检日检 (${data.stores.nova.daily_quality.target_date})</span><span class="detail-value" style="color: #059669; font-weight: 700;">${data.stores.nova.daily_quality.passed}/${data.stores.nova.daily_quality.total_checked} 合格 (${data.stores.nova.daily_quality.pass_rate}%)</span></div>
@@ -916,8 +1008,8 @@ const htmlContent = `<!DOCTYPE html>
   <div id="view-cron" class="view-content">
     <div class="card">
       <div class="card-header">
-        <div class="card-title">⏱️ 8 大定时任务配置、状态与最新在线表格直通链接</div>
-        <span class="badge badge-ok">全部 8 项任务持续监控中</span>
+        <div class="card-title">⏱️ 9 大定时任务配置、状态与最新在线表格直通链接</div>
+        <span class="badge badge-ok">全部 9 项任务持续监控中</span>
       </div>
       <div class="table-container">
         <table>

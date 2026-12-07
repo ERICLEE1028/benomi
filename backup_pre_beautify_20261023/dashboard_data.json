@@ -1,0 +1,564 @@
+{
+  "last_synced_at": "2026/10/23 09:15:02",
+  "system_status": {
+    "benomi_relay": {
+      "channel": "默认 Chrome 中继扩展 (Port 9236)",
+      "status": "normal",
+      "x_lid": "benomibeauty",
+      "last_health_check": "2026-10-15 11:18:00"
+    },
+    "nova_cdp": {
+      "channel": "ChromeProfile2 CDP 直连 (Port 9222)",
+      "status": "normal",
+      "x_lid": "jnnova",
+      "last_health_check": "2026-10-15 11:18:00"
+    }
+  },
+  "stores": {
+    "benomi": {
+      "name": "贝诺美",
+      "code": "benomibeauty",
+      "type": "美妆/个护平台",
+      "s1_threshold": "< 60 分钟 (1小时)",
+      "node_id": "YQBnd5ExVErqam47T602eEwnJyeZqMmz",
+      "base_sheet_url": "https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz",
+      "ads": {
+        "latest_round": "09:00 轮 (PT 2026-10-22 真实数据)",
+        "spend": 863.27,
+        "active_campaigns": 2,
+        "paused_excluded": 1,
+        "cvr3_leads": 6,
+        "top3_products": [
+          "62891048210",
+          "62893450912",
+          "62879012345"
+        ],
+        "sheet_name": "贝诺美 · 直通车消耗与转化统计（2026-10-14）",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/o14dA3GK8g7wkNobsvqq06QB89ekBD76"
+      },
+      "risk": {
+        "latest_round": "14:30 轮",
+        "violations": 0,
+        "order_alerts": 0,
+        "balance": 118.01,
+        "balance_threshold": 1000,
+        "rfq_quota": 9,
+        "rfq_expire": "2026-10-31",
+        "rfq_used_detail": "本月已用 2 条（按业务员：Lily Qie 2 条）",
+        "status": "warning",
+        "rfq_warning": "普通报价权益仅剩9条，处于临界警戒线",
+        "product_radar": "0 个 (暂无待整改任务)",
+        "delivery_type": "webhook",
+        "delivery_desc": "Accio 机器人 Webhook 专属群推送",
+        "balance_source": "广告消耗快照 (09:00轮)",
+        "balance_at": 1792717343000
+      },
+      "inquiry_sync": {
+        "latest_round": "2026-10-14 15:00 轮",
+        "incremental_count": 2,
+        "latest_assign_time": "2026-10-14 14:52:10",
+        "sheet_name": "贝诺美询盘分配与客户沉淀总表",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz"
+      },
+      "daily_quality": {
+        "latest_round": "2026-10-21（16:00 轮）",
+        "target_date": "2026-10-21",
+        "total_checked": 7,
+        "passed": 5,
+        "failed": 1,
+        "pending": 1,
+        "pass_rate": 71.43,
+        "gate_pass_rate": 100,
+        "night_relax_hits": 1,
+        "sheet_name": "贝诺美询盘回复质量检查（10.21·16时）",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/dpYLaezmVN76GOXrsNl5zkzPJrMqPxX6",
+        "records": [
+          {
+            "inquiry_time": "2026-10-14 03:56:12",
+            "buyer": "Pereira Ana Catarina",
+            "sales": "Monica",
+            "status": "合格",
+            "reason": "-",
+            "resp_time": "2小时47分",
+            "night_relax": "是 (分配 03:56 -> 截止 10:00:00，06:43 回复达标)",
+            "track_count": 3,
+            "gate_diff_sec": 1.2,
+            "summary": "买家咨询超微小气泡仪器配件及探头。业务员于早晨及时回复并解答。买家已读卖家最后一条消息（10-14 07:10）。"
+          },
+          {
+            "inquiry_time": "2026-10-14 10:15:30",
+            "buyer": "nicolas spritzer",
+            "sales": "王敏",
+            "status": "合格",
+            "reason": "-",
+            "resp_time": "1 分钟 (原始42秒，按1分钟计)",
+            "night_relax": "否",
+            "track_count": 4,
+            "gate_diff_sec": -1.2,
+            "summary": "买家咨询激光脱毛仪批发价与MOQ。首响迅速并发送规格表。买家已读卖家最后一条消息（10-14 10:45）。"
+          }
+        ],
+        "samples": [
+          {
+            "inquiry_time": "2026-10-21 00:00:22",
+            "buyer": "ire gomez",
+            "sales": "Harper Mu",
+            "verdict": "合格",
+            "reason": "—",
+            "resp_time": "7 小时 11 分钟",
+            "track_count": "4",
+            "summary": "买家以 Portable Tesla EMS 肌肉塑形仪（TeslaSculpt 系列，1 套）询盘卡发起咨询。自动接待先答产品来源与用途问询；业务员 Harper 上午补发公司介绍与多张实机图，说明可选二手柄或四手柄、以及是否含 RF 功能。买家未读卖家最后一条消息（2026-10-21 22:05:33）（自动）。"
+          },
+          {
+            "inquiry_time": "2026-10-21 00:24:08",
+            "buyer": "Amani Messaad",
+            "sales": "Jay Li",
+            "verdict": "合格",
+            "reason": "—",
+            "resp_time": "6 小时 15 分钟",
+            "track_count": "3",
+            "summary": "买家（法语）以二极管激光脱毛机询盘卡发起，逐条追问手柄输出功率（如 600W）、波长与售后等参数。卖家上午致意，下午逐条以法语答复：美国 Coherent 激光器 300W、755+808+1064nm 三波长、单手柄、整机保修 1 年，并说明首单为试单。卖家最后询问其预算以便推荐配置。买家未读卖家最后一条消息（2026-10-21 18:29:43）。"
+          },
+          {
+            "inquiry_time": "2026-10-21 00:37:07",
+            "buyer": "Emad Alsokary",
+            "sales": "Miya Zhang",
+            "verdict": "不合格",
+            "reason": "前 3 次人工追踪未图文并茂",
+            "resp_time": "5 小时 36 分钟",
+            "track_count": "2",
+            "summary": "买家以 Cryoskin 4.0 冷冻溶脂／EMS 塑形机询盘卡发起（标价 650–1,540 美元）。自动接待先答产品与用途；业务员 Miya 早上发公司介绍，随后仅回复「已请同事跟进」，未提供参数或图片。买家未读卖家最后一条消息（2026-10-21 08:29:05）。"
+          },
+          {
+            "inquiry_time": "2026-10-21 00:56:26",
+            "buyer": "Peter Kisfali",
+            "sales": "Daniel Wang",
+            "verdict": "合格",
+            "reason": "—",
+            "resp_time": "6 小时 30 分钟",
+            "track_count": "8",
+            "summary": "买家询问 2/4 手柄 TeslaSculpt 塑形机的 DDP 到岸价，并提供匈牙利收件地址。卖家发送多角度实机图、说明 150Hz，报机器 2459 美元、DDP 卡车门到门 35–40 天。次日买家追问是否空运 DDP，卖家报空运 674 美元、13–17 天并包清关税费，随后询问其意见。买家已读卖家最后一条消息（2026-10-22 13:57:15）。"
+          },
+          {
+            "inquiry_time": "2026-10-21 03:23:17",
+            "buyer": "Miguel Bioasis",
+            "sales": "Daniel Wang",
+            "verdict": "合格",
+            "reason": "—",
+            "resp_time": "4 小时 4 分钟",
+            "track_count": "4",
+            "summary": "买家（西语）以 Cryo Toning／Shockwave／EMS 三合一冷冻塑形机询盘卡发起，说明用于筹建中的 Spa、若效果好会批发。卖家以西班牙语介绍三档配置并逐档发送图片，说明三种技术结合比单一冷冻减重效果高 33%，并解释圆头手柄与方形静态手柄的区别。卖家最后询问其选择哪一档配置。买家未读卖家最后一条消息（2026-10-21 09:12:41）。"
+          },
+          {
+            "inquiry_time": "2026-10-21 09:57:13",
+            "buyer": "Natalia Oyaneder",
+            "sales": "Yuli Guo",
+            "verdict": "未判定",
+            "reason": "—",
+            "resp_time": "-",
+            "track_count": "-",
+            "summary": "无法判定：该询价单仅在「垃圾询价」中命中且无「查看详情」入口，未采到任何会话内容。"
+          },
+          {
+            "inquiry_time": "2026-10-21 13:29:11",
+            "buyer": "Ferenc Pollak",
+            "sales": "Celin Wang",
+            "verdict": "合格",
+            "reason": "—",
+            "resp_time": "4 分钟",
+            "track_count": "7",
+            "summary": "买家以 Mini Laser Diode Epilator（755/808/1064nm 家用冰点脱毛仪）产品卡发起，自述为匈牙利分销商并索要机器价格与运费。卖家报 699 美元并发送参数与多张实拍图；买家后反馈另一供应商同款便宜 100 美元（599 美元）并要求降价，卖家询问对方配置是否一致、强调 18 年制造与品质保障。买家表示需先与其客户谈定，卖家回复期待好消息。买家已读卖家最后一条消息（2026-10-21 22:26:39）。"
+          }
+        ]
+      },
+      "weekly_quality": {
+        "date_range": "2026-10-11 – 2026-10-17（7 天）",
+        "run_time": "2026-10-19 16:26:26",
+        "total": 32,
+        "passed": 25,
+        "failed": 5,
+        "pending": 2,
+        "pass_rate": 78.13,
+        "gate_passed": 21,
+        "s1_fail_count": 2,
+        "s2_fail_count": 2,
+        "s3_fail_count": 4,
+        "sheet_name": "贝诺美询盘回复质量检查（10.11-10.17）",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/20eMKjyp81E4MNdLuZ6NRAZR8xAZB1Gv",
+        "failed_samples": [
+          {
+            "inquiry_time": "2026/10/11 0:51:19",
+            "buyer": "Luca Randisi",
+            "sales": "Miya Zhang",
+            "reason": "人工追踪不足（2 次 < 3）；前 3 次人工追踪未图文并茂",
+            "resp_time": "7 小时 7 分钟",
+            "track_count": "2",
+            "summary": "买家 Luca Randisi 说明自己在欧洲（法国、比利时、意大利、西班牙）通过 Meta 与 Google 广告做美容器械线上销售，寻求能紧密配合的中国供应商，首批仅计划采购 1–2 台样品试水。卖家介绍公司为工贸一体，主营美容仪、射频仪、二极管脱毛激光、塑形仪与水氧嫩肤仪并持 CE、MDD、RoHS 认证，并询问预计采购量。买家已读卖家最后一条消息（2026-10-11 14:53:59）。"
+          },
+          {
+            "inquiry_time": "2026/10/11 23:38:39",
+            "buyer": "Eli bosk",
+            "sales": "Harper Mu",
+            "reason": "人工追踪不足（1 次 < 3）；前 3 次人工追踪未图文并茂",
+            "resp_time": "7 小时 35 分钟",
+            "track_count": "1",
+            "summary": "买家 Eli bosk 咨询 Hydro Dermabrasion 水氧清洁溶液，询问能否完全定制（去掉现有贴标）、起订量与价格。卖家最后询问其想法。买家已读卖家最后一条消息（2026-10-14 09:34:10）。"
+          },
+          {
+            "inquiry_time": "2026/10/13 7:44:51",
+            "buyer": "Jordin Lynn",
+            "sales": "Harper Mu",
+            "reason": "人工追踪不足（2 次 < 3）",
+            "resp_time": "1 分钟",
+            "track_count": "2",
+            "summary": "买家 Jordin Lynn 咨询皮肤与头皮分析仪，希望以 OEM/ODM 方式长期合作并强调需先签 NDA 保护其知识产权。卖家表示将由同事 Angela 对接。买家未读卖家最后一条消息（2026-10-13 08:27:04）。"
+          },
+          {
+            "inquiry_time": "2026/10/15 5:07:32",
+            "buyer": "Piedad PintoMulas",
+            "sales": "Daniel Wang",
+            "reason": "人工追踪不足（1 次 < 3）；前 3 次人工追踪未图文并茂",
+            "resp_time": "1 小时 58 分钟",
+            "track_count": "1",
+            "summary": "买家 Piedad PintoMulas 通过产品卡片咨询 2024 Portable Cryotherapy Cryolipolysis EMS 冷冻溶脂/紧肤塑形机。卖家回复将请同事对接跟进。买家未读卖家最后一条消息（2026-10-15 07:05:53）。"
+          },
+          {
+            "inquiry_time": "2026/10/17 2:21:44",
+            "buyer": "Mirna DiazFalcao",
+            "sales": "Yuli Guo",
+            "reason": "人工追踪不足（2 次 < 3）",
+            "resp_time": "6 小时 12 分钟",
+            "track_count": "2",
+            "summary": "买家 Mirna DiazFalcao 通过产品卡片咨询 Professional 3D 数字面部皮肤检测仪。卖家说明报告模式（综合报告、部门报告等）。买家未读卖家最后一条消息（2026-10-19 11:51:11）。"
+          }
+        ]
+      }
+    },
+    "nova": {
+      "name": "诺瓦",
+      "code": "jnnova",
+      "type": "激光/智能制造平台",
+      "s1_threshold": "< 120 分钟 (2小时)",
+      "node_id": "ZgpG2NdyVX9gQO0MF7GypobKJMwvDqPk",
+      "base_sheet_url": "https://alidocs.dingtalk.com/i/nodes/ZgpG2NdyVX9gQO0MF7GypobKJMwvDqPk",
+      "ads": {
+        "latest_round": "09:00 轮 (PT 2026-10-22 真实数据)",
+        "spend": 531.38,
+        "active_campaigns": 1,
+        "paused_excluded": 0,
+        "cvr3_leads": 1,
+        "top3_products": [
+          "71029384756",
+          "71029384757",
+          "71029384758"
+        ],
+        "sheet_name": "诺瓦 · 直通车消耗与转化统计（2026-10-14）",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/r1R7q3QmWem2lMoRFKppLmPDWxkXOEP2"
+      },
+      "risk": {
+        "latest_round": "14:30 轮",
+        "violations": 0,
+        "order_alerts": 0,
+        "balance": 3320.6,
+        "balance_threshold": 1000,
+        "rfq_quota": 50,
+        "rfq_expire": "2027-01-18",
+        "rfq_used_detail": "本月已用 20 条（按业务员：Mark Zhang 9 条、Hale He 6 条、IVA ZHANG 5 条）",
+        "status": "normal",
+        "rfq_warning": "权益充裕",
+        "product_radar": "0 个 (暂无待整改任务)",
+        "delivery_type": "webhook",
+        "delivery_desc": "Accio 机器人 Webhook 专属群推送",
+        "balance_source": "广告消耗快照 (09:00轮)",
+        "balance_at": 1792717351000
+      },
+      "inquiry_sync": {
+        "latest_round": "2026-10-14 15:00 轮",
+        "incremental_count": 1,
+        "latest_assign_time": "2026-10-14 11:20:05",
+        "sheet_name": "诺瓦询盘分配与客户沉淀总表",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/ZgpG2NdyVX9gQO0MF7GypobKJMwvDqPk"
+      },
+      "daily_quality": {
+        "latest_round": "2026-10-21（16:00 轮）",
+        "target_date": "2026-10-21",
+        "total_checked": 4,
+        "passed": 3,
+        "failed": 0,
+        "pending": 1,
+        "pass_rate": 75,
+        "gate_pass_rate": 100,
+        "night_relax_hits": 0,
+        "notice": "源表截至11:00尚无10-14新增记录（最新为10-13 22:14:31），待15:00同步后于16:00轮全量复检",
+        "sheet_name": "诺瓦询盘回复质量检查（10.21·16时）",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/kDnRL6jAJMn7NAkOsA4Okyrv8yMoPYe1",
+        "records": [],
+        "samples": [
+          {
+            "inquiry_time": "2026-10-21 01:48:50",
+            "buyer": "mswd mqdry",
+            "sales": "Mark Zhang",
+            "verdict": "合格",
+            "reason": "—",
+            "resp_time": "6 小时 43 分钟",
+            "track_count": "5",
+            "summary": "买家询问 Cummins／Stamford 72.5kVA 与 50kVA 柴油发电机是否有货，随后改称两种功率各要 50 台。卖家发送机组图并确认是静音型带 ATS 自动切换，追问具体功率与电压／频率／相数；买家以「直接报价，不然别问无用的问题」回应，卖家说明需先确认需求才能报准价。买家已读卖家最后一条消息（2026-10-21 14:09:08）。"
+          },
+          {
+            "inquiry_time": "2026-10-21 19:56:17",
+            "buyer": "Abeta Tilahun",
+            "sales": "IVA ZHANG",
+            "verdict": "合格",
+            "reason": "—",
+            "resp_time": "3 分钟",
+            "track_count": "2",
+            "summary": "买家以 16kW／20kVA 静音柴油发电机询盘卡发起，并提交埃塞俄比亚 Hossana 的收货地址。卖家两次追问所需功率与数量，随后确认是否要 20kVA 拖车式机组并发送 1 张机组图。次日卖家再次跟进，询问该配置是否符合项目需求。买家未读卖家最后一条消息（2026-10-22 11:13:23）。"
+          },
+          {
+            "inquiry_time": "2026-10-21 20:07:56",
+            "buyer": "Min Maria",
+            "sales": "Mark Zhang",
+            "verdict": "合格",
+            "reason": "—",
+            "resp_time": "2 分钟",
+            "track_count": "3",
+            "summary": "买家以 24/30/40kVA 开架式柴油发电机（全铜 alternator、120/240V 单相 60Hz）询盘卡发起。卖家介绍 7000㎡ 厂房与质保，次日补发 3 张机组图并说明所有机组经第三方权威机构检测认证。卖家随后追问用途与配置以便报准价。买家未读卖家最后一条消息（2026-10-22 10:43:05）。"
+          },
+          {
+            "inquiry_time": "2026-10-21 23:56:21",
+            "buyer": "Sujun Hu",
+            "sales": "IVA ZHANG",
+            "verdict": "未判定",
+            "reason": "—",
+            "resp_time": "-",
+            "track_count": "-",
+            "summary": "无法判定：该询价单按客户名在询盘列表与垃圾询价中均未命中，未采到任何会话内容。"
+          }
+        ]
+      },
+      "weekly_quality": {
+        "date_range": "2026-10-11 – 2026-10-17（7 天）",
+        "run_time": "2026-10-19 16:26:27",
+        "total": 16,
+        "passed": 11,
+        "failed": 4,
+        "pending": 1,
+        "pass_rate": 68.75,
+        "gate_passed": 21,
+        "s1_fail_count": 1,
+        "s2_fail_count": 4,
+        "s3_fail_count": 6,
+        "sheet_name": "诺瓦询盘回复质量检查（10.11-10.17）",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/Obva6QBXJwkOZloBu7Xj54ggJn4qY5Pr",
+        "failed_samples": [
+          {
+            "inquiry_time": "2026/10/11 1:18:26",
+            "buyer": "Susana Vignali",
+            "sales": "Mark Zhang",
+            "reason": "首响超时（11 小时 1 分钟，阈值 基础 120 分钟／夜间截止 2026-10-11 10:00:00）",
+            "resp_time": "11 小时 1 分钟",
+            "track_count": "3",
+            "summary": "买家 Susana Vignali 通过询盘卡片咨询 50kVA 单相静音柴油发电机组（50/60Hz）。卖家多次回访询问其进度。买家未读卖家最后一条消息（2026-10-12 10:42:23）。"
+          },
+          {
+            "inquiry_time": "2026/10/13 22:14:31",
+            "buyer": "chiyembekezo kasambara",
+            "sales": "IVA ZHANG",
+            "reason": "首响超时（8 小时 2 分钟，阈值 基础 120 分钟）",
+            "resp_time": "8 小时 2 分钟",
+            "track_count": "4",
+            "summary": "买家 chiyembekezo kasambara 通过回复卡片咨询 Cummins 15KVA–75kVA 便携式柴油发电机（单相 220V，家庭与农场应急，需求 20kVA–3000kVA）。卖家强调 20 年经验与品质保障。买家已读卖家最后一条消息（2026-10-14 14:34:23）。"
+          },
+          {
+            "inquiry_time": "2026/10/15 11:29:58",
+            "buyer": "Teboho Seseli",
+            "sales": "Hale He",
+            "reason": "前 3 次人工追踪未图文并茂",
+            "resp_time": "4 分钟",
+            "track_count": "4",
+            "summary": "买家 Teboho Seseli 询问二手 60kVA Cummins 发电机的价格。卖家说明自己是柴油发电机直接生产厂家。买家已读卖家最后一条消息（2026-10-16 14:38:40）。"
+          },
+          {
+            "inquiry_time": "2026/10/16 1:38:05",
+            "buyer": "Marta Saputra",
+            "sales": "Mark Zhang",
+            "reason": "前 3 次人工追踪未图文并茂",
+            "resp_time": "7 小时 2 分钟",
+            "track_count": "8",
+            "summary": "买家（Putra）自称印尼进口商，询问 70kVA 与 125kVA 静音机组报价并给出目标价。卖家回复其目标价过低、难以成交。买家未读卖家最后一条消息（2026-10-16 22:03:23）。"
+          }
+        ]
+      }
+    }
+  },
+  "weekly_quality": {
+    "date_range": "2026-10-11 – 2026-10-17（7 天）",
+    "run_time": "2026-10-19 16:26:26",
+    "total_inquiries": 48,
+    "benomi_total": 32,
+    "benomi_passed": 25,
+    "benomi_failed": 5,
+    "benomi_pending": 2,
+    "nova_total": 16,
+    "nova_passed": 11,
+    "nova_failed": 4,
+    "nova_pending": 1
+  },
+  "cron_jobs": [
+    {
+      "id": "cron-1791593405507-bbdz97ef",
+      "name": "广告消耗快照-每日9点",
+      "schedule": "0 9 * * *",
+      "type": "广告快照 (9时轮)",
+      "target": "双店 (贝诺美 + 诺瓦)",
+      "status": "已完成",
+      "last_run": "2026-10-23 09:02",
+      "next_run": "2026-10-24 09:00:00",
+      "sheets": [
+        {
+          "store": "贝诺美",
+          "name": "贝诺美 · 直通车消耗与转化统计（2026-10-22）·9时",
+          "url": "https://alidocs.dingtalk.com/i/nodes/o14dA3GK8g7wkNobsvqq06QB89ekBD76"
+        },
+        {
+          "store": "诺瓦",
+          "name": "诺瓦 · 直通车消耗与转化统计（2026-10-22）·9时",
+          "url": "https://alidocs.dingtalk.com/i/nodes/r1R7q3QmWem2lMoRFKppLmPDWxkXOEP2"
+        }
+      ]
+    },
+    {
+      "id": "cron-1790667065409-ywuvowg6",
+      "name": "平台风险监控-每日10点",
+      "schedule": "0 10 * * *",
+      "type": "风险与履约 (上午轮)",
+      "target": "双店 (贝诺美 + 诺瓦)",
+      "status": "待运行",
+      "last_run": "2026-10-22 10:00:23",
+      "next_run": "2026-10-23 10:00:00",
+      "sheets": []
+    },
+    {
+      "id": "cron-1791515523931-nhmiriw5",
+      "name": "询盘回复质检-每日11点",
+      "schedule": "0 11 * * *",
+      "type": "询盘质检 (上午初检)",
+      "target": "双店 (贝诺美 + 诺瓦)",
+      "status": "待运行",
+      "last_run": "2026-10-22 11:11:00",
+      "next_run": "2026-10-23 11:00:00",
+      "sheets": [
+        {
+          "store": "贝诺美",
+          "name": "贝诺美询盘回复质量检查（10.21·11时）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/a9E05BDRVQbGeLzquZv9oK9eJ63zgkYA"
+        },
+        {
+          "store": "诺瓦",
+          "name": "诺瓦询盘回复质量检查（10.21·11时）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/kDnRL6jAJMn7NAkOsA4Okyrv8yMoPYe1"
+        }
+      ]
+    },
+    {
+      "id": "cron-1790664501099-3vqm6864",
+      "name": "广告消耗快照-每日14点",
+      "schedule": "0 14 * * *",
+      "type": "广告快照 (终态轮)",
+      "target": "双店 (贝诺美 + 诺瓦)",
+      "status": "待运行",
+      "last_run": "2026-10-22 14:04:00",
+      "next_run": "2026-10-23 14:00:00",
+      "sheets": [
+        {
+          "store": "贝诺美",
+          "name": "贝诺美 · 直通车消耗与转化统计（2026-10-21）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/R1zknDm0WRYLzeZKSdQgnQEd8BQEx5rG"
+        },
+        {
+          "store": "诺瓦",
+          "name": "诺瓦 · 直通车消耗与转化统计（2026-10-21）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/m9bN7RYPWdaEPgB7TRP3y90LVZd1wyK0"
+        }
+      ]
+    },
+    {
+      "id": "cron-1791350923907-1ap13va2",
+      "name": "平台风险监控-每日14:30",
+      "schedule": "30 14 * * *",
+      "type": "风险与履约 (下午轮)",
+      "target": "双店 (贝诺美 + 诺瓦)",
+      "status": "待运行",
+      "last_run": "2026-10-22 14:30:17",
+      "next_run": "2026-10-23 14:30:00",
+      "delivery": "Accio 机器人 Webhook 推送至专属通知群（@李冰）",
+      "sheets": []
+    },
+    {
+      "id": "cron-1789958330109-iqleqsux",
+      "name": "询盘统计同步-每日15点",
+      "schedule": "0 15 * * *",
+      "type": "询盘分配与CRM",
+      "target": "双店 (贝诺美 + 诺瓦)",
+      "status": "待运行",
+      "last_run": "2026-10-22 15:00:00",
+      "next_run": "2026-10-23 15:00:00",
+      "sheets": [
+        {
+          "store": "贝诺美",
+          "name": "贝诺美询盘统计在线表格",
+          "url": "https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz"
+        },
+        {
+          "store": "诺瓦",
+          "name": "诺瓦询盘统计在线表格",
+          "url": "https://alidocs.dingtalk.com/i/nodes/ZgpG2NdyVX9gQO0MF7GypobKJMwvDqPk"
+        }
+      ]
+    },
+    {
+      "id": "cron-1791515533183-eg9uj0bw",
+      "name": "询盘回复质检-每日16点",
+      "schedule": "0 16 * * *",
+      "type": "询盘质检 (前一天全量重检)",
+      "target": "双店 (贝诺美 + 诺瓦)",
+      "status": "待运行",
+      "last_run": "2026-10-22 16:41:00",
+      "next_run": "2026-10-23 16:00:00",
+      "sheets": [
+        {
+          "store": "贝诺美",
+          "name": "贝诺美询盘回复质量检查（10.21·16时）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/QOG9lyrgJP0XLO25TR9r8B72JzN67Mw4"
+        },
+        {
+          "store": "诺瓦",
+          "name": "诺瓦询盘回复质量检查（10.21·16时）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/kDnRL6jAJMn7NAkOsA4Okyrv8yMoPYe1"
+        }
+      ]
+    },
+    {
+      "id": "cron-1791524373299-9893ods0",
+      "name": "询盘回复质检-周检(每周一16:30)",
+      "schedule": "30 16 * * 1",
+      "type": "专项周检 (上周7天全量)",
+      "target": "双店 (贝诺美 + 诺瓦)",
+      "status": "待运行",
+      "last_run": "2026-10-19 16:24:51",
+      "next_run": "2026-10-26 16:30:00",
+      "sheets": [
+        {
+          "store": "贝诺美",
+          "name": "贝诺美询盘回复质量检查（10.11-10.17）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/20eMKjyp81E4MNdLuZ6NRAZR8xAZB1Gv"
+        },
+        {
+          "store": "诺瓦",
+          "name": "诺瓦询盘回复质量检查（10.11-10.17）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/Obva6QBXJwkOZloBu7Xj54ggJn4qY5Pr"
+        }
+      ]
+    }
+  ]
+}

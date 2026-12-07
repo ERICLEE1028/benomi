@@ -1,0 +1,48 @@
+【定时任务】阿里国际站平台风险通知 + 订单发货日期管控 + 直通车余额提醒 + RFQ普通报价权益剩余 · **双店（贝诺美 + 诺瓦）**（每日 10:00 执行）
+
+第 1 步：用 Skill 工具读取技能 `alibaba-risk-notify-daily`（action=read, skill_id=alibaba-risk-notify-daily），**必须把 SKILL.md 与同目录 `SKILL.patch.md`（本地修订，优先于正文）一起读完**，严格按它执行；坑位见 references/pitfalls.md。
+
+第 2 步：**按 贝诺美 → 诺瓦 顺序，两家都跑**，各写自己的水位线、**各发一条**钉钉通知（共两条，不合并）。标题统一 `【平台风险监控】`，标题下第一行写店铺名（贝诺美 / 诺瓦）以区分。
+
+【贝诺美】载体 = 用户本机**默认 profile** 的 Google Chrome（中继扩展）。派 browser 子代理（task 里**不要**写「内置浏览器」）。若 Chrome 未打开 / 未登录 / `xman_us_t` 解出的 `x_lid` ≠ `benomibeauty` → **该店**走技能 §4「未执行」模板告知原因后结束该店。A/B/C 用技能自带脚本全文，执行前先设 `window.__RISK_WM=<state/seen.json 的 benomibeauty.maxSeenMsgId>; window.__RISK_MODE='scan';`。
+脚本目录 `C:/Users/Administrator/.accio/accounts/1771426563_410002/agents/DID-F456DA-03F456DAU1781751-6927-67BD0B/agent-core/skills/alibaba-risk-notify-daily/scripts/`：`risk_scan.js`（页面 `https://atmgateway-client.alibaba.com/atmgateway/onepush/momaMsgList.htm?tracelog=messageBox`）、`order_deadline_scan.js`（页面 `https://biz.alibaba.com/ta/list/scene/mainList.htm`）、`ads_balance_scan.js`（页面 `https://i.alibaba.com/ads/p4p/account/detail.htm`）。取回 `__RISK_RESULT__` / `__ORDER_RESULT__` / `__BAL_RESULT__` 原文。
+
+【诺瓦】**不要派 browser 子代理**（2026-10-10 实测：`browser_options.cdp_endpoint` 不生效，子代理实际会被派到默认 profile 的贝诺美）。改走自建 CDP 驱动器：
+1. 前置健康检查：`Invoke-WebRequest http://127.0.0.1:9222/json/version -UseBasicParsing` 必须返回 200。不是 200 → **该店**走「未执行」模板并写明原因（ChromeProfile2 必须以经典参数启动：`chrome.exe --user-data-dir=C:/Users/Administrator/ChromeProfile2 --remote-debugging-port=9222 --remote-allow-origins=* --no-first-run --no-default-browser-check`；**禁止 Agent 代登录 / 切店 / 换账号**，需用户人工处理）。
+2. 执行：`node '.../skills/alibaba-risk-notify-daily/scripts
+ova/cdp_run.js' '<本轮交付目录>
+ova_raw.json'`。该驱动器会自动校验 `x_lid === 'jnnova'`、自动从 `state/seen.json` 读 `jnnova.maxSeenMsgId` 当水位线、自动现场捕获 accountId，并输出 A/B/C 三段原文（字段 `risk` / `order` / `bal`）与 `health`、`errors`。若 C 段阈值仍为 null，按 `bal_dom_probe` 复核后再判定。
+
+第 3 步（D RFQ · **只统计「可用报价权益」**）：
+- ⚠️ **口径变更（2026-10-15 用户拍板）**：RFQ 一律**直读各店后台「我的报价权益」页** `https://mysourcing.alibaba.com/rfq/quotation/my_equity_detail.htm`；**不再使用插件 alibaba-rfq-discovery / workctl**（该插件是「连接器绑定店铺」的单店口径、无按店参数，绑定店每轮可能翻转，会把一家店的数值贴到另一家标签上；2026-10-15 实测已翻转两次）。
+- ⚠️ **只统计「可用报价权益」一项**；金牌商机报价权益、银牌优享商机、畅行权益、报价置顶权益**一律不统计、不播报**（最多在同店明细表里留档）。
+- 取数三项：① 可用报价权益剩余条数；② **剩余权益到期时间**（页面原文，形如「10 条权益将于 2026-10-31 到期」）；③ **当月已使用条数按业务员拆分**（切到「权益使用明细」Tab，**只取使用类型含「报价消耗」的行**，即基础/可用报价权益的消耗；按「帐号」聚类；**排除** alibaba 的「过期消耗」行，以及「金牌报价权益消耗 / 报价畅行消耗 / 报价置顶服务 / 银商机限时优享报价」等其他权益类型）。
+- **贝诺美**：派 browser 子代理（用户默认 profile Chrome；task 里**不要**写「内置浏览器」），按 `C:/Users/Administrator/.accio/accounts/1771426563_410002/agents/DID-F456DA-03F456DAU1781751-6927-67BD0B/agent-core/skills/alibaba-risk-notify-daily/scripts/inpage/benomi_equity_steps.md` 的 STEP A / STEP B / STEP C 执行（**只允许**点「权益使用明细」Tab 与「下一页」；禁止任何写操作、禁止下拉筛选与「前往」跳页）。
+- **诺瓦**：`node 'C:/Users/Administrator/.accio/accounts/1771426563_410002/agents/DID-F456DA-03F456DAU1781751-6927-67BD0B/agent-core/skills/alibaba-risk-notify-daily/scripts
+ova/read_equity_full.js' '<本轮交付目录>/nova_equity_full.json'`（CDP 直连 `127.0.0.1:9222`；脚本自带 x_lid=jnnova 校验、**每次强制重新导航以把 Tab/分页复位到第 1 页**）。
+- **强制自校验**：③ 当月「报价消耗」条数合计**必须等于**页面「本月报价权益使用数」；不相等则照实写出差额并披露，**禁止**调整口径凑数。
+- 任一店取不到 → 写「未获取」+原因，严禁编造；**不得**用一家的值填另一家。D 与 A/B/C 可并行，但整轮仍以各店载体健康检查为前置。
+
+第 3B 步（E 商品雷达 · **是否有需要修改的商品**）：
+- 页面：`https://hz-productposting.alibaba.com/product/product_radar.htm`（「商品管理 → 商品雷达」；页面「商品问题概览」每天上午 9:00 更新诊断结果）。
+- 取数：读该页**待整改任务**清单（分组形如「物流信息 → 下架/删品风险」），逐条给出 **问题品 ID / 负责人 / 诊断问题 / 问题影响 / 优化建议**；页面自带计数（如「全部(1)」「下架/删品风险(1)」「商品件重尺严重异常(1)」）须一并照录。
+- ⛔ **只读 DOM**：严禁点击「立即优化」「申诉」「批量下架」「批量删除商品」「批量修改物流属性」「点击查看」等任何按钮/链接/Tab/筛选。
+- **贝诺美**：browser 子代理（用户默认 profile Chrome；task 里**不要**写「内置浏览器」），原样执行 `C:/Users/Administrator/.accio/accounts/1771426563_410002/agents/DID-F456DA-03F456DAU1781751-6927-67BD0B/agent-core/skills/alibaba-risk-notify-daily/scripts/inpage/radar_extract.js`（取两次，结果不同以第二次为准）。
+- **诺瓦**：`node 'C:/Users/Administrator/.accio/accounts/1771426563_410002/agents/DID-F456DA-03F456DAU1781751-6927-67BD0B/agent-core/skills/alibaba-risk-notify-daily/scripts
+ova/cdp_eval.js' 'hz-productposting' 'C:/Users/Administrator/.accio/accounts/1771426563_410002/agents/DID-F456DA-03F456DAU1781751-6927-67BD0B/agent-core/skills/alibaba-risk-notify-daily/scripts/inpage/radar_extract.js' '<本轮交付目录>/nova_radar_page.json' --nav=https://hz-productposting.alibaba.com/product/product_radar.htm`（脚本自带 x_lid=jnnova 校验）。
+- 空态判定：页面出现「**暂无待整改任务**」→ 记 **0** 个。不得回捞历史整改记录充数（历史记录在 `product_radar_new.htm?jumpTo=completed&problemGroupType=risk&problemType=finish`，**本轮不取**）。
+- ⚠️ **若同一日内前后两次读数不一致**（如先有任务后变空），照实写两次读数与时间，**不得**自行判定「已整改完成」。
+- 任一店取不到 → 写「未获取」+原因，严禁编造；不得用一家的值填另一家。
+
+第 4 步（分桶与口径，用户 2026-09-29 确认；D 为 2026-10-07 新增）：SEVERE（侵权/投诉/处罚等）→ 逐条给具体内容 + goDealUrl；PENALTY（逾期发货违约处罚申诉等）→ **单列**成独立字段，不混进严重违规、也不并进「其他通知」；发货倒计时 → **独立字段**，逐条给订单号/买家国→目的国/金额/承诺发货时间/剩余天数，为 0 时也要写「待发货共 N 条，最近截止 <日期>（剩余 X 天）」；直通车余额 → **独立字段**，报「直通车余额：¥<cashBalance>（CNY｜当前可用现金）｜平台阈值 ¥<threshold>（已启用/未启用）｜正常 或 ⚠️低于阈值，建议充值」，阈值**取平台页面自带的「余额提醒设置」文案，禁止自定义、禁止套用另一家店的阈值**；RFQ → **独立字段**：只报「可用报价权益剩余 N 条」＋「权益到期时间」＋「本月已使用 M 条（按业务员：A x 条、B y 条）」，**其他权益类型一律不统计**；商品雷达待整改 → **独立字段**：为 0 写「商品雷达待整改：0 个（暂无待整改任务）」；>0 逐条给 问题品 ID / 负责人 / 诊断问题 / 问题影响 / 优化建议；LIMIT（限售/禁售两类）与其他 → 不逐条报，只汇总条数。**任一接口交叉校验不一致（`notes` 非空）必须在通知里如实披露**。
+
+第 5 步（通知，必做）：多行结构化中文通知（**每个维度独立一行**，用 `- **字段**：值`），标题统一 `【平台风险监控】`；没有严重违规也要发（写「本次无严重违规通知」），并照常带上逾期发货单列字段、发货倒计时字段、直通车余额字段与 RFQ 字段（**RFQ 拆成三行**：可用报价权益剩余、权益到期时间、本月已使用按业务员），并带上**商品雷达待整改**字段（为 0 也要写）。发送**必须走 node 入口**（`dws.cmd` 会把真实换行截断到第一行）：
+`node 'C:/Users/Administrator/.accio/accounts/1771426563_410002/plugins/data/cli-tools/plugins/dingtalk-assistant/tools/dws/generations/1.0.58/muak9rmw-021b9f802ae9/prefix
+ode_modules/dingtalk-workspace-cli/bin/dws.js' chat --yes +messages-send-by-webhook --token e0409e2a025a2400fcf9ce75f0addfd8e4d858ea7f12182da134059a2288b673 --title '【平台风险监控】' --text '<多行文本>' --at-users 0910526967840738`
+若 Webhook 异常则降级 `dws chat +dm --to '李冰' --yes`（降级时把换行替换为空格）。发送前先用 `dws chat +search-msg --group 'cidbg0YcfG4KQeEWQzkca09uA=='` 查群确认本轮该店未发过；发送后**逐字**回读校验。dws 实际路径 `C:/Users/Administrator/.accio/accounts/1771426563_410002/plugins/data/cli-tools/plugins/dingtalk-assistant/tools/dws/generations/1.0.58/muak9rmw-021b9f802ae9/prefix/dws.cmd`（调用前先 `$env:CI='true'`）。
+
+第 6 步：把各店新的 `maxSeenMsgId` 写回 `state/seen.json`（benomibeauty / jnnova **各自独立、只增不减**），并把**每店**四张明细表（通知明细 + 发货倒计时明细 + 直通车余额明细 + RFQ 权益明细[含可用报价权益剩余、权益到期时间、本月已使用按业务员]）写入当轮交付目录（**商品雷达只进通知，不单独出明细表，也不产出整改清单**）。
+
+约束：拿不到的字段写「未获取」并说明原因，严禁编造；接口失败/身份不符时如实披露，不要用旧数据充数；**单店失败只影响该店，另一店照常跑**。
+
+【看板全自动对齐】本轮任务全部执行完毕后，在末尾执行 node 'C:/Users/Administrator/AccioWork/2026-10-15-11-55-15-676-b194600f/auto_align_dashboard.js' 自动将最新数据同步刷新至全局看板。

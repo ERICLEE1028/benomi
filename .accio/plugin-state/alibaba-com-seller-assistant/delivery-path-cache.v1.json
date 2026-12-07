@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "caByConversation": {},
+  "caByRecoveryOwner": {},
+  "seByConversationSkill": {
+    "se:CID-44426563U1792036-D2E250-5158-DEF2AB:alibaba-rfq-discovery": {
+      "pluginManifestId": "alibaba-com-seller-assistant",
+      "workspaceDir": "C:\\Users\\Administrator\\AccioWork\\2026-10-15-11-55-15-676-b194600f",
+      "deliveryDir": "./deliveries/20261015/se-20261015-135356",
+      "markerPath": "./deliveries/20261015/se-20261015-135356/delivery-dir.keep",
+      "createdAt": 1792043636253,
+      "updatedAt": 1792043636253,
+      "conversationId": "CID-44426563U1792036-D2E250-5158-DEF2AB",
+      "selectedSkill": "alibaba-rfq-discovery"
+    }
+  }
+}
