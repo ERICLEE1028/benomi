@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/8 10:52:03",
+  "last_synced_at": "2026/12/8 11:26:38",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -482,19 +482,19 @@
       "schedule": "0 11 * * *",
       "type": "询盘质检 (上午初检)",
       "target": "双店 (贝诺美 + 诺瓦)",
-      "status": "待运行",
-      "last_run": "2026-12-07 11:11:34",
-      "next_run": "2026-12-08 11:00:00",
+      "status": "已完成",
+      "last_run": "2026-12-08 11:26:10",
+      "next_run": "2026-12-09 11:00:00",
       "sheets": [
         {
           "store": "贝诺美",
-          "name": "贝诺美询盘回复质量检查（12.06·11时）",
-          "url": "https://alidocs.dingtalk.com/i/nodes/kDnRL6jAJMn7NAkOsAeYMeRN8yMoPYe1"
+          "name": "贝诺美询盘回复质量检查（12.07·11时）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/P7QG4Yx2JpvYONoqfpma9d3lW9dEq3XD"
         },
         {
           "store": "诺瓦",
-          "name": "诺瓦询盘回复质量检查（12.06·11时）",
-          "url": "https://alidocs.dingtalk.com/i/nodes/ZgpG2NdyVX9gQO0MF5rwd9KbJMwvDqPk"
+          "name": "诺瓦询盘回复质量检查（12.07·11时）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/o14dA3GK8g7wkNobsvDyq7mQ89ekBD76"
         }
       ]
     },
