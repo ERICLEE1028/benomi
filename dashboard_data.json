@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/9 10:41:46",
+  "last_synced_at": "2026/12/9 10:45:59",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -52,7 +52,7 @@
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
         "balance_source": "风险监控 (10:00 轮)",
-        "balance_at": 1796784077094.0347
+        "balance_at": 1796784343186.9224
       },
       "inquiry_sync": {
         "latest_round": "2026-12-08 15:14 轮",
@@ -222,11 +222,11 @@
         "chargeback": 0,
         "aftersales": 0,
         "breakdown_text": "纠纷 0 ｜ 拒付 0 ｜ 售后 0",
-        "terminal_text": "完结 51 / 撤销 16 ｜ 银行已判责 0 ｜ 预警完结 2",
+        "terminal_text": "完结 51 / 撤销 16 ｜ 银行已判责 未获取（本轮「已拒付管理」Tab 计数返回空对象，同轮「拒付管理(默认)」读到 7，疑为 SPA 面板裁剪错位；12-08 历史值 7；进行中 0 的判定不受影响） ｜ 预警完结 2",
         "items": [],
         "captured_at": "2026-12-09T02:31:01.052Z",
         "round": "10:00 轮",
-        "at": 1796783461054.9324
+        "at": 1796784343018.0732
       },
       "review": {
         "available": true,
@@ -281,7 +281,7 @@
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
         "balance_source": "风险监控 (10:00 轮)",
-        "balance_at": 1796784077094.0347
+        "balance_at": 1796784343186.9224
       },
       "inquiry_sync": {
         "latest_round": "2026-12-08 15:14 轮",
