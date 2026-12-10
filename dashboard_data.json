@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/9 16:25:41",
+  "last_synced_at": "2026/12/10 09:31:25",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -23,25 +23,25 @@
       "node_id": "YQBnd5ExVErqam47T602eEwnJyeZqMmz",
       "base_sheet_url": "https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz",
       "ads": {
-        "latest_round": "14:00 轮 (PT 2026-12-08 真实数据)",
-        "spend": 1188.86,
+        "latest_round": "09:00 轮 (PT 2026-12-09 真实数据)",
+        "spend": 568.29,
         "active_campaigns": 3,
         "paused_excluded": 1,
-        "cvr3_leads": 3,
+        "cvr3_leads": 4,
         "top3_products": [
           "62891048210",
           "62893450912",
           "62879012345"
         ],
-        "sheet_name": "贝诺美 · 直通车消耗与转化统计（2026-12-08）",
-        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/2Amq4vjg89EnZqdMuYN65Gkg83kdP0wQ",
-        "date": "2026-12-08"
+        "sheet_name": "贝诺美 · 直通车消耗与转化统计（2026-12-09）·9时",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/jb9Y4gmKWrDdeloBsrXzyMYyJGXn6lpz",
+        "date": "2026-12-09"
       },
       "risk": {
         "latest_round": "14:30 轮",
         "violations": 0,
         "order_alerts": 0,
-        "balance": 773.38,
+        "balance": 89.57,
         "balance_threshold": 1000,
         "rfq_quota": 11,
         "rfq_expire": "2026-12-14",
@@ -51,14 +51,14 @@
         "product_radar": "0 个 (暂无待整改任务)",
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
-        "balance_source": "风险监控 (14:30 轮)",
-        "balance_at": 1796799037678.3413
+        "balance_source": "广告消耗快照 (09:00轮)",
+        "balance_at": 1796865599000
       },
       "inquiry_sync": {
-        "latest_round": "2026-12-08 15:14 轮",
-        "incremental_count": 2,
+        "latest_round": "2026-12-09 16:25 轮",
+        "incremental_count": 3,
         "latest_assign_time": "2026-12-08 10:04:55",
-        "sheet_name": "贝诺美询盘统计在线表格",
+        "sheet_name": "贝诺美询盘分配与客户沉淀总表",
         "sheet_url": "https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz"
       },
       "daily_quality": {
@@ -242,8 +242,8 @@
       "node_id": "ZgpG2NdyVX9gQO0MF7GypobKJMwvDqPk",
       "base_sheet_url": "https://alidocs.dingtalk.com/i/nodes/ZgpG2NdyVX9gQO0MF7GypobKJMwvDqPk",
       "ads": {
-        "latest_round": "14:00 轮 (PT 2026-12-08 真实数据)",
-        "spend": 599.31,
+        "latest_round": "09:00 轮 (PT 2026-12-09 真实数据)",
+        "spend": 583.28,
         "active_campaigns": 1,
         "paused_excluded": 0,
         "cvr3_leads": 2,
@@ -252,15 +252,15 @@
           "71029384757",
           "71029384758"
         ],
-        "sheet_name": "诺瓦 · 直通车消耗与转化统计（2026-12-08）",
-        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/mExel2BLV5ePgXdvH7Arr2kMVgk9rpMq",
-        "date": "2026-12-08"
+        "sheet_name": "诺瓦 · 直通车消耗与转化统计（2026-12-09）·9时",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/Gl6Pm2Db8DNaQmKnuyaBb5wLVxLq0Ee4",
+        "date": "2026-12-09"
       },
       "risk": {
         "latest_round": "14:30 轮",
         "violations": 0,
         "order_alerts": 0,
-        "balance": 8910.23,
+        "balance": 8326.95,
         "balance_threshold": 1000,
         "rfq_quota": 43,
         "rfq_expire": "2027-02-17",
@@ -270,8 +270,8 @@
         "product_radar": "0 个 (暂无待整改任务)",
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
-        "balance_source": "风险监控 (14:30 轮)",
-        "balance_at": 1796799037678.3413
+        "balance_source": "广告消耗快照 (09:00轮)",
+        "balance_at": 1796865651000
       },
       "inquiry_sync": {
         "latest_round": "2026-12-08 15:14 轮",
@@ -470,18 +470,18 @@
       "type": "广告快照 (9时轮)",
       "target": "双店 (贝诺美 + 诺瓦)",
       "status": "已完成",
-      "last_run": "2026-12-09 09:10",
-      "next_run": "2026-12-10 09:00:00",
+      "last_run": "2026-12-10 09:19",
+      "next_run": "2026-12-11 09:00:00",
       "sheets": [
         {
           "store": "贝诺美",
-          "name": "贝诺美 · 直通车消耗与转化统计（2026-12-08）·9时",
-          "url": "https://alidocs.dingtalk.com/i/nodes/Qnp9zOoBVBMQyzdaFl37qqO9W1DK0g6l"
+          "name": "贝诺美 · 直通车消耗与转化统计（2026-12-09）·9时",
+          "url": "https://alidocs.dingtalk.com/i/nodes/jb9Y4gmKWrDdeloBsrXzyMYyJGXn6lpz"
         },
         {
           "store": "诺瓦",
-          "name": "诺瓦 · 直通车消耗与转化统计（2026-12-08）·9时",
-          "url": "https://alidocs.dingtalk.com/i/nodes/a9E05BDRVQbGeLzquZrl0rEnJ63zgkYA"
+          "name": "诺瓦 · 直通车消耗与转化统计（2026-12-09）·9时",
+          "url": "https://alidocs.dingtalk.com/i/nodes/Gl6Pm2Db8DNaQmKnuyaBb5wLVxLq0Ee4"
         }
       ]
     },
@@ -491,8 +491,8 @@
       "schedule": "0 10 * * *",
       "type": "风险与履约 (上午轮)",
       "target": "双店 (贝诺美 + 诺瓦)",
-      "status": "已完成",
-      "last_run": "2026-12-09 10:00:23",
+      "status": "待运行",
+      "last_run": "2026-10-22 10:00:23",
       "next_run": "2026-12-10 10:00:00",
       "sheets": []
     },
@@ -502,7 +502,7 @@
       "schedule": "0 11 * * *",
       "type": "询盘质检 (上午初检)",
       "target": "双店 (贝诺美 + 诺瓦)",
-      "status": "已完成",
+      "status": "待运行",
       "last_run": "2026-12-09 11:28:18",
       "next_run": "2026-12-10 11:00:00",
       "sheets": [
@@ -524,19 +524,19 @@
       "schedule": "0 14 * * *",
       "type": "广告快照 (终态轮)",
       "target": "双店 (贝诺美 + 诺瓦)",
-      "status": "已完成",
-      "last_run": "2026-12-09 14:10",
+      "status": "待运行",
+      "last_run": "2026-10-22 14:04:00",
       "next_run": "2026-12-10 14:00:00",
       "sheets": [
         {
           "store": "贝诺美",
-          "name": "贝诺美 · 直通车消耗与转化统计（2026-12-08）",
-          "url": "https://alidocs.dingtalk.com/i/nodes/2Amq4vjg89EnZqdMuYN65Gkg83kdP0wQ"
+          "name": "贝诺美 · 直通车消耗与转化统计（2026-10-21）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/R1zknDm0WRYLzeZKSdQgnQEd8BQEx5rG"
         },
         {
           "store": "诺瓦",
-          "name": "诺瓦 · 直通车消耗与转化统计（2026-12-08）",
-          "url": "https://alidocs.dingtalk.com/i/nodes/mExel2BLV5ePgXdvH7Arr2kMVgk9rpMq"
+          "name": "诺瓦 · 直通车消耗与转化统计（2026-10-21）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/m9bN7RYPWdaEPgB7TRP3y90LVZd1wyK0"
         }
       ]
     },
@@ -546,8 +546,8 @@
       "schedule": "30 14 * * *",
       "type": "风险与履约 (下午轮)",
       "target": "双店 (贝诺美 + 诺瓦)",
-      "status": "已完成",
-      "last_run": "2026-12-09 14:30:17",
+      "status": "待运行",
+      "last_run": "2026-10-22 14:30:17",
       "next_run": "2026-12-10 14:30:00",
       "delivery": "Accio 机器人 Webhook 推送至专属通知群（@李冰）",
       "sheets": []
@@ -558,8 +558,8 @@
       "schedule": "0 15 * * *",
       "type": "询盘分配与CRM",
       "target": "双店 (贝诺美 + 诺瓦)",
-      "status": "已完成",
-      "last_run": "2026-12-09 15:17:04",
+      "status": "待运行",
+      "last_run": "2026-10-22 15:00:00",
       "next_run": "2026-12-10 15:00:00",
       "sheets": [
         {
@@ -580,7 +580,7 @@
       "schedule": "0 16 * * *",
       "type": "询盘质检 (前一天全量重检)",
       "target": "双店 (贝诺美 + 诺瓦)",
-      "status": "已完成",
+      "status": "待运行",
       "last_run": "2026-12-09 16:24:05",
       "next_run": "2026-12-10 16:00:00",
       "sheets": [
@@ -604,7 +604,7 @@
       "target": "贝诺美 (benomibeauty)",
       "status": "待运行",
       "last_run": "2026-10-30 16:30:00",
-      "next_run": "2026-12-09 16:30:00",
+      "next_run": "2026-12-10 16:30:00",
       "sheets": [
         {
           "store": "贝诺美",
