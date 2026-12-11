@@ -92,6 +92,42 @@ function reviewItemHtml(rv, accent) {
               <span class="detail-value" style="color: ${valueColor}; font-size: 13px; font-weight: 700;">
                 ${valueText}${stamp}
               </span>
+             </div>`;
+}
+
+// ===== B 段：待发货履约管控（2026-12-11 新增；此前为写死文案「共 6 单，最近 14.02 天」）=====
+function orderOf(storeKey) {
+  const s = (data.stores && data.stores[storeKey]) || {};
+  const r = s.risk || {};
+  const total = Number(r.order_pending_total);
+  const has = r.order_pending_total !== null && r.order_pending_total !== undefined && Number.isFinite(total);
+  const overdue = Number(r.order_overdue) || 0;
+  const nearDue = Number(r.order_near_due) || 0;
+  const days = Number(r.order_nearest_days);
+  const hasDays = r.order_nearest_days !== null && r.order_nearest_days !== undefined && Number.isFinite(days);
+  const nearestDate = r.order_nearest_date || '';
+  const at = r.order_segment_at ? String(r.order_segment_at).replace('T', ' ').slice(0, 16) : '';
+  const alert = has && (overdue > 0 || nearDue > 0);
+  let text;
+  if (!has) {
+    text = '未获取';
+  } else if (total === 0) {
+    text = '0 逾期 / 0 临期 (待发货 0 单)';
+  } else {
+    text = `${overdue} 逾期 / ${nearDue} 临期 (共 ${total} 单，最近 ${hasDays ? days.toFixed(2) : '未获取'} 天${nearestDate ? `，截止 ${nearestDate}` : ''})`;
+  }
+  return { has, alert, text, at, total, overdue, nearDue };
+}
+const ordB = orderOf('benomi');
+const ordN = orderOf('nova');
+
+function orderItemHtml(od, accent) {
+  const color = od.alert ? '#DC2626' : (od.has ? (accent || '#059669') : '#94A3B8');
+  const weight = od.alert ? '700' : '400';
+  const stamp = od.at ? `<span style="color: #94A3B8; font-weight: 400; font-size: 11px;"> · ${od.at}</span>` : '';
+  return `<div class="detail-item"${od.alert ? ' style="background: #FEF2F2; padding: 6px 8px; border-radius: 4px;"' : ''}>
+              <span class="detail-title">待发货履约管控</span>
+              <span class="detail-value" style="color: ${color}; font-weight: ${weight};">${od.text}${stamp}</span>
             </div>`;
 }
 
@@ -629,10 +665,7 @@ const htmlContent = `<!DOCTYPE html>
             </div>
             ${refundItemHtml(rfB, '#059669')}
             ${reviewItemHtml(rvB, '#059669')}
-            <div class="detail-item">
-              <span class="detail-title">待发货履约管控</span>
-              <span class="detail-value" style="color: #059669;">0 逾期 / 0 临期 (共 6 单，最近 14.02 天)</span>
-            </div>
+             ${orderItemHtml(ordB, '#059669')}
             <div class="detail-item">
               <span class="detail-title">商品雷达待整改 (补充项)</span>
               <span class="detail-value" style="color: #059669; font-weight: 600;">${data.stores.benomi.risk.product_radar}</span>
@@ -669,10 +702,7 @@ const htmlContent = `<!DOCTYPE html>
             </div>
             ${refundItemHtml(rfN, '#059669')}
             ${reviewItemHtml(rvN, '#059669')}
-            <div class="detail-item">
-              <span class="detail-title">待发货履约管控</span>
-              <span class="detail-value" style="color: #059669;">0 逾期 / 0 临期 (共 4 单，最近 40.06 天)</span>
-            </div>
+             ${orderItemHtml(ordN, '#059669')}
             <div class="detail-item">
               <span class="detail-title">商品雷达待整改 (补充项)</span>
               <span class="detail-value" style="color: #059669; font-weight: 600;">${data.stores.nova.risk.product_radar}</span>

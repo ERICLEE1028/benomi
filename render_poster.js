@@ -15,6 +15,21 @@ if (!fs.existsSync(DATA_PATH)) {
 
 const data = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
 
+// ===== B 段：待发货履约管控（2026-12-11 新增；此前为写死文案）=====
+function orderText(storeKey) {
+  const r = ((data.stores || {})[storeKey] || {}).risk || {};
+  const total = Number(r.order_pending_total);
+  const has = r.order_pending_total !== null && r.order_pending_total !== undefined && Number.isFinite(total);
+  if (!has) return '未获取';
+  if (total === 0) return '0 逾期 / 0 临期 (待发货 0 单)';
+  const overdue = Number(r.order_overdue) || 0;
+  const nearDue = Number(r.order_near_due) || 0;
+  const days = Number(r.order_nearest_days);
+  const hasDays = r.order_nearest_days !== null && r.order_nearest_days !== undefined && Number.isFinite(days);
+  const date = r.order_nearest_date ? `，截止 ${r.order_nearest_date}` : '';
+  return `${overdue} 逾期 / ${nearDue} 临期 (共 ${total} 单，最近 ${hasDays ? days.toFixed(2) : '未获取'} 天${date})`;
+}
+
 // 构建一个平铺式长图海报 HTML
 const posterHtml = `<!DOCTYPE html>
 <html lang="zh-CN">
@@ -203,7 +218,7 @@ const posterHtml = `<!DOCTYPE html>
       </div>
       <div class="detail-list">
         <div class="detail-item"><span class="detail-title">平台严重违规</span><span class="detail-value" style="color: var(--success);">0 条未读通知 (安全)</span></div>
-        <div class="detail-item"><span class="detail-title">待发货履约管控</span><span class="detail-value" style="color: var(--success);">0 逾期 / 0 临期 (共 6 单，最近 14.02 天)</span></div>
+        <div class="detail-item"><span class="detail-title">待发货履约管控</span><span class="detail-value" style="color: var(--success);">${orderText('benomi')}</span></div>
         <div class="detail-item" style="background: #F0FDF4; padding: 4px 6px; border-radius: 4px;"><span class="detail-title" style="color: #166534; font-weight: 600;">商品雷达待整改 (补充项)</span><span class="detail-value" style="color: var(--success);">${data.stores.benomi.risk.product_radar}</span></div>
         <div class="detail-item"><span class="detail-title">RFQ 普通报价权益</span><span class="detail-value" style="color: var(--success);">${data.stores.benomi.risk.rfq_quota} 条剩余 (店铺总权益，接口实取)</span></div>
         <div class="detail-item"><span class="detail-title">直通车当前可用现金</span><span class="detail-value" style="color: var(--success);">¥${data.stores.benomi.risk.balance.toFixed(2)} (扣除消耗后双源一致)</span></div>
@@ -221,7 +236,7 @@ const posterHtml = `<!DOCTYPE html>
         <div class="detail-item" style="background: #FEF2F2; padding: 4px 6px; border-radius: 4px;"><span class="detail-title" style="color: #991B1B; font-weight: 700;">🚨 可用报价权益 (已纠正)</span><span class="detail-value" style="color: var(--danger); font-size: 13px;">${data.stores.nova.risk.rfq_quota} 条剩余 (页面直读真实值，已用 9 条)</span></div>
         <div class="detail-item"><span class="detail-title">其他可用权益 (留档)</span><span class="detail-value">畅行 13 条 ｜ 置顶 12 条 ｜ 金牌无限制</span></div>
         <div class="detail-item"><span class="detail-title">平台严重违规</span><span class="detail-value" style="color: var(--success);">0 条未读通知 (安全)</span></div>
-        <div class="detail-item"><span class="detail-title">待发货履约管控</span><span class="detail-value" style="color: var(--success);">0 逾期 / 0 临期 (共 4 单，最近 40.06 天)</span></div>
+        <div class="detail-item"><span class="detail-title">待发货履约管控</span><span class="detail-value" style="color: var(--success);">${orderText('nova')}</span></div>
         <div class="detail-item" style="background: #F0FDF4; padding: 4px 6px; border-radius: 4px;"><span class="detail-title" style="color: #166534; font-weight: 600;">商品雷达待整改 (补充项)</span><span class="detail-value" style="color: var(--success);">${data.stores.nova.risk.product_radar}</span></div>
         <div class="detail-item"><span class="detail-title">直通车当前可用现金</span><span class="detail-value" style="color: var(--success);">¥${data.stores.nova.risk.balance.toFixed(2)} (安全充裕)</span></div>
         <div class="detail-item"><span class="detail-title">风险监控交付形式</span><span class="detail-value" style="color: var(--nova-accent);">🔔 机器人 Webhook 专属群推送 (@李冰)</span></div>

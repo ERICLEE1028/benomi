@@ -372,6 +372,73 @@ function alignRiskData(dashboardData) {
     dashboardData.stores.nova.risk.balance_at = riskTs;
   }
 
+  // ===== B 段：待发货履约管控（2026-12-11 新增；此前看板这行是写死文案，从未接过真实数据） =====
+  // 贝诺美读本轮 benomi_B_order.txt（__ORDER_RESULT__ 前缀），诺瓦读 nova_raw.json 的 order 段
+  (function alignOrderSegments() {
+    function parseSeg(raw) {
+      if (raw === null || raw === undefined) return null;
+      const t = String(raw).trim();
+      const i = t.indexOf('{');
+      if (i < 0) return null;
+      try { return JSON.parse(t.slice(i)); } catch (e) { return null; }
+    }
+    function apply(storeKey, obj, srcLabel) {
+      if (!obj) return false;
+      const total = Number(obj.pendingTotal);
+      if (!Number.isFinite(total)) return false;
+      const risk = dashboardData.stores[storeKey].risk;
+      const rows = Array.isArray(obj.rows) ? obj.rows : [];
+      const overdue = rows.filter((r) => r && r.overdue === true).length;
+      const nearDue = rows.filter((r) => r && r.alert === true && r.overdue !== true).length;
+      risk.order_pending_total = total;
+      risk.order_overdue = overdue;
+      risk.order_near_due = nearDue;
+      risk.order_alerts = overdue + nearDue;
+      const oud = Number(obj.officialUnDeliveryCount);
+      risk.order_official_undelivered = Number.isFinite(oud) ? oud : null;
+      const nd = obj.nearestDeadline || null;
+      if (nd) {
+        const d = Number(nd.remainingDays);
+        risk.order_nearest_days = Number.isFinite(d) ? Math.round(d * 100) / 100 : null;
+        const dm = String(nd.shipDeadlineText || '').match(/(\d{4}-\d{2}-\d{2})/);
+        risk.order_nearest_date = dm ? dm[1] : null;
+        risk.order_nearest_order = nd.orderId || null;
+        risk.order_nearest_amount = nd.amount || null;
+        risk.order_nearest_route = (nd.buyerCountry || '–') + '→' + (nd.shipTo || '–');
+      } else {
+        risk.order_nearest_days = null;
+        risk.order_nearest_date = null;
+        risk.order_nearest_order = null;
+        risk.order_nearest_amount = null;
+        risk.order_nearest_route = null;
+      }
+      risk.order_segment_at = obj.capturedAtISO || null;
+      risk.order_source = srcLabel;
+      risk.order_truncated = obj.truncated === true;
+      console.log(`[AutoAlign] ${srcLabel} 发货段已对齐: 待发货 ${total} 单，逾期 ${overdue}，临期 ${nearDue}，最近 ${risk.order_nearest_days} 天（${risk.order_nearest_date || '–'}）`);
+      return true;
+    }
+
+    // 贝诺美
+    let bOk = false;
+    const bTxt = path.join(targetDir, 'benomi_B_order.txt');
+    const bJson = path.join(targetDir, 'benomi_B_order.json');
+    if (fs.existsSync(bTxt)) bOk = apply('benomi', parseSeg(fs.readFileSync(bTxt, 'utf8')), 'benomi_B_order.txt');
+    if (!bOk && fs.existsSync(bJson)) bOk = apply('benomi', parseSeg(fs.readFileSync(bJson, 'utf8')), 'benomi_B_order.json');
+    if (!bOk) console.warn('[AutoAlign] 贝诺美发货段缺失 → 看板该行保持上一轮值（不写 0）');
+
+    // 诺瓦
+    let nOk = false;
+    const nRaw = path.join(targetDir, 'nova_raw.json');
+    if (fs.existsSync(nRaw)) {
+      try {
+        const rawObj = JSON.parse(fs.readFileSync(nRaw, 'utf8'));
+        nOk = apply('nova', parseSeg(rawObj.order), 'nova_raw.json(order)');
+      } catch (e) { }
+    }
+    if (!nOk) console.warn('[AutoAlign] 诺瓦发货段缺失 → 看板该行保持上一轮值（不写 0）');
+  })();
+
   // ===== F 段：退款/售后「进行中」单量（2026-10-29 新增，两店各自独立、按文件 mtime 取新） =====
   ['benomi', 'nova'].forEach((st) => {
     const fPath = path.join(targetDir, st + '_F_refund.json');
