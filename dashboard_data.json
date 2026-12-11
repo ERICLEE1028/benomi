@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/11 14:43:57",
+  "last_synced_at": "2026/12/11 15:04:07",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -52,7 +52,19 @@
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
         "balance_source": "风险监控 (14:30 轮)",
-        "balance_at": 1796971418664.1946
+        "balance_at": 1796971418664.1946,
+        "order_pending_total": 9,
+        "order_overdue": 0,
+        "order_near_due": 0,
+        "order_official_undelivered": 9,
+        "order_nearest_days": 11.06,
+        "order_nearest_date": "2026-12-21",
+        "order_nearest_order": "36658092501049908",
+        "order_nearest_amount": "USD 1,075.00",
+        "order_nearest_route": "PL→PL",
+        "order_segment_at": "2026-12-11T06:35:09.195Z",
+        "order_source": "benomi_B_order.txt",
+        "order_truncated": false
       },
       "inquiry_sync": {
         "latest_round": "2026-12-10 16:17 轮",
@@ -261,7 +273,19 @@
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
         "balance_source": "风险监控 (14:30 轮)",
-        "balance_at": 1796971418664.1946
+        "balance_at": 1796971418664.1946,
+        "order_pending_total": 0,
+        "order_overdue": 0,
+        "order_near_due": 0,
+        "order_official_undelivered": 0,
+        "order_nearest_days": null,
+        "order_nearest_date": null,
+        "order_nearest_order": null,
+        "order_nearest_amount": null,
+        "order_nearest_route": null,
+        "order_segment_at": "2026-12-11T06:32:41.433Z",
+        "order_source": "nova_raw.json(order)",
+        "order_truncated": false
       },
       "inquiry_sync": {
         "latest_round": "2026-12-10 16:17 轮",
@@ -519,7 +543,7 @@
       "target": "双店 (贝诺美 + 诺瓦)",
       "status": "待运行",
       "last_run": "2026-10-22 15:00:00",
-      "next_run": "2026-12-11 15:00:00",
+      "next_run": "2026-12-12 15:00:00",
       "sheets": [
         {
           "store": "贝诺美",
