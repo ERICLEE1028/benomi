@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/14 17:33:34",
+  "last_synced_at": "2026/12/14 17:45:42",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -504,19 +504,19 @@
       "schedule": "0 9 * * *",
       "type": "广告快照 (9时轮)",
       "target": "双店 (贝诺美 + 诺瓦)",
-      "status": "待运行",
-      "last_run": "2026-10-22 09:03:00",
+      "status": "已完成",
+      "last_run": "2026-12-14 09:16:37",
       "next_run": "2026-12-15 09:00:00",
       "sheets": [
         {
           "store": "贝诺美",
-          "name": "贝诺美 · 直通车消耗与转化统计（2026-10-21）·9时",
-          "url": "https://alidocs.dingtalk.com/i/nodes/QG53mjyd80EKgjdeuz6rXr7mW6zbX04v"
+          "name": "贝诺美 · 直通车消耗与转化统计（2026-12-13）·9时",
+          "url": "https://alidocs.dingtalk.com/i/nodes/kDnRL6jAJMn7NAkOsOQ1yjAa8yMoPYe1"
         },
         {
           "store": "诺瓦",
-          "name": "诺瓦 · 直通车消耗与转化统计（2026-10-21）·9时",
-          "url": "https://alidocs.dingtalk.com/i/nodes/dQPGYqjpJYDYR0bjs9NQrDlyVakx1Z5N"
+          "name": "诺瓦 · 直通车消耗与转化统计（2026-12-13）·9时",
+          "url": "https://alidocs.dingtalk.com/i/nodes/AR4GpnMqJz2lOLoBinzAoRrwJKe0xjE3"
         }
       ]
     },
@@ -637,8 +637,8 @@
       "schedule": "30 16 * * 1-5",
       "type": "产品主图补录 (工作日 16:30)",
       "target": "贝诺美 (benomibeauty)",
-      "status": "待运行",
-      "last_run": "2026-10-30 16:30:00",
+      "status": "已完成",
+      "last_run": "2026-12-14 16:58:39",
       "next_run": "2026-12-15 16:30:00",
       "sheets": [
         {
