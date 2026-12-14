@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/14 15:23:36",
+  "last_synced_at": "2026/12/14 15:23:59",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -68,7 +68,7 @@
       },
       "inquiry_sync": {
         "latest_round": "2026-12-14 15:05 轮",
-        "incremental_count": 0,
+        "incremental_count": 14,
         "latest_assign_time": "2026-12-14 13:02:00",
         "sheet_name": "贝诺美询盘分配与客户沉淀总表",
         "sheet_url": "https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz"
@@ -279,7 +279,7 @@
       },
       "inquiry_sync": {
         "latest_round": "2026-12-14 15:05 轮",
-        "incremental_count": 0,
+        "incremental_count": 9,
         "latest_assign_time": "2026-12-14 04:23:20",
         "sheet_name": "诺瓦询盘分配与客户沉淀总表",
         "sheet_url": "https://alidocs.dingtalk.com/i/nodes/ZgpG2NdyVX9gQO0MF7GypobKJMwvDqPk"
