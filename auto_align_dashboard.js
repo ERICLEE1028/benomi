@@ -1302,28 +1302,59 @@ function alignCronJobsData(dashboardData) {
   const td = String(tomorrowDate.getDate()).padStart(2, '0');
   const tomorrowStr = `${ty}-${tm}-${td}`;
 
+  // 毫秒时间戳 → 北京时间字符串（YYYY-MM-DD HH:mm:ss）
+  const fmtBJMs = ms => new Date(ms).toLocaleString('sv-SE', { timeZone: 'Asia/Shanghai' }).slice(0, 19);
+
   // ================= 动态实探当天各个定时任务的真实交付产物 =================
   // 1. 动态实探今天 9 点广告快照
-  const today9AdsDir = path.join(ADS_DIR, `round${todayMMDD}-9`);
+  // ⭐ 2026-12-14：9 点轮的工作目录按「PT 数据日期」命名（= 运行日前一天，例如 12-14 09:06 跑出的目录是 round1213-9），
+  // 而这里原来只按 round<今天>-9 去找，永远找不到当天产物 → 这张任务卡长期停在「待运行 / 2026-10-22」。
+  // 改为：枚举全部 round<MMDD>-9 轮次，以「目录今日有写入（mtime 落在今天）+ 两家店 build_state.json 齐全」判定当天已完成。
+  const ads9RoundDirs = (() => {
+    try {
+      return fs.readdirSync(ADS_DIR)
+        .filter(n => /^round\d{4}-9$/.test(n))
+        .map(n => {
+          const p = path.join(ADS_DIR, n);
+          try {
+            const st = fs.statSync(p);
+            return { name: n, dir: p, m: st.mtimeMs, isDir: st.isDirectory() };
+          } catch (e) { return null; }
+        })
+        .filter(x => x && x.isDir)
+        .sort((a, b) => b.m - a.m);
+    } catch (e) { return []; }
+  })();
+  const readAdsState = (dir, store) => {
+    const f = path.join(dir, store, 'build_state.json');
+    if (!fs.existsSync(f)) return null;
+    try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return null; }
+  };
+  const ads9RoundReady = r => !!(r && readAdsState(r.dir, 'benomi') && readAdsState(r.dir, 'nova'));
+  const ads9SheetsOf = r => {
+    const bs = readAdsState(r.dir, 'benomi');
+    const ns = readAdsState(r.dir, 'nova');
+    return [
+      { store: '贝诺美', name: bs.doc_name || `贝诺美 · 直通车消耗与转化统计（${bs.pt_date}）·9时`, url: bs.doc_url },
+      { store: '诺瓦', name: ns.doc_name || `诺瓦 · 直通车消耗与转化统计（${ns.pt_date}）·9时`, url: ns.doc_url }
+    ];
+  };
+  const dayStartMs = new Date(beijingDate.getFullYear(), beijingDate.getMonth(), beijingDate.getDate()).getTime();
+  const today9AdsRound = ads9RoundDirs.find(r => r.m >= dayStartMs && ads9RoundReady(r)) || null;
+  const ads9LatestRound = ads9RoundDirs.find(r => ads9RoundReady(r)) || null;
   let today9AdsCompleted = false;
   let today9AdsTime = null;
   let today9AdsSheets = [];
-  if (fs.existsSync(today9AdsDir)) {
-    const bState = path.join(today9AdsDir, 'benomi', 'build_state.json');
-    const nState = path.join(today9AdsDir, 'nova', 'build_state.json');
-    if (fs.existsSync(bState) && fs.existsSync(nState)) {
-      try {
-        const bs = JSON.parse(fs.readFileSync(bState, 'utf8'));
-        const ns = JSON.parse(fs.readFileSync(nState, 'utf8'));
-        today9AdsCompleted = true;
-        today9AdsTime = bs.snapshot_time || bs.label || `${todayStr} 09:02:23`;
-        today9AdsSheets = [
-          { store: '贝诺美', name: bs.doc_name || `贝诺美 · 直通车消耗与转化统计（${bs.pt_date}）·9时`, url: bs.doc_url },
-          { store: '诺瓦', name: ns.doc_name || `诺瓦 · 直通车消耗与转化统计（${ns.pt_date}）·9时`, url: ns.doc_url }
-        ];
-      } catch (e) {}
-    }
+  if (today9AdsRound) {
+    today9AdsCompleted = true;
+    today9AdsTime = readAdsState(today9AdsRound.dir, 'benomi').snapshot_time || fmtBJMs(today9AdsRound.m);
+    today9AdsSheets = ads9SheetsOf(today9AdsRound);
   }
+  // 当天未完成时，「上次运行」取最近一次真实 9 点轮产物，不再写死 2026-10-22
+  const ads9LatestRun = ads9LatestRound
+    ? (readAdsState(ads9LatestRound.dir, 'benomi').snapshot_time || fmtBJMs(ads9LatestRound.m))
+    : null;
+  const ads9LatestSheets = ads9LatestRound ? ads9SheetsOf(ads9LatestRound) : [];
 
   // 2. 动态实探今天 10 点平台风险监控
   const today10RiskDir = path.join(RISK_DIR, `${y}${m}${d}`, `risk-${y}${m}${d}-1000`);
@@ -1514,6 +1545,10 @@ function alignCronJobsData(dashboardData) {
   // 原「纯时钟推断」会在过了 16:30 后无条件报已完成，即使当天没跑。
   const mainImgRun = (() => {
     const TRACE_DIR = 'C:/Users/Administrator/AccioWork/automation-2026-09-30-15-00-01-291-b62b053d/.scheduled-workflows/generic/traces';
+    // ⭐ 2026-12-14：主图补录轮次（16:30）实质上不写 generic 调度 trace，只在本机工作区落盘取图/回读产物，
+    // 原逻辑因此读不到当天运行结果、把「上次运行」永久写死在 2026-10-30。这里补一条产物兜底来源。
+    const BF_DIR = 'C:/Users/Administrator/AccioWork/benomi-image-backfill';
+    const cands = [];
     try {
       // 优先使用显式标记（若执行体写 deliver/mainimage_<MMDD>.json）
       const mk = path.join(QUALITY_DIR, 'deliver', `mainimage_${todayMMDD}.json`);
@@ -1521,22 +1556,34 @@ function alignCronJobsData(dashboardData) {
         const md = JSON.parse(fs.readFileSync(mk, 'utf8'));
         if (md && md.completed) return { at: md.finishedAt || `${todayStr} 16:30:00`, date: todayStr, src: 'marker' };
       }
-      if (!fs.existsSync(TRACE_DIR)) return null;
-      const cands = fs.readdirSync(TRACE_DIR).filter(f => f.endsWith('.json'))
-        .map(f => ({ p: path.join(TRACE_DIR, f), m: fs.statSync(path.join(TRACE_DIR, f)).mtimeMs }))
-        .sort((a, b) => b.m - a.m).slice(0, 8);
-      for (const it of cands) {
-        let t; try { t = JSON.parse(fs.readFileSync(it.p, 'utf8')); } catch (e) { continue; }
-        // 提示词不在 request 字段里（request 只有任务摘要），特征词出现在 calls 中 → 按整份 trace 文本匹配
-        let raw = '';
-        try { raw = fs.readFileSync(it.p, 'utf8'); } catch (e) { continue; }
-        if (!raw.includes('主图') || !raw.includes('write-image')) continue;
-        if ((t.status || '') !== 'completed') continue;
-        const bj = new Date(it.m).toLocaleString('sv-SE', { timeZone: 'Asia/Shanghai' });
-        return { at: bj.slice(0, 19), date: bj.slice(0, 10), src: 'trace' };
+      if (fs.existsSync(TRACE_DIR)) {
+        const traces = fs.readdirSync(TRACE_DIR).filter(f => f.endsWith('.json'))
+          .map(f => ({ p: path.join(TRACE_DIR, f), m: fs.statSync(path.join(TRACE_DIR, f)).mtimeMs }))
+          .sort((a, b) => b.m - a.m).slice(0, 8);
+        for (const it of traces) {
+          let t; try { t = JSON.parse(fs.readFileSync(it.p, 'utf8')); } catch (e) { continue; }
+          // 提示词不在 request 字段里（request 只有任务摘要），特征词出现在 calls 中 → 按整份 trace 文本匹配
+          let raw = '';
+          try { raw = fs.readFileSync(it.p, 'utf8'); } catch (e) { continue; }
+          if (!raw.includes('主图') || !raw.includes('write-image')) continue;
+          if ((t.status || '') !== 'completed') continue;
+          const bj = fmtBJMs(it.m);
+          cands.push({ at: bj, date: bj.slice(0, 10), src: 'trace', m: it.m });
+        }
+      }
+      // 兜底：主图补录工作区的「写入后回读」产物（gcol_after.json 在写完图之后才落盘，可视为该轮结束时刻；
+      // 不采信 extract_result.json —— 它只代表取图阶段完成，写图仍可能失败）
+      for (const f of ['gcol_after.json']) {
+        const fp = path.join(BF_DIR, f);
+        if (!fs.existsSync(fp)) continue;
+        const mm = fs.statSync(fp).mtimeMs;
+        const bj = fmtBJMs(mm);
+        cands.push({ at: bj, date: bj.slice(0, 10), src: 'artifact', m: mm });
       }
     } catch (e) {}
-    return null;
+    if (!cands.length) return null;
+    cands.sort((a, b) => b.m - a.m);
+    return cands[0];
   })();
 
   // ⭐ 2026-11-19：未运行时的「上次运行」不再回退到写死的 2026-10-22，改为读取该轮次最新的 quality_state，
@@ -1569,8 +1616,8 @@ function alignCronJobsData(dashboardData) {
       completedToday: today9AdsCompleted,
       runTimeToday: today9AdsTime,
       sheetsToday: today9AdsSheets,
-      latestRunHistorical: '2026-10-22 09:03:00',
-      historicalSheets: [
+      latestRunHistorical: ads9LatestRun || '2026-10-22 09:03:00',
+      historicalSheets: ads9LatestSheets.length ? ads9LatestSheets : [
         { store: '贝诺美', name: '贝诺美 · 直通车消耗与转化统计（2026-10-21）·9时', url: 'https://alidocs.dingtalk.com/i/nodes/QG53mjyd80EKgjdeuz6rXr7mW6zbX04v' },
         { store: '诺瓦', name: '诺瓦 · 直通车消耗与转化统计（2026-10-21）·9时', url: 'https://alidocs.dingtalk.com/i/nodes/dQPGYqjpJYDYR0bjs9NQrDlyVakx1Z5N' }
       ]
@@ -1666,7 +1713,7 @@ function alignCronJobsData(dashboardData) {
       sheetsToday: [
         { store: '贝诺美', name: '贝诺美询盘统计在线表格(含G列主图)', url: 'https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz' }
       ],
-      latestRunHistorical: '2026-10-30 16:30:00',
+      latestRunHistorical: (mainImgRun && mainImgRun.at) || '2026-10-30 16:30:00',
       historicalSheets: [
         { store: '贝诺美', name: '贝诺美询盘统计在线表格(含G列主图)', url: 'https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz' }
       ]

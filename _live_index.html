@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>双平台定时任务监控与巡检看板 (极光流体科技版)</title>
+  <style>
+    :root {
+      /* 极光流体科技主题 */
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-subtle: #F0F7FD;
+      --border-color: #38BDF8;
+      --border-accent: #0284C7;
+      
+      --card-shadow: 0 10px 28px -4px rgba(0, 24, 64, 0.35), 0 1px 3px rgba(0, 0, 0, 0.08);
+
+      /* 卡片内深墨蓝文字，高反差高可读性 */
+      --text-main: #0A1C2E;
+      --text-secondary: #1E3A5F;
+      --text-muted: #475569;
+
+      --tech-cyan: #0284C7;
+      --tech-blue: #0369A1;
+
+      --benomi-accent: #0284C7;
+      --benomi-bg: #E0F2FE;
+      --benomi-border: #0284C7;
+
+      --nova-accent: #6366F1;
+      --nova-bg: #EEF2FF;
+      --nova-border: #6366F1;
+
+      --status-success-bg: #ECFDF5;
+      --status-success-text: #047857;
+      --status-success-border: #10B981;
+
+      --status-warning-bg: #FEF3C7;
+      --status-warning-text: #B45309;
+      --status-warning-border: #F59E0B;
+
+      --status-error-bg: #FEF2F2;
+      --status-error-text: #DC2626;
+      --status-error-border: #EF4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      /* 用户指定的流光曲面极光科技蓝壁纸（本地+CDN双保障，全屏覆盖固定） */
+      background-color: #032E6A;
+      background-image: url('tech_bg.jpg'), url('https://sc02.alicdn.com/kf/Sc84b83a2e196495980adf320cea919865.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: var(--text-main);
+      padding: 16px 24px;
+      line-height: 1.5;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1920px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 顶部导航与状态栏 - 晶莹毛玻璃控制台 */
+    .header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid var(--border-color);
+      border-top: 4px solid var(--tech-cyan);
+      border-radius: 12px;
+      padding: 16px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: var(--card-shadow);
+    }
+    .header-title h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0A1C2E;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.2px;
+    }
+    .header-title p {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .badge-ok {
+      background: var(--status-success-bg);
+      color: var(--status-success-text);
+      border: 1px solid var(--status-success-border);
+    }
+    .badge-danger {
+      background: var(--status-error-bg);
+      color: var(--status-error-text);
+      border: 1px solid var(--status-error-border);
+    }
+    .badge-neutral {
+      background: #E2E8F0;
+      color: var(--text-secondary);
+      border: 1px solid #CBD5E1;
+    }
+
+    /* ================= 选项卡 (Tabs) ================= */
+    .tabs-wrapper {
+      margin-bottom: 20px;
+      background: rgba(240, 247, 255, 0.92);
+      backdrop-filter: blur(14px);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-color);
+      box-shadow: var(--card-shadow);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    @media (max-width: 960px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* 选项卡按钮：高度56px、居中对齐、无上方小字、下方保留「▼ 正在查看」 */
+    .tab-btn {
+      background: #FFFFFF;
+      border: 1px solid #BAE6FD;
+      padding: 10px 16px;
+      min-height: 56px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0A1C2E;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      white-space: nowrap;
+      user-select: none;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    .tab-btn:hover {
+      background: #EFF6FF;
+      border-color: #0284C7;
+      color: #0284C7;
+      transform: translateY(-1px);
+    }
+
+    /* 激活态：深邃青蓝渐变 + 纯白大字 + 发光微外托 + 下方「▼ 正在查看」提示 */
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+      border-color: #0284C7;
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px -2px rgba(2, 132, 199, 0.45), 0 0 0 2px rgba(186, 230, 253, 0.7);
+      padding-bottom: 16px;
+    }
+
+    .tab-btn.active::after {
+      content: "▼ 正在查看";
+      position: absolute;
+      bottom: 3px;
+      font-size: 9px;
+      font-weight: 700;
+      color: #BAE6FD;
+      letter-spacing: 0.5px;
+    }
+
+    .view-content { display: none; }
+    .view-content.active { display: block; animation: tabFadeIn 0.2s ease-out; }
+
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= 浮在背景上的大标题（核心修复：纯白高亮+阴影，字字清晰） ================= */
+    .section-banner-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFFFF !important;
+      text-shadow: 0 1px 4px rgba(0, 16, 48, 0.8), 0 0 12px rgba(56, 189, 248, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-banner-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFFFFF !important;
+      background: rgba(2, 44, 98, 0.65);
+      backdrop-filter: blur(8px);
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(186, 230, 253, 0.4);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+
+    /* ================= 模块卡片 - 高通透高对比晶莹面板 ================= */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--card-shadow);
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      box-shadow: 0 12px 32px -2px rgba(0, 24, 64, 0.45);
+      border-color: #0284C7;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1.5px solid rgba(2, 132, 199, 0.18);
+      padding-bottom: 12px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.2px;
+    }
+    .card-tag {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .tag-benomi { background: var(--benomi-bg); color: var(--benomi-accent); border: 1.5px solid var(--benomi-border); }
+    .tag-nova { background: var(--nova-bg); color: var(--nova-accent); border: 1.5px solid var(--nova-border); }
+
+    /* 网格布局 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 960px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 1200px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    /* 科技数显指标盒 */
+    .stat-box {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(15, 35, 60, 0.06);
+      transition: all 0.2s ease;
+    }
+    .stat-box:hover {
+      transform: translateY(-2px);
+      border-color: #0284C7;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.18);
+    }
+    .stat-label { 
+      font-size: 12px; 
+      font-weight: 700; 
+      color: var(--text-secondary); 
+      margin-bottom: 6px; 
+    }
+    .stat-value { 
+      font-size: 22px; 
+      font-weight: 800; 
+      color: var(--text-main); 
+      letter-spacing: -0.4px;
+    }
+    .stat-desc { 
+      font-size: 11px; 
+      font-weight: 600; 
+      color: var(--text-muted); 
+      margin-top: 6px; 
+    }
+
+    /* 明细列表 */
+    .detail-list { display: flex; flex-direction: column; gap: 8px; }
+    .detail-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: #FFFFFF;
+      border-bottom: 1px dashed rgba(2, 132, 199, 0.18);
+      transition: background 0.15s ease;
+    }
+    .detail-item:last-child { border-bottom: none; }
+    .detail-item:hover { background: #E0F2FE; }
+    .detail-title { color: var(--text-secondary); font-weight: 600; }
+    .detail-value { font-weight: 700; color: var(--text-main); text-align: right; }
+
+    /* 表格与科技表头 */
+    .table-container {
+      overflow-x: auto;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      margin-top: 14px;
+      background: #FFFFFF;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: left;
+    }
+    th {
+      background: linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 100%);
+      color: #0369A1;
+      font-weight: 800;
+      padding: 12px 14px;
+      border-bottom: 2px solid #0284C7;
+      white-space: nowrap;
+      letter-spacing: 0.2px;
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #E2E8F0;
+      color: var(--text-main);
+      vertical-align: middle;
+      font-weight: 500;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #EBF5FE; }
+
+    /* 不合格整行标红硬约束 */
+    tr.row-fail td {
+      color: #DC2626 !important;
+      background-color: #FEF2F2 !important;
+      font-weight: 700;
+      border-bottom-color: #FECACA;
+    }
+
+    .sheet-link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin: 2px 4px 2px 0;
+      padding: 4px 10px;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1.5px solid #0284C7;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 2px rgba(2, 132, 199, 0.08);
+    }
+    .sheet-link-chip:hover {
+      background: #DBEAFE;
+      border-color: #1D4ED8;
+      color: #1E40AF;
+      transform: translateY(-1px);
+    }
+
+    .alert-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .alert-done { 
+      background: var(--status-success-bg); 
+      color: var(--status-success-text); 
+      border: 1px solid var(--status-success-border); 
+      box-shadow: 0 1px 2px rgba(4,120,87,0.08);
+    }
+    .alert-pending { 
+      background: var(--status-warning-bg); 
+      color: var(--status-warning-text); 
+      border: 1px solid var(--status-warning-border); 
+      box-shadow: 0 1px 2px rgba(180,83,9,0.08);
+    }
+    .alert-normal { 
+      background: var(--status-success-bg); 
+      color: var(--status-success-text); 
+      border: 1px solid var(--status-success-border); 
+    }
+    .alert-danger { 
+      background: var(--status-error-bg); 
+      color: var(--status-error-text); 
+      border: 1px solid var(--status-error-border); 
+    }
+
+    .cron-pill {
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      padding: 3px 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- 顶部状态栏 -->
+  <div class="header">
+    <div class="header-title">
+      <h1>📊 阿里双平台自动化巡检与监控看板</h1>
+      <p>全部数据 100% 对齐最新完成定时任务 ｜ 动态匹配对应轮次广告转化 ｜ 风险监控与可用余额 ｜ 询盘质检真实映射</p>
+    </div>
+    <div class="header-meta" id="headerMeta">
+      <span class="badge" id="autoSyncBadge" style="background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE;">🟢 半点主动获取: 开启中</span>
+      <button onclick="manualSyncNow()" style="background:#2563EB;color:#fff;border:none;border-radius:12px;padding:3px 10px;font-size:11px;font-weight:600;cursor:pointer;">🔄 立即检查</button>
+    </div>
+  </div>
+
+  <!-- 选项卡导航 (流光科技风格) -->
+  <div class="tabs-wrapper">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('overview')">
+        <span>🌐 全局总览</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('benomi')">
+        <span>🔵 贝诺美专属</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('nova')">
+        <span>🟣 诺瓦专属</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('cron')">
+        <span>⏱️ 定时任务与表格</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 视图 1: 全局总览 -->
+  <div id="view-overview" class="view-content active">
+    <!-- 最上方两个独立的风险框 -->
+    <div style="margin-bottom: 20px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h2 class="section-banner-title">
+          🚨 平台风险监控与履约预警 (两店独立分框 · 真实对齐)
+        </h2>
+        <span class="section-banner-meta">巡检轮次: 14:30 轮 真实扫描完成 (含商品雷达补充项)</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- 贝诺美风险框 -->
+        <div class="card" style="border-top: 4px solid #2563EB; margin-bottom: 0;">
+          <div class="card-header" style="margin-bottom: 10px; padding-bottom: 8px;">
+            <div class="card-title">
+              <span style="color: #2563EB;">🔵 贝诺美 (benomibeauty) · 平台风险监控</span>
+            </div>
+            <span class="alert-pill alert-normal">风险状态: 正常</span>
+          </div>
+          <div class="detail-list">
+            <div class="detail-item" style="">
+              <span class="detail-title" style="">
+                可用报价权益剩余
+              </span>
+              <span class="detail-value" style="color: #059669; font-size: 13px; font-weight: 700;">
+                10 条剩余 (到期: 2026-12-14 ｜ 本月已用 3 条（按业务员：Celin Wang 3 条）)
+              </span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-title">平台严重违规</span>
+              <span class="detail-value" style="color: #059669;">0 条未读通知 (安全)</span>
+            </div>
+            <div class="detail-item" style="">
+              <span class="detail-title" style="">
+                退款/售后进行中
+              </span>
+              <span class="detail-value" style="color: #059669; font-size: 13px; font-weight: 700;">
+                0 条 (纠纷 0 ｜ 拒付 0 ｜ 售后 0)<span style="color: #94A3B8; font-weight: 400; font-size: 11px;"> · 12-14 02:14</span>
+              </span>
+            </div>
+            <div class="detail-item" style="">
+              <span class="detail-title" style="">
+                近30天差评
+              </span>
+              <span class="detail-value" style="color: #059669; font-size: 13px; font-weight: 700;">
+                近30天差评 0 条<span style="color: #94A3B8; font-weight: 400; font-size: 11px;"> · 12-14 02:14</span>
+              </span>
+             </div>
+             <div class="detail-item">
+              <span class="detail-title">待发货履约管控</span>
+              <span class="detail-value" style="color: #059669; font-weight: 400;">0 逾期 / 0 临期 (共 9 单，最近 8.06 天，截止 2026-12-21)<span style="color: #94A3B8; font-weight: 400; font-size: 11px;"> · 2026-12-14 06:33</span></span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-title">商品雷达待整改 (补充项)</span>
+              <span class="detail-value" style="color: #059669; font-weight: 600;">0 个 (暂无待整改任务)</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-title">直通车当前可用现金</span>
+              <span class="detail-value" style="color: #059669;">¥5990.72 (风险监控 (14:30 轮))</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 诺瓦风险框 -->
+        <div class="card" style="border-top: 4px solid #7C3AED; margin-bottom: 0;">
+          <div class="card-header" style="margin-bottom: 10px; padding-bottom: 8px;">
+            <div class="card-title">
+              <span style="color: #7C3AED;">🟣 诺瓦 (jnnova) · 平台风险监控</span>
+            </div>
+            <span class="alert-pill alert-normal">风险状态: 正常</span>
+          </div>
+          <div class="detail-list">
+            <div class="detail-item" style="">
+              <span class="detail-title" style="">
+                可用报价权益剩余
+              </span>
+              <span class="detail-value" style="color: #059669; font-size: 13px; font-weight: 700;">
+                35 条剩余 (到期: 2027-02-17 ｜ 本月已用 20 条（按业务员：IVA ZHANG 13 条、Mark Zhang 7 条）)
+              </span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-title">平台严重违规</span>
+              <span class="detail-value" style="color: #059669;">0 条未读通知 (安全)</span>
+            </div>
+            <div class="detail-item" style="">
+              <span class="detail-title" style="">
+                退款/售后进行中
+              </span>
+              <span class="detail-value" style="color: #059669; font-size: 13px; font-weight: 700;">
+                0 条 (纠纷 0 ｜ 拒付 0 ｜ 售后 0)<span style="color: #94A3B8; font-weight: 400; font-size: 11px;"> · 12-14 02:14</span>
+              </span>
+            </div>
+            <div class="detail-item" style="">
+              <span class="detail-title" style="">
+                近30天差评
+              </span>
+              <span class="detail-value" style="color: #059669; font-size: 13px; font-weight: 700;">
+                近30天差评 0 条<span style="color: #94A3B8; font-weight: 400; font-size: 11px;"> · 12-14 02:14</span>
+              </span>
+             </div>
+             <div class="detail-item">
+              <span class="detail-title">待发货履约管控</span>
+              <span class="detail-value" style="color: #059669; font-weight: 400;">0 逾期 / 0 临期 (待发货 0 单)<span style="color: #94A3B8; font-weight: 400; font-size: 11px;"> · 2026-12-14 06:32</span></span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-title">商品雷达待整改 (补充项)</span>
+              <span class="detail-value" style="color: #059669; font-weight: 600;">0 个 (暂无待整改任务)</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-title">直通车当前可用现金</span>
+              <span class="detail-value" style="color: #059669;">¥5829.28 (风险监控 (14:30 轮))</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 下方汇聚余额与对应轮次广告转化情况 -->
+    <div class="card" style="border-top: 4px solid #2563EB;">
+      <div class="card-header" style="margin-bottom: 12px; padding-bottom: 10px;">
+        <div class="card-title" style="color: #1E40AF; font-size: 16px;">
+          <span>💰 双店推广账户余额与最新广告消耗转化效果 (真实对齐)</span>
+        </div>
+        <span class="badge badge-ok">14:00 轮 (PT 2026-12-13 真实数据) · cvr3 全站商机口径</span>
+      </div>
+
+      <div class="grid-4">
+        <div class="stat-box">
+          <div class="stat-label">贝诺美直通车可用余额</div>
+          <div class="stat-value" style="color: #2563EB;">¥5990.72</div>
+          <div class="stat-desc" style="color: #059669;">● 充裕 ｜ 风险监控 (14:30 轮)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">诺瓦直通车可用余额</div>
+          <div class="stat-value" style="color: #7C3AED;">¥5829.28</div>
+          <div class="stat-desc" style="color: #059669;">● 充裕 ｜ 风险监控 (14:30 轮)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">贝诺美去重商机 (cvr3)</div>
+          <div class="stat-value" style="color: #059669;">3 个</div>
+          <div class="stat-desc">耗资: ¥1053.99</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">诺瓦去重商机 (cvr3)</div>
+          <div class="stat-value" style="color: #059669;">3 个</div>
+          <div class="stat-desc">耗资: ¥607.34</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px;">
+            <strong style="color: #2563EB; font-size: 13px;">🔵 贝诺美 · 14:00 轮 (PT 2026-12-13 真实数据) 转化明细</strong>
+            <a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/14lgGw3P8vNPwloBuz3pAmvN85daZ90D" target="_blank">📊 广告快照表 ↗</a>
+          </div>
+          <div class="detail-list">
+            <div class="detail-item"><span class="detail-title">在投在跑计划</span><span class="detail-value">3 个在投计划</span></div>
+            <div class="detail-item"><span class="detail-title">去重商机转化 (cvr3)</span><span class="detail-value" style="color: #059669; font-weight: 700;">3 个全站商机</span></div>
+            <div class="detail-item"><span class="detail-title">本轮累计消耗</span><span class="detail-value">¥1053.99</span></div>
+            <div class="detail-item"><span class="detail-title">数据采集口径</span><span class="detail-value" style="color: #2563EB;">14点轮 · PT全天数据</span></div>
+          </div>
+        </div>
+
+        <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px;">
+            <strong style="color: #7C3AED; font-size: 13px;">🟣 诺瓦 · 14:00 轮 (PT 2026-12-13 真实数据) 转化明细</strong>
+            <a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/a9E05BDRVQbGeLzqueXyYwo1J63zgkYA" target="_blank">📊 广告快照表 ↗</a>
+          </div>
+          <div class="detail-list">
+            <div class="detail-item"><span class="detail-title">在投在跑计划</span><span class="detail-value">1 个在投计划</span></div>
+            <div class="detail-item"><span class="detail-title">去重商机转化 (cvr3)</span><span class="detail-value" style="color: #059669; font-weight: 700;">3 个全站商机</span></div>
+            <div class="detail-item"><span class="detail-title">本轮累计消耗</span><span class="detail-value">¥607.34</span></div>
+            <div class="detail-item"><span class="detail-title">数据采集口径</span><span class="detail-value" style="color: #7C3AED;">14点轮 · PT全天数据</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 视图 2: 贝诺美专属 (上中下三段独立布局) -->
+  <div id="view-benomi" class="view-content">
+    <!-- 上段: 日常巡检与风控资金大盘 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span style="color: #2563EB;">🔵 贝诺美 (benomibeauty) · 日常巡检与风控资金大盘</span>
+          <span class="card-tag tag-benomi">美妆个护/仪器</span>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div style="background: var(--bg-subtle); padding: 16px; border-radius: 8px; border: 1px solid var(--border-color);">
+          <div style="font-size: 13px; font-weight: 700; color: #2563EB; margin-bottom: 8px;">广告与商机 (14:00 轮 (PT 2026-12-13 真实数据))</div>
+          <div class="detail-list">
+            <div class="detail-item"><span class="detail-title">本轮消耗金额</span><span class="detail-value">¥1053.99</span></div>
+            <div class="detail-item"><span class="detail-title">在投活跃计划</span><span class="detail-value">3 个</span></div>
+            <div class="detail-item"><span class="detail-title">全站商机量 (cvr3)</span><span class="detail-value" style="color: #059669; font-weight: 700;">3 个</span></div>
+            <div class="detail-item"><span class="detail-title">在线表格</span><span class="detail-value"><a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/14lgGw3P8vNPwloBuz3pAmvN85daZ90D" target="_blank">📊 [贝诺美] 广告快照表 ↗</a></span></div>
+          </div>
+        </div>
+        <div style="background: var(--bg-subtle); padding: 16px; border-radius: 8px; border: 1px solid var(--border-color);">
+          <div style="font-size: 13px; font-weight: 700; color: #2563EB; margin-bottom: 8px;">平台风控与资金 (含商品雷达补充项)</div>
+          <div class="detail-list">
+            <div class="detail-item"><span class="detail-title">商品雷达待整改</span><span class="detail-value" style="color: #059669;">0 个 (暂无待整改任务)</span></div>
+            <div class="detail-item"><span class="detail-title">退款/售后进行中</span><span class="detail-value" style="color: #059669; font-weight: 700;">0 条 (纠纷 0 ｜ 拒付 0 ｜ 售后 0)</span></div>
+            <div class="detail-item"><span class="detail-title">近30天差评</span><span class="detail-value" style="color: #059669; font-weight: 700;">0 条</span></div>
+            <div class="detail-item"><span class="detail-title">直通车当前可用余额</span><span class="detail-value" style="font-weight: 700; color: #2563EB;">¥5990.72 (风险监控 (14:30 轮))</span></div>
+            <div class="detail-item"><span class="detail-title">RFQ 普通报价权益</span><span class="detail-value" style="color: #059669; font-weight: 600;">10 条剩余 (本月已用 3 条（按业务员：Celin Wang 3 条）)</span></div>
+            <div class="detail-item"><span class="detail-title">最新质检日检 (2026-12-13)</span><span class="detail-value" style="color: #059669; font-weight: 700;">7/7 合格 (100%)</span></div>
+            <div class="detail-item"><span class="detail-title">最新日检在线表</span><span class="detail-value"><a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/Gl6Pm2Db8DNaQmKnupblogYkVxLq0Ee4" target="_blank">📊 [贝诺美] 2026-12-13日检表 ↗</a></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中段: 日检数据展示版块 (独立卡片) -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">
+            <span style="color: #2563EB;">🔍 贝诺美 · 日巡检最新数据专属看板 (2026-12-13 全天)</span>
+          </div>
+          <div style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">
+            巡检轮次: 2026-12-13（16:00 轮） ｜ 检查会话: <strong>7</strong> 条 ｜ 合格: <strong style="color: #059669;">7</strong> ｜ 不合格: <strong style="color: #DC2626;">0</strong> ｜ 日检合格率: <strong style="color: #059669;">100%</strong>
+          </div>
+        </div>
+        <a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/Gl6Pm2Db8DNaQmKnupblogYkVxLq0Ee4" target="_blank">📊 打开贝诺美最新日检在线表 ↗</a>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>询盘时间</th>
+              <th>买家名称</th>
+              <th>真实业务员</th>
+              <th>结论</th>
+              <th>不合格判定原因</th>
+              <th>首响耗时</th>
+              <th>追踪次数</th>
+              <th>会话内容总结与已读状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr class="">
+                <td>2026-12-13 00:13:42</td>
+                <td>ramzy bandak</td>
+                <td><strong>Miya Zhang</strong></td>
+                <td><span class="alert-pill alert-normal">合格</span></td>
+                <td>-</td>
+                <td>7 小时 37 分钟</td>
+                <td>4 次</td>
+                <td>买家 ramzy bandak 通过产品卡片咨询 755/808/1064 nm 便携二极管激光脱毛仪（卡片标价 US$550-599），未另发文字需求；卖家先由 OKKI 自动接待讲三波长并问自用诊所/沙龙还是转售，随后 Miya Zhang 人工问候并连续发送重量 3 kg、150 W/40 J、4-6 次疗程、4.3 英寸触屏等卖点图文，以及 Intertek 认证、CE/FDA 与无尘车间视频。买家此后未再发言，会话中未出现具体报价。买家未读卖家最后一条消息（2026-12-14 13:50:03）。</td>
+              </tr>
+            
+              <tr class="">
+                <td>2026-12-13 00:44:10</td>
+                <td>Andrea Colmenares</td>
+                <td><strong>Daniel Wang</strong></td>
+                <td><span class="alert-pill alert-normal">合格</span></td>
+                <td>-</td>
+                <td>5 小时 4 分钟</td>
+                <td>4 次</td>
+                <td>买家 Andrea Colmenares 用西语询问价格和运输方式，并附 BIA 体成分分析仪卡片（US$799-1,099）；Daniel Wang 回复运费取决于具体收货地址与邮编，随后发送 DDP 空运/陆运/海运说明、大段西语产品卖点图文，最后发出 Testing report.PDF 并请对方查看测试报告。买家此后未再回复，会话中未给出整机报价。买家未读卖家最后一条消息（2026-12-14 10:00:48）。</td>
+              </tr>
+            
+              <tr class="">
+                <td>2026-12-13 06:16:06</td>
+                <td>CarlosOmar SassoeGonzalez</td>
+                <td><strong>Harper Mu</strong></td>
+                <td><span class="alert-pill alert-normal">合格</span></td>
+                <td>-</td>
+                <td>3 小时 12 分钟</td>
+                <td>5 次</td>
+                <td>买家 CarlosOmar SassoeGonzalez 通过产品卡片咨询 3D 数字面部分析/皮肤水分检测仪（US$1,300-1,550）；OKKI 自动接待说明一台起订并询问用途后，Harper Mu 人工介绍公司并发送外观图与宣传视频，买家追问“是否只能分析皮肤”，卖家回答可同时分析皮肤与头皮、微距手柄可放大 100 倍查看皮肤纹理与炎症，并补发实测视频。买家追问后未再回复，会话中未报价。买家未读卖家最后一条消息（2026-12-14 09:45:58）。</td>
+              </tr>
+            
+              <tr class="">
+                <td>2026-12-13 21:54:57</td>
+                <td>Vittorio Vaccari</td>
+                <td><strong>Jay Li</strong></td>
+                <td><span class="alert-pill alert-normal">合格</span></td>
+                <td>-</td>
+                <td>1 分钟</td>
+                <td>1 次</td>
+                <td>买家 Vittorio Vaccari 通过产品卡片咨询 808/755/940/1064 nm 二极管激光脱毛机（US$800-1,200），未另发文字需求；Jay Li 表示正在去办公室路上、稍后回复，随后发送产品视频并承诺尽快发送产品详情与最优报价。买家未再回复，会话中未见具体价格。买家已读卖家最后一条消息（2026-12-13 21:56:25）。</td>
+              </tr>
+            
+              <tr class="">
+                <td>2026-12-13 22:08:45</td>
+                <td>Maria Petrossian</td>
+                <td><strong>Miya Zhang</strong></td>
+                <td><span class="alert-pill alert-normal">合格</span></td>
+                <td>-</td>
+                <td>1 分钟</td>
+                <td>4 次</td>
+                <td>买家 Maria Petrossian 用法语从询盘卡片（1 台二极管激光脱毛机）咨询，问能否只买一台、可接受价位在 800 € / 700 € 起；Miya Zhang 说明展示价为引流价、机器报价 2580 USD、DDP 空运 785 USD、含清关与关税总价 3365 USD，并回答手柄可单独购买。此后卖家又发送大量法语卖点图文、Intertek/CE/FDA 认证说明与工厂视频，买家未再回复。买家未读卖家最后一条消息（2026-12-14 13:49:58）。</td>
+              </tr>
+            
+              <tr class="">
+                <td>2026-12-13 22:58:30</td>
+                <td>reuven michaeli</td>
+                <td><strong>Yuli Guo</strong></td>
+                <td><span class="alert-pill alert-normal">合格</span></td>
+                <td>-</td>
+                <td>4 分钟</td>
+                <td>6 次</td>
+                <td>买家 reuven michaeli 咨询 AS1/SA2/AO3 水光小气泡溶液（US$1.90-2.80、3 瓶起订），说明用于沙龙，要 50 套并问价格与发往 Charleston SC 29407 的运费；自动接待与 Yuli Guo 报价 7 USD/套（50 套 350 USD），次日核实运费 430 USD、合计 780 USD（海运 25 天）。买家回复“太贵了”，卖家发送产品目录后买家表示不需要其他产品，卖家回 ok。买家已读卖家最后一条消息（2026-12-14 11:50:41）。</td>
+              </tr>
+            
+              <tr class="">
+                <td>2026-12-13 23:55:48</td>
+                <td>souhier benaceur</td>
+                <td><strong>Celin Wang</strong></td>
+                <td><span class="alert-pill alert-normal">合格</span></td>
+                <td>-</td>
+                <td>5 小时 5 分钟</td>
+                <td>6 次</td>
+                <td>买家 souhier benaceur 通过产品卡片询问 808/755/940/1064 nm 二极管激光脱毛机的运费；OKKI 自动接待介绍四波长并索要收货地址与邮编，Celin Wang 人工介绍公司与机器卖点图文（军工级水泵、Mean Well 电源、TEC 冷凝、Coherent 激光等），最后给出机器 2,250 USD、含清关税费运费 870 USD、总价写作 $3,863（原文 $2,250 + $1,613）及 3-5 天备货、5-15 天空运门到门，并询问用于沙龙还是分销。买家未回复。买家未读卖家最后一条消息（2026-12-14 10:57:42）。</td>
+              </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 下段: 周检独立分析专区 (独立卡片) -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">
+            <span style="color: #2563EB;">📋 贝诺美 · 周检查独立分析专区 (2026-12-12)</span>
+          </div>
+          <div style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">
+            业务员严格匹配阿里「负责人」列 ｜ 真实综合合格率: <strong>70.83%</strong> (17合格 / 6不合格 / 1未判定)
+          </div>
+        </div>
+        <a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/Y1OQX0akWmyLBgoPfqwxGvMqWGlDd3mE" target="_blank">📊 打开贝诺美周检在线表 ↗</a>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>询盘时间</th>
+              <th>买家名称</th>
+              <th>真实业务员 (负责人)</th>
+              <th>结论</th>
+              <th>不合格判定原因</th>
+              <th>首响耗时</th>
+              <th>48h追踪</th>
+              <th>会话内容总结与已读状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr class="row-fail">
+                <td>2026-12-06 03:02:51</td>
+                <td>roz me</td>
+                <td><strong>Daniel Wang</strong></td>
+                <td>不合格</td>
+                <td>S2 人工追踪不足（48h 内 2 次 < 3 次）</td>
+                <td>4 小时 55 分钟</td>
+                <td>2 次</td>
+                <td>伊拉克买家 roz me 咨询是否有 980/1470nm Endolift 溶脂激光仪器、价格，并留下联系电话 009647755522020。卖家 Daniel Wang 回复有 980+1470nm Endolift 机器并发送产品图片，随后表示已发送消息请买家查看。买家已读卖家最后一条消息（2026-12-06 08:33:53）。</td>
+              </tr>
+            
+              <tr class="row-fail">
+                <td>2026-12-06 09:41:59</td>
+                <td>sam medical</td>
+                <td><strong>Harper Mu</strong></td>
+                <td>不合格</td>
+                <td>S2 人工追踪不足（48h 内 2 次 < 3 次）</td>
+                <td>3 分钟</td>
+                <td>2 次</td>
+                <td>以色列买家 sam medical（Nof HaGalil）表示要采购 emslim Neo RF 便携式增肌塑形仪器，询问最优 DAP 价格与预计交期，并提供收货地址。卖家先由 OKKI 自动接待回复主机保修一年、配件三个月、生产至少 35 天并追问采购数量，随后 Harper Mu 人工介绍公司并发送产品图片，最后回复正与物流公司确认、机器生产周期通常 3-5 天。买家已读卖家最后一条消息（2026-12-06 16:39:50）。</td>
+              </tr>
+            
+              <tr class="row-fail">
+                <td>2026-12-09 01:47:06</td>
+                <td>arlene ramos</td>
+                <td><strong>Jay Li</strong></td>
+                <td>不合格</td>
+                <td>S2 人工追踪不足（48h 内 2 次 < 3 次）</td>
+                <td>6 小时 58 分钟</td>
+                <td>2 次</td>
+                <td>波多黎各买家 arlene ramos 通过询盘卡咨询 755/808/1064nm 三波长半导体激光脱毛仪（1 台），询问价格与寄到 Aguadilla, Puerto Rico 00603 的运费。卖家 Jay Li 用西语回复并发送视频，报价 Soprano 单手柄、755+808+940+1064 四波长、双层 TEC 制冷、5000W、激光 2 亿发、整机保修 1 年、免费定制语言与 logo，CPT 总价 2790 美元设备+1180 美元空运共 3970 美元，生产测试约 3-5 天、门到门约 5-7 天，并介绍公司、询问是沙龙使用还是分销。12-12 卖家再次询问买家预算、说明价格与质量的取舍并附产品图片。买家未读卖家最后一条消息（2026-12-12 12:07:52）。</td>
+              </tr>
+            
+              <tr class="row-fail">
+                <td>2026-12-10 07:17:03</td>
+                <td>Eleany CordoviSantiesteban</td>
+                <td><strong>Jay Li</strong></td>
+                <td>不合格</td>
+                <td>S1 首响超时（1 小时 31 分钟，阈值 <1h）</td>
+                <td>1 小时 31 分钟</td>
+                <td>3 次</td>
+                <td>西班牙买家 Eleany CordoviSantiesteban 于 2026-12-10 07:17:04 发来 Portable emslim Neo RF 2 Handles 台式肌肉塑形仪询盘卡，用西班牙语询问三件事：延迟发货是否收取仓储费、配件与耗材的 MOQ、是否提供测试报告。卖家 Jay Li 先回问候语与图片（08:47:44、08:47:48），当日 20:37 起给出实质答复与报价：该台式 EMSculpt（磁刺激肌肉塑形）配 2 个治疗手具、不含 RF 射频功能、整机保修 1 年，语言与品牌 logo 可免费定制；DDP 总价 = 设备 1,160 美元 + 空运（含清关与税费）420 美元 = 1,580 美元，发往西班牙含清关与税费、走空运，现货或按单组装，生产与测试约 3-5 天，发货后门到门约 8-12 天。随后补发公司介绍（WEIFANG Benomi Beauty / SHANDONG Mooglight Beauty，18 年经验、国际标准无尘车间、可定制组装），并询问买家是沙龙自用还是分销，另发一段视频。买家自首条询盘后未再回复，卖家于 22:55:32 追问 ¿Puedes recibir mis mensajes?，最后一条消息为 2026-12-10 22:55:45 发送的图片，买家侧显示已读。</td>
+              </tr>
+            
+              <tr class="row-fail">
+                <td>2026-12-11 20:48:13</td>
+                <td>Tanec Tanec</td>
+                <td><strong>Jay Li</strong></td>
+                <td>不合格</td>
+                <td>S1 首响超时（1 小时 34 分钟，阈值 <1h）</td>
+                <td>1 小时 34 分钟</td>
+                <td>3 次</td>
+                <td>斯洛文尼亚买家 Tanec Tanec 发来 BIA Body Inbody 体成分分析仪卡片（US$799-1,099，1 件）并提问 What does this device mesaure。Jay Li 先回问候语并说明次日回办公室后再发详情与报价，2026-12-12 10:28 起发送两张可打印检测报告图片与两段机器视频，说明检测内容可打印、机器自带打印机，并追问买家是沙龙自用还是分销、预算是多少。买家在首条提问后未再回复，卖家最后一条消息为 2026-12-12 12:08:37 的图片，买家已读。</td>
+              </tr>
+            
+              <tr class="row-fail">
+                <td>2026-12-12 04:05:20</td>
+                <td>Muhammad Jawad</td>
+                <td><strong>Yuli Guo</strong></td>
+                <td>不合格</td>
+                <td>S2 人工追踪不足（48h 内 2 次 < 3 次）</td>
+                <td>2 小时 37 分钟</td>
+                <td>2 次</td>
+                <td>沙特买家 Muhammad Jawad 仅发来四波长（755/808/940/1064nm）二极管激光脱毛仪产品卡（US$800-1,200，1 台），没有附文字说明。自动接待先问是自用诊所还是转售、首单几台，Yuli Guo 随后介绍潍坊贝诺美 18 年经验，发机器视频与配置清单（美国相干激光、TEC 冷凝+蓝宝石+风+水超强冷却、手具带小屏、四波长、16*37/30/23/17mm 多种光斑、台湾明纬电源+意大利水泵+一体成型不锈钢水箱+双过滤、安卓 12 系统 16 语言与智能/手动模式），并报 1600W 手柄配置机器价 4090 美元、询问偏好哪种配置；2026-12-14 再补激光条（相干、1 亿发以上）、蓝宝石冷却、TEC 24 度启动可连续工作 24 小时以上、15.6 英寸触屏等说明。买家全程无回复，卖家最后一条消息为 2026-12-14 10:48:50 的文字，买家未读。</td>
+              </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 视图 3: 诺瓦专属 (上中下三段独立布局) -->
+  <div id="view-nova" class="view-content">
+    <!-- 上段: 日常巡检与风控资金大盘 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span style="color: #7C3AED;">🟣 诺瓦 (jnnova) · 日常巡检与风控资金大盘</span>
+          <span class="card-tag tag-nova">智能制造/激光设备</span>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div style="background: var(--bg-subtle); padding: 16px; border-radius: 8px; border: 1px solid var(--border-color);">
+          <div style="font-size: 13px; font-weight: 700; color: #7C3AED; margin-bottom: 8px;">广告与商机 (14:00 轮 (PT 2026-12-13 真实数据))</div>
+          <div class="detail-list">
+            <div class="detail-item"><span class="detail-title">本轮消耗金额</span><span class="detail-value">¥607.34</span></div>
+            <div class="detail-item"><span class="detail-title">在投活跃计划</span><span class="detail-value">1 个</span></div>
+            <div class="detail-item"><span class="detail-title">全站商机量 (cvr3)</span><span class="detail-value" style="color: #059669; font-weight: 700;">3 个</span></div>
+            <div class="detail-item"><span class="detail-title">在线表格</span><span class="detail-value"><a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/a9E05BDRVQbGeLzqueXyYwo1J63zgkYA" target="_blank">📊 [诺瓦] 广告快照表 ↗</a></span></div>
+          </div>
+        </div>
+        <div style="background: var(--bg-subtle); padding: 16px; border-radius: 8px; border: 1px solid var(--border-color);">
+          <div style="font-size: 13px; font-weight: 700; color: #7C3AED; margin-bottom: 8px;">平台风控与资金 (含商品雷达补充项)</div>
+          <div class="detail-list">
+            <div class="detail-item"><span class="detail-title">商品雷达待整改</span><span class="detail-value" style="color: #059669;">0 个 (暂无待整改任务)</span></div>
+            <div class="detail-item"><span class="detail-title">退款/售后进行中</span><span class="detail-value" style="color: #059669; font-weight: 700;">0 条 (纠纷 0 ｜ 拒付 0 ｜ 售后 0)</span></div>
+            <div class="detail-item"><span class="detail-title">近30天差评</span><span class="detail-value" style="color: #059669; font-weight: 700;">0 条</span></div>
+            <div class="detail-item"><span class="detail-title">直通车当前可用余额</span><span class="detail-value" style="font-weight: 700; color: #7C3AED;">¥5829.28 (风险监控 (14:30 轮))</span></div>
+            <div class="detail-item"><span class="detail-title">可用报价权益 (直读真实)</span><span class="detail-value" style="color: #DC2626; font-weight: 700;">35 条剩余 (本月已用 20 条（按业务员：IVA ZHANG 13 条、Mark Zhang 7 条）)</span></div>
+            <div class="detail-item"><span class="detail-title">最新质检日检 (2026-12-13)</span><span class="detail-value" style="color: #059669; font-weight: 700;">1/2 合格 (50%)</span></div>
+            <div class="detail-item"><span class="detail-title">最新日检在线表</span><span class="detail-value"><a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/qnYMoO1rWxX2mloBieapr4a2W47Z3je9" target="_blank">📊 [诺瓦] 2026-12-13日检表 ↗</a></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中段: 日检数据展示版块 (独立卡片) -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">
+            <span style="color: #7C3AED;">🔍 诺瓦 · 日巡检最新数据专属看板 (2026-12-13 全天)</span>
+          </div>
+          <div style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">
+            巡检轮次: 2026-12-13（16:00 轮） ｜ 检查会话: <strong>2</strong> 条 ｜ 合格: <strong style="color: #059669;">1</strong> ｜ 不合格: <strong style="color: #DC2626;">1</strong> ｜ 日检合格率: <strong style="color: #059669;">50%</strong>
+          </div>
+        </div>
+        <a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/qnYMoO1rWxX2mloBieapr4a2W47Z3je9" target="_blank">📊 打开诺瓦最新日检在线表 ↗</a>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>询盘时间</th>
+              <th>买家名称</th>
+              <th>真实业务员</th>
+              <th>结论</th>
+              <th>不合格判定原因</th>
+              <th>首响耗时</th>
+              <th>追踪次数</th>
+              <th>会话内容总结与已读状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr class="row-fail">
+                <td>2026-12-13 07:22:31</td>
+                <td>carlos zambrano</td>
+                <td><strong>IVA ZHANG</strong></td>
+                <td><span class="alert-pill alert-danger">不合格</span></td>
+                <td>S3 前 3 次追踪无同批图文并茂</td>
+                <td>12 分钟</td>
+                <td>4 次</td>
+                <td>买家 carlos zambrano 于 2026-12-13 07:22 通过询盘卡片咨询 Super Silent Diesel Generator 20KW–100KW（三相交流、额定 20KW、数量 1 台，询盘 ID 20516597298）。卖家先由自动接待以西班牙语回复哥伦比亚按 60Hz 三相配置、反问 220V/440V 电压、说明 1 台与 2 年或 2000 小时质保及 CE/RoHS/UKCA 认证，随后人工用西语/英语追问是否需要 20kw 机组、品牌偏好与所带负载设备，并说明工厂有 20 年历史，2026-12-14 15:36 连发两张图片。买家除两张询盘卡片外未再回复，会话中未见卖家报价。买家未读卖家最后一条消息（2026-12-14 15:36:19）。</td>
+              </tr>
+            
+              <tr class="">
+                <td>2026-12-13 19:09:55</td>
+                <td>RolandoAndy NOMENJANAHARY</td>
+                <td><strong>Mark Zhang</strong></td>
+                <td><span class="alert-pill alert-normal">合格</span></td>
+                <td>-</td>
+                <td>1 分钟</td>
+                <td>5 次</td>
+                <td>买家 RolandoAndy NOMENJANAHARY 于 2026-12-13 19:09 发来柴油发电机产品卡片（30kw/40kva/50kva/100kw/200kw，50Hz/60Hz，US$699-899，最小订购量 1 套），并用法语询问 5kVA、6kVA、10kVA 的价格，以及 220V 单相与三相能否做成双输出。卖家 Mark Zhang 回复称是拥有 7000㎡ 厂房的柴油机组制造商、可提供品牌发动机与 OEM/ODM 服务，反问所需 KVA、工作电压与目标国并承诺立即报价，发送多张机组图片，确认可通过更改接线实现双输出，次日再发图片并说明具备 ISO9001、CE、RoHS、FDA 认证，2026-12-14 17:18 再次追问并称收到回复即核算最终价格。买家在 2026-12-13 19:15 之后再未回复，会话中未见卖家给出具体报价。买家未读卖家最后一条消息（2026-12-14 17:18:15）。</td>
+              </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 下段: 周检独立分析专区 (独立卡片) -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">
+            <span style="color: #7C3AED;">📋 诺瓦 · 周检查独立分析专区 (2026-12-12)</span>
+          </div>
+          <div style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">
+            业务员严格匹配阿里「负责人」列 ｜ 真实综合合格率: <strong>73.91%</strong> (17合格 / 6不合格 / 0未判定)
+          </div>
+        </div>
+        <a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/r1R7q3QmWem2lMoRFa2ypo3MWxkXOEP2" target="_blank">📊 打开诺瓦周检在线表 ↗</a>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>询盘时间</th>
+              <th>买家名称</th>
+              <th>真实业务员 (负责人)</th>
+              <th>结论</th>
+              <th>不合格判定原因</th>
+              <th>首响耗时</th>
+              <th>48h追踪</th>
+              <th>会话内容总结与已读状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr class="row-fail">
+                <td>2026-12-06 22:34:30</td>
+                <td>Besart B</td>
+                <td><strong>IVA ZHANG</strong></td>
+                <td>不合格</td>
+                <td>S3 前 3 次追踪无同批图文并茂</td>
+                <td>3 分钟</td>
+                <td>6 次</td>
+                <td>希腊买家 Besart B 由 Cummins 发电机组产品卡进入，索要目录和价格，给出 15/100/400/700/1000/1250 kW 多档功率、Cummins 与 Weichai 发动机、静音机型、自用加转售，并要求 EXW 报价；卖家追问货代与功率后报出 15kW 3700 USD、100kW 6650 USD、400kW 24000 USD、700kW 78800 USD、1000kW 88000 USD，随后跟进询问起步功率，买家未再回复。买家已读卖家最后一条消息（2026-12-08 10:18:16）。</td>
+              </tr>
+            
+              <tr class="row-fail">
+                <td>2026-12-09 22:29:30</td>
+                <td>Ashfaq Ahmad</td>
+                <td><strong>Mark Zhang</strong></td>
+                <td>不合格</td>
+                <td>S1 首响超时（10 小时 8 分钟，阈值 <2h）</td>
+                <td>10 小时 8 分钟</td>
+                <td>7 次</td>
+                <td>沙特买家 Ashfaq Ahmad 需要 150kVA、三相 380V 60Hz 静音柴油发电机组，用于驱动 93kW 液压试验台（75kW 变频器＋15kW＋3kW 电机），并索要型号与最优价格；卖家 Mark Zhang 确认可做并推荐 Weichai、NOVA、Cummins 等品牌、发送配置视频，按买家要求报 NOVA 品牌 FCA 价 5150 USD（NOVA 直列六缸、100% 全铜无刷、含静音箱），附本月满 5000 减 300 促销与多种箱体颜色照片。买家提供沙特 Ahsa（Industrial Area, Al sharq Workshop）地址要求门到门，卖家报含海运、关税、清关与末端派送的最终门到门价 7500 USD、海运约 50-55 天，买家表示需与同事讨论，12-11 跟进后买家回复稍后告知。买家已读卖家最后一条消息（2026-12-11 16:01:57）。</td>
+              </tr>
+            
+              <tr class="row-fail">
+                <td>2026-12-10 05:33:14</td>
+                <td>Javier Delgado Inciarte</td>
+                <td><strong>Mark Zhang</strong></td>
+                <td>不合格</td>
+                <td>S2 人工追踪不足（48h 内 1 次 < 3 次）；S3 前 3 次追踪无同批图文并茂</td>
+                <td>3 小时 7 分钟</td>
+                <td>1 次</td>
+                <td>委内瑞拉买家 Javier Delgado Inciarte 计划在 Maracaibo 做逆变器与电池生意，主要询问卖家是否知道可把货物从中国运到委内瑞拉的货运代理（随会话附带 NOVA 60Hz 220/380V 20-50kVA 静音机组产品卡）；卖家 Mark Zhang 回复公司主要生产柴油发电机组、没有逆变器和电池产品，全程仅 3 条消息，未就货运或产品给出方案。买家已读卖家最后一条消息（2026-12-10 08:40:09）。</td>
+              </tr>
+            
+              <tr class="row-fail">
+                <td>2026-12-11 02:18:49</td>
+                <td>Rutendo Nzuwa</td>
+                <td><strong>IVA ZHANG</strong></td>
+                <td>不合格</td>
+                <td>S3 前 3 次追踪无同批图文并茂</td>
+                <td>3 小时 36 分钟</td>
+                <td>4 次</td>
+                <td>津巴布韦买家 Rutendo Nzuwa 需要 20kVA 静音柴油发电机组，用于三相 400V/50Hz 的深井泵与空调负载，并要求带 ATS、指定 Cummins 发动机；自动接待逐项确认功率、相数、负载类型与 ATS/发动机品牌，随后人工报出 20kVA 低噪音带 ATS 价格 5200 USD，追问具体用电设备、询问报价是否符合预算并表示还有更优惠的其他品牌，最后发送机组图片，买家未再回复。买家已读卖家最后一条消息（2026-12-11 09:28:46）。</td>
+              </tr>
+            
+              <tr class="row-fail">
+                <td>2026-12-11 11:04:15</td>
+                <td>Globe International Limited</td>
+                <td><strong>IVA ZHANG</strong></td>
+                <td>不合格</td>
+                <td>S2 人工追踪不足（48h 内 1 次 < 3 次）；S3 前 3 次追踪无同批图文并茂</td>
+                <td>1 分钟</td>
+                <td>1 次</td>
+                <td>买家 Globe International Limited（来信署名 Brian McKiernan，称位于澳大利亚墨尔本）随 380V 20-200kVA 静音机组产品卡留言，表示希望合作，并要求将报价、规格与产品目录发送到其采购经理的站外邮箱 mckiernan.brian@yahoo.com 以确定采购数量；卖家先由自动接待追问所需 kW，随后发送工厂 20 年经验与品控介绍，未对邮箱要求作答复。买家未读卖家最后一条消息（2026-12-11 11:05:07）。</td>
+              </tr>
+            
+              <tr class="row-fail">
+                <td>2026-12-12 09:16:37</td>
+                <td>Sylvie Tse</td>
+                <td><strong>Mark Zhang</strong></td>
+                <td>不合格</td>
+                <td>S3 前 3 次追踪无同批图文并茂</td>
+                <td>1 分钟</td>
+                <td>6 次</td>
+                <td>美国买家 Sylvie Tse 由 TM 询盘进入，替客户采购 20kW 柴油发电机 3 台，要求 60Hz、120/240V 分相（single-phase dual voltage），用途为美国本地客户使用；卖家 Mark Zhang 先就「单相两线」与「分相」的定义与买家往返解释，确认双电压接线方式后按视频机型报 NOVA 品牌出厂价 2750 USD/台、3 台每台优惠 100 USD，即 2650 USD/台、合计 7950 USD，并发送产品视频与图片；买家回复自有货代、要求提供出厂价清单（ex-works price list），卖家确认所报即为出厂价，买家复述 7950 dollars，卖家确认。12-14 卖家再次跟进询问是否还有其他顾虑。买家未读卖家最后一条消息（2026-12-14 09:00:41）。</td>
+              </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 视图 4: 定时任务调度列表与直达链接 -->
+  <div id="view-cron" class="view-content">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">⏱️ 9 大定时任务配置、状态与最新在线表格直通链接</div>
+        <span class="badge badge-ok">全部 9 项任务持续监控中</span>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 220px;">任务名称</th>
+              <th style="width: 110px;">任务状态</th>
+              <th style="width: 150px;">上次运行时间</th>
+              <th>最新产出的在线钉钉表格（点击直接查看）</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr data-job-id="cron-1791593405507-bbdz97ef" data-last-run="2026-10-22 09:03:00">
+                <td><strong>广告消耗快照-每日9点</strong></td>
+                <td class="status-cell"><span class="alert-pill alert-pending">待运行</span></td>
+                <td style="font-size: 12px; color: var(--text-secondary); font-weight: 600;">2026-10-22 09:03:00</td>
+                <td>
+                  
+                    <a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/QG53mjyd80EKgjdeuz6rXr7mW6zbX04v" target="_blank">📊 [贝诺美] 贝诺美 · 直通车消耗与转化统计（2026-10-21）·9时 ↗</a>
+                  
+                    <a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/dQPGYqjpJYDYR0bjs9NQrDlyVakx1Z5N" target="_blank">📊 [诺瓦] 诺瓦 · 直通车消耗与转化统计（2026-10-21）·9时 ↗</a>
+                  
+                </td>
+              </tr>
+            
+              <tr data-job-id="cron-1790667065409-ywuvowg6" data-last-run="2026-12-14 10:00:23">
+                <td><strong>平台风险监控-每日10点</strong></td>
+                <td class="status-cell"><span class="alert-pill alert-done">已完成</span></td>
+                <td style="font-size: 12px; color: var(--text-secondary); font-weight: 600;">2026-12-14 10:00:23</td>
+                <td>
+                  <span style="color: var(--text-muted); font-size: 12px;">自动推送到专属通知群</span>
+                </td>
+              </tr>
+            
+              <tr data-job-id="cron-1791515523931-nhmiriw5" data-last-run="2026-12-12 11:21:12">
+                <td><strong>询盘回复质检-每日11点</strong></td>
+                <td class="status-cell"><span class="alert-pill alert-pending">待运行</span></td>
+                <td style="font-size: 12px; color: var(--text-secondary); font-weight: 600;">2026-12-12 11:21:12</td>
+                <td>
+                  
+                    <a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/P7QG4Yx2JpvYONoqfpNqmR0xW9dEq3XD" target="_blank">📊 [贝诺美] 贝诺美询盘回复质量检查（12.11·11时） ↗</a>
+                  
+                    <a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/gwva2dxOW4EDkpd4unwYMPKlVbkz3BRL" target="_blank">📊 [诺瓦] 诺瓦询盘回复质量检查（12.11·11时） ↗</a>
+                  
+                </td>
+              </tr>
+            
+              <tr data-job-id="cron-1790664501099-3vqm6864" data-last-run="2026-12-14 14:07">
+                <td><strong>广告消耗快照-每日14点</strong></td>
+                <td class="status-cell"><span class="alert-pill alert-done">已完成</span></td>
+                <td style="font-size: 12px; color: var(--text-secondary); font-weight: 600;">2026-12-14 14:07</td>
+                <td>
+                  
+                    <a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/14lgGw3P8vNPwloBuz3pAmvN85daZ90D" target="_blank">📊 [贝诺美] 贝诺美 · 直通车消耗与转化统计（2026-12-13） ↗</a>
+                  
+                    <a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/a9E05BDRVQbGeLzqueXyYwo1J63zgkYA" target="_blank">📊 [诺瓦] 诺瓦 · 直通车消耗与转化统计（2026-12-13） ↗</a>
+                  
+                </td>
+              </tr>
+            
+              <tr data-job-id="cron-1791350923907-1ap13va2" data-last-run="2026-12-14 14:30:17">
+                <td><strong>平台风险监控-每日14:30</strong></td>
+                <td class="status-cell"><span class="alert-pill alert-done">已完成</span></td>
+                <td style="font-size: 12px; color: var(--text-secondary); font-weight: 600;">2026-12-14 14:30:17</td>
+                <td>
+                  <span style="color: var(--text-muted); font-size: 12px;">自动推送到专属通知群</span>
+                </td>
+              </tr>
+            
+              <tr data-job-id="cron-1789958330109-iqleqsux" data-last-run="2026-12-14 15:30:00">
+                <td><strong>询盘统计同步-每日15点</strong></td>
+                <td class="status-cell"><span class="alert-pill alert-done">已完成</span></td>
+                <td style="font-size: 12px; color: var(--text-secondary); font-weight: 600;">2026-12-14 15:30:00</td>
+                <td>
+                  
+                    <a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz" target="_blank">📊 [贝诺美] 贝诺美询盘统计在线表格 ↗</a>
+                  
+                    <a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/ZgpG2NdyVX9gQO0MF7GypobKJMwvDqPk" target="_blank">📊 [诺瓦] 诺瓦询盘统计在线表格 ↗</a>
+                  
+                </td>
+              </tr>
+            
+              <tr data-job-id="cron-1791515533183-eg9uj0bw" data-last-run="2026-12-14 17:33:12">
+                <td><strong>询盘回复质检-每日16点</strong></td>
+                <td class="status-cell"><span class="alert-pill alert-done">已完成</span></td>
+                <td style="font-size: 12px; color: var(--text-secondary); font-weight: 600;">2026-12-14 17:33:12</td>
+                <td>
+                  
+                    <a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/Gl6Pm2Db8DNaQmKnupblogYkVxLq0Ee4" target="_blank">📊 [贝诺美] 贝诺美询盘回复质量检查（12.13·16时） ↗</a>
+                  
+                    <a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/qnYMoO1rWxX2mloBieapr4a2W47Z3je9" target="_blank">📊 [诺瓦] 诺瓦询盘回复质量检查（12.13·16时） ↗</a>
+                  
+                </td>
+              </tr>
+            
+              <tr data-job-id="cron-1792569485324-y80m6yn2" data-last-run="2026-10-30 16:30:00">
+                <td><strong>贝诺美询盘统计-产品主图补录</strong></td>
+                <td class="status-cell"><span class="alert-pill alert-pending">待运行</span></td>
+                <td style="font-size: 12px; color: var(--text-secondary); font-weight: 600;">2026-10-30 16:30:00</td>
+                <td>
+                  
+                    <a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz" target="_blank">📊 [贝诺美] 贝诺美询盘统计在线表格(含G列主图) ↗</a>
+                  
+                </td>
+              </tr>
+            
+              <tr data-job-id="cron-1791524373299-9893ods0" data-last-run="2026-12-14 17:17:23">
+                <td><strong>询盘回复质检-周检(每周一16:30)</strong></td>
+                <td class="status-cell"><span class="alert-pill alert-done">已完成</span></td>
+                <td style="font-size: 12px; color: var(--text-secondary); font-weight: 600;">2026-12-14 17:17:23</td>
+                <td>
+                  
+                    <a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/Y1OQX0akWmyLBgoPfqwxGvMqWGlDd3mE" target="_blank">📊 [贝诺美] 贝诺美询盘回复质量检查（12.06-12.12） ↗</a>
+                  
+                    <a class="sheet-link-chip" href="https://alidocs.dingtalk.com/i/nodes/r1R7q3QmWem2lMoRFa2ypo3MWxkXOEP2" target="_blank">📊 [诺瓦] 诺瓦询盘回复质量检查（12.06-12.12） ↗</a>
+                  
+                </td>
+              </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.view-content').forEach(view => view.classList.remove('active'));
+    
+    event.currentTarget.classList.add('active');
+    const target = document.getElementById('view-' + tabId);
+    if (target) target.classList.add('active');
+  }
+
+  // ================= 每到半点主动获取与自动更新脚本 (与主动推送双轨并行) =================
+  let currentSyncedAt = "2026/12/14 17:33:34";
+
+  // 计算距离下一个半点（XX:00 或 XX:30，留 10 秒缓冲以便后端任务完成生成）
+  function getNextHalfHourMs() {
+    const now = new Date();
+    const min = now.getMinutes();
+    let targetMin = min < 30 ? 30 : 60;
+    const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours(), targetMin, 10);
+    return target.getTime() - now.getTime();
+  }
+
+  function updateSyncBadge() {
+    const badge = document.getElementById('autoSyncBadge');
+    if (!badge) return;
+    const now = new Date();
+    const min = now.getMinutes();
+    let nextTarget = min < 30 ? ':30' : ':00';
+    let nextHour = min < 30 ? now.getHours() : (now.getHours() + 1) % 24;
+    badge.innerHTML = '🟢 半点主动获取开启 ｜ 下次检查: ' + String(nextHour).padStart(2, '0') + nextTarget;
+  }
+
+  function scheduleHalfHourSync() {
+    const msUntilNext = getNextHalfHourMs();
+    updateSyncBadge();
+    console.log('[AutoSync] 距离下次半点主动获取还有 ' + Math.round(msUntilNext / 1000 / 60) + ' 分钟');
+
+    setTimeout(() => {
+      fetchLatestData(true);
+      scheduleHalfHourSync();
+    }, msUntilNext);
+  }
+
+  // 静默获取最新数据 JSON
+  function fetchLatestData(isHalfHourTrigger = false) {
+    console.log('[AutoSync] 触发主动获取最新数据...', isHalfHourTrigger ? '(半点定时触发)' : '(轮询触发)');
+    fetch('dashboard_data.json?t=' + Date.now(), { cache: 'no-cache' })
+      .then(res => res.json())
+      .then(newData => {
+        if (newData && newData.last_synced_at !== currentSyncedAt) {
+          console.log('[AutoSync] 检测到新巡检结果！旧:', currentSyncedAt, '-> 新:', newData.last_synced_at);
+          currentSyncedAt = newData.last_synced_at;
+          showSyncToast('🚀 主动检测到最新巡检结果！看板已自动同步刷新');
+          setTimeout(() => { window.location.reload(); }, 1200);
+        } else {
+          console.log('[AutoSync] 检查完成，当前数据已是最新 (同步时间: ' + currentSyncedAt + ')');
+          if (isHalfHourTrigger) {
+            showSyncToast('✅ 半点主动巡检完成：当前数据已是最新');
+          }
+        }
+      })
+      .catch(err => console.warn('[AutoSync] 主动获取跳过:', err.message));
+  }
+
+  function manualSyncNow() {
+    showSyncToast('🔄 正在主动检查最新巡检结果...');
+    fetchLatestData(true);
+  }
+
+  // 轻量提示条
+  function showSyncToast(msg) {
+    let toast = document.getElementById('syncToast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'syncToast';
+      toast.style.cssText = 'position:fixed;top:16px;right:16px;background:#1E293B;color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,0.2);z-index:9999;transition:all 0.3s ease;display:flex;align-items:center;gap:8px;';
+      document.body.appendChild(toast);
+    }
+    toast.innerHTML = msg;
+    toast.style.opacity = '1';
+    toast.style.transform = 'translateY(0)';
+    setTimeout(() => { 
+      toast.style.opacity = '0'; 
+      toast.style.transform = 'translateY(-10px)'; 
+    }, 3500);
+  }
+
+  // ================= 客户端实时根据北京时间校准任务状态 (0点过后自动进入待运行) =================
+  function refreshCronStatusRealtime() {
+    try {
+      const beijingNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Shanghai' }));
+      const y = beijingNow.getFullYear();
+      const m = String(beijingNow.getMonth() + 1).padStart(2, '0');
+      const d = String(beijingNow.getDate()).padStart(2, '0');
+      const todayStr = y + '-' + m + '-' + d;
+
+      document.querySelectorAll('tr[data-job-id]').forEach(row => {
+        const lastRun = row.getAttribute('data-last-run') || '';
+        const statusCell = row.querySelector('.status-cell');
+        if (!statusCell) return;
+        
+        // 如果上次运行时间不是今天（跨过午夜0点进入新的一天），立即动态置为黄色“待运行”
+        if (!lastRun.startsWith(todayStr)) {
+          statusCell.innerHTML = '<span class="alert-pill alert-pending">待运行</span>';
+        }
+      });
+    } catch (e) {
+      console.warn('[RealtimeStatus] 状态校对跳过:', e.message);
+    }
+  }
+
+  // 页面就绪后启动半点定时器 + 兜底 5 分钟心跳检查 + 客户端北京时间状态校对
+  window.addEventListener('DOMContentLoaded', () => {
+    refreshCronStatusRealtime();
+    scheduleHalfHourSync();
+    setInterval(() => { 
+      refreshCronStatusRealtime();
+      fetchLatestData(false); 
+    }, 5 * 60 * 1000);
+  });
+</script>
+
+</body>
+</html>
