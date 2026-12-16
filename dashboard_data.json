@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/16 10:34:15",
+  "last_synced_at": "2026/12/16 10:34:59",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -43,11 +43,11 @@
         "order_alerts": 0,
         "balance": 3762.37,
         "balance_threshold": 1000,
-        "rfq_quota": 10,
-        "rfq_expire": "2026-12-14",
+        "rfq_quota": 12,
+        "rfq_expire": "2026-12-29",
         "rfq_used_detail": "本月已用 4 条（按业务员：Celin Wang 4 条）",
         "status": "warning",
-        "rfq_warning": "普通报价权益剩余 10 条",
+        "rfq_warning": "普通报价权益剩余 12 条",
         "product_radar": "0 个 (暂无待整改任务)",
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
