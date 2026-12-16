@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/16 15:21:06",
+  "last_synced_at": "2026/12/16 16:25:24",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -74,17 +74,17 @@
         "sheet_url": "https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz"
       },
       "daily_quality": {
-        "latest_round": "2026-12-14（16:00 轮）",
-        "target_date": "2026-12-14",
-        "total_checked": 2,
-        "passed": 1,
-        "failed": 1,
+        "latest_round": "2026-12-15（16:00 轮）",
+        "target_date": "2026-12-15",
+        "total_checked": 7,
+        "passed": 7,
+        "failed": 0,
         "pending": 0,
-        "pass_rate": 50,
+        "pass_rate": 100,
         "gate_pass_rate": 100,
         "night_relax_hits": 1,
-        "sheet_name": "贝诺美询盘回复质量检查（12.14·16时）",
-        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/7NkDwLng8ZgeQ3YrinAnMbKXWKMEvZBY",
+        "sheet_name": "贝诺美询盘回复质量检查（12.15·16时）",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/a9E05BDRVQbGeLzqueOP0azDJ63zgkYA",
         "records": [
           {
             "inquiry_time": "2026-10-14 03:56:12",
@@ -113,24 +113,74 @@
         ],
         "samples": [
           {
-            "inquiry_time": "2026-12-14 07:23:50",
-            "buyer": "Elabbassi Laila",
-            "sales": "Harper Mu",
-            "verdict": "不合格",
-            "reason": "S3 前 3 次追踪无同批图文并茂",
-            "resp_time": "1 分钟",
-            "track_count": "3",
-            "summary": "买家 Elabbassi Laila 通过产品卡片咨询 808/755/940/1064 nm 二极管激光脱毛机（US$800-1,200），随后用法语询问机器真实功率、是否为真激光二极管、各波长功率、手柄寿命与出光次数、冷却系统、能量/频率/脉冲可调性、保修、CE 医疗认证、培训与售后，并索要实机视频、铭牌照片及含运费清关到摩洛哥的总价。Harper Mu 回复称正在去办公室路上、稍后发送详细资料，后又告知同事 Allen 会与其联系；买家回复“Ok”。买家已读卖家最后一条消息（2026-12-14 17:14:47）。"
+            "inquiry_time": "2026-12-15 00:14:39",
+            "buyer": "Sofia Magaldadze",
+            "sales": "Daniel Wang",
+            "verdict": "合格",
+            "reason": "-",
+            "resp_time": "4 小时 33 分钟",
+            "track_count": "7",
+            "summary": "买家咨询 Vascular Removal Diode Laser 980nm 仪器，希望一台机器兼具去除毛细血管红血丝与洗纹身双重功能，并询问运至格鲁吉亚或荷兰的含税运费价格。Daniel Wang 说明 980nm 机器仅能去红血丝无法洗纹身，发送图片及视频后分别报价（去红血丝 1350 美元、洗纹身 1300 美元），建议两台一起采购并询问价格反馈。买家未读卖家最后一条消息（2026-12-15 07:29:48）。"
           },
           {
-            "inquiry_time": "2026-12-14 13:02:00",
-            "buyer": "Safwan Hafian",
+            "inquiry_time": "2026-12-15 00:25:41",
+            "buyer": "Chaimae Ait",
+            "sales": "Jay Li",
+            "verdict": "合格",
+            "reason": "-",
+            "resp_time": "7 小时 17 分钟",
+            "track_count": "4",
+            "summary": "买家通过产品卡片咨询 808/755/940/1064nm 四波长半导体激光脱毛仪，表示下周（12月22日）将赴华并希望实地考察机器、索取工厂参观邀请函。Jay Li 发送图文及车间视频表示欢迎到厂考察，询问预计到访时间，并说明邀请函事宜需进一步核实。买家已读卖家最后一条消息（2026-12-16 11:11:44）。"
+          },
+          {
+            "inquiry_time": "2026-12-15 02:59:04",
+            "buyer": "Eman Zaher",
+            "sales": "Yuli Guo",
+            "verdict": "合格",
+            "reason": "-",
+            "resp_time": "4 小时 27 分钟",
+            "track_count": "3",
+            "summary": "买家咨询 4 波长半导体激光脱毛仪，明确用于美容院、需 220V 电压与欧标插头（EU），追问机器型号与美元报价。自动接待确认规格后，Yuli Guo 人工介绍公司背景及美国 Coherent 激光棒、TEC 制冷系统，发送图文视频并报价单机 2580 美元（不含运费），询问在华货代。买家未读卖家最后一条消息（2026-12-16 09:56:48）。"
+          },
+          {
+            "inquiry_time": "2026-12-15 04:44:01",
+            "buyer": "Anna Lebedeva",
+            "sales": "Yuli Guo",
+            "verdict": "合格",
+            "reason": "-",
+            "resp_time": "2 小时 42 分钟",
+            "track_count": "4",
+            "summary": "俄罗斯家用美容仪品牌 TOQUE 的产品经理 Anna 咨询射频仪器配套导电凝胶，寻求 50ml 按压泵装透明凝胶的 OEM 定制（按买方配方与包装设计），确认起订量等细节。Yuli Guo 发送包装图文核对，随后确认可按需定制，说明最小起订量为 3000 件并给出定制方案。买家未读卖家最后一条消息（2026-12-16 10:04:40）。"
+          },
+          {
+            "inquiry_time": "2026-12-15 05:27:42",
+            "buyer": "Jesica Etchebarne",
+            "sales": "Harper Mu",
+            "verdict": "合格",
+            "reason": "-",
+            "resp_time": "1 分钟",
+            "track_count": "2",
+            "summary": "买家咨询 4 波长半导体激光脱毛仪，说明自己经营美容院目前靠租赁机器，打算自购一台并转租给其他美容院。Harper Mu 感谢买家信息并发送热门无痛冰点脱毛仪图册，详细介绍美国 Coherent 激光棒等核心配置。买家未读卖家最后一条消息（2026-12-15 08:51:43）。"
+          },
+          {
+            "inquiry_time": "2026-12-15 07:13:50",
+            "buyer": "Take Yanick",
             "sales": "Celin Wang",
             "verdict": "合格",
             "reason": "-",
-            "resp_time": "35 分钟",
-            "track_count": "4",
-            "summary": "买家 Safwan Hafian（自称医疗设备领域电子与工业自动化工程师、在义乌设有办公室）通过产品卡片咨询 808/755/940/1064 nm 二极管激光脱毛机，并列出 12 项资料需求（技术数据表、波长与功率/脉宽/频率/能量密度、激光器来源与型号、冷却、手柄、功率、操作模式、图片视频、手册、CE 认证、保修与售后、产品目录）。Celin Wang 人工介绍公司并分条发送军用级水泵、明纬电源、TEC 冷凝、一体水箱、PP 过滤、美国 Coherent 激光+蓝宝石冰点、350G 轻量手柄等卖点及多张产品图与视频，最后询问用于沙龙还是分销，买家未再回复。买家未读卖家最后一条消息（2026-12-14 17:08:35）。"
+            "resp_time": "11 分钟",
+            "track_count": "5",
+            "summary": "买家发送 4 波长半导体激光脱毛仪产品卡片，在自动接待提问后发送 2000 美元与江苏发货等模糊信息，后续仅询问业务员来自哪里并重复业务员提问。Celin Wang 询问是否发往江苏仓库，发送无尘车间图文并介绍定制能力，确认其需求是否与脱毛仪相关，买家无实质性业务沟通。买家未读卖家最后一条消息（2026-12-15 20:29:52）。"
+          },
+          {
+            "inquiry_time": "2026-12-15 07:28:51",
+            "buyer": "Asaf Yazdi",
+            "sales": "Jay Li",
+            "verdict": "合格",
+            "reason": "-",
+            "resp_time": "15 分钟",
+            "track_count": "3",
+            "summary": "买家发送 4 波长半导体激光脱毛仪询盘卡片，未发送进一步文本沟通。Jay Li 迅速回复图文与产品展示视频，说明激光手柄更换成本通常在 400-800 美元，并主动询问买家采购预算以便推荐合适机型。买家已读卖家最后一条消息（2026-12-15 18:16:14）。"
           }
         ]
       },
@@ -295,8 +345,8 @@
         "sheet_url": "https://alidocs.dingtalk.com/i/nodes/ZgpG2NdyVX9gQO0MF7GypobKJMwvDqPk"
       },
       "daily_quality": {
-        "latest_round": "2026-12-14（16:00 轮）",
-        "target_date": "2026-12-14",
+        "latest_round": "2026-12-15（16:00 轮）",
+        "target_date": "2026-12-15",
         "total_checked": 3,
         "passed": 3,
         "failed": 0,
@@ -305,39 +355,39 @@
         "gate_pass_rate": 100,
         "night_relax_hits": 0,
         "notice": "源表截至11:00尚无10-14新增记录（最新为10-13 22:14:31），待15:00同步后于16:00轮全量复检",
-        "sheet_name": "诺瓦询盘回复质量检查（12.14·16时）",
-        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/ZX6GRezwJl3LYDoOUM2MQL9oVdqbropQ",
+        "sheet_name": "诺瓦询盘回复质量检查（12.15·16时）",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/kDnRL6jAJMn7NAkOsOx9Mre58yMoPYe1",
         "records": [],
         "samples": [
           {
-            "inquiry_time": "2026-12-14 00:14:44",
-            "buyer": "Rocky Makuba",
+            "inquiry_time": "2026-12-15 01:04:46",
+            "buyer": "Bman Brown",
+            "sales": "Mark Zhang",
+            "verdict": "合格",
+            "reason": "-",
+            "resp_time": "7 小时 27 分钟",
+            "track_count": "5",
+            "summary": "买家发送 10kW-100kW 康明斯柴油发电机组询价单，未发送额外文本消息。Mark Zhang 发送柴油发电机组第三方权威检测报告图文，介绍源头工厂资质与质检流程，随后连续多次跟进询问具体功率需求与使用场景。买家未读卖家最后一条消息（2026-12-16 15:47:12）。"
+          },
+          {
+            "inquiry_time": "2026-12-15 04:40:33",
+            "buyer": "guy fauster",
             "sales": "IVA ZHANG",
             "verdict": "合格",
             "reason": "-",
-            "resp_time": "6 小时 13 分钟",
-            "track_count": "8",
-            "summary": "买家 Rocky Makuba 通过产品卡片咨询 20 kVA 静音柴油发电机组（US$599-1,599），用法语提出要 20 kVA 机组和形式发票，并陆续给出邮箱 rockymakuba84@gmail.com、公司 Ets Really Congo、佛山南海仓库地址（入仓号 XN500）、220V/50Hz 三相、按钮启动、Kinshasa 地址及法语发票等要求。自动接待收集完信息后 Mark Zhang 人工接手，询问是否需要 20kVA 机组并报价 2700 USD，买家确认价格后卖家发送 invoice.pdf 与规格图，并追问其在中国是否有货代及原供应商功率信息，买家给出 reallycongoproduct243@gmail.com。买家未读卖家最后一条消息（2026-12-15 09:28:25）。"
-          },
-          {
-            "inquiry_time": "2026-12-14 00:22:27",
-            "buyer": "khalid helali",
-            "sales": "Mark Zhang",
-            "verdict": "合格",
-            "reason": "-",
-            "resp_time": "8 小时 16 分钟",
-            "track_count": "9",
-            "summary": "买家 khalid helali 通过产品卡片咨询柴油发电机组（US$599-1,599），用土耳其语提出需要 35 kVA、询问发动机品牌与保修年限，并还价 2000 美元。Mark Zhang 回复该机型为 NOVA 标准配置（静音罩+ATS）、出厂价 2650 USD、发动机为 Ricardo 系列，最终报价 2550 USD 含两年保修及一套保养配件，并拒绝 2000 美元的还价。买家未读卖家最后一条消息（2026-12-15 14:40:49）。"
-          },
-          {
-            "inquiry_time": "2026-12-14 04:23:20",
-            "buyer": "Mpho kekae",
-            "sales": "Mark Zhang",
-            "verdict": "合格",
-            "reason": "-",
-            "resp_time": "4 小时 15 分钟",
+            "resp_time": "2 小时 17 分钟",
             "track_count": "4",
-            "summary": "买家 Mpho kekae 提交 25Kva–30Kw 超静音柴油发电机询盘卡片（需求：额定功率 25–5000 kVA、交流单相、1 台），未另发文字消息。卖家 Mark 回答并索要所需 kVA、工作电压与目的国，随后发送 3 张产品图片与 ISO9001/CE/RoHS/FDA 认证说明，并再次跟进询问配置、电压及目的地/电压频率/开架或静音等细节，买家未回复。买家已读卖家最后一条消息（2026-12-15 14:41:23）。"
+            "summary": "买家咨询 25kVA-200kVA 静音柴油发电机组，明确需要 9kW 或 10kW 发电机组。IVA ZHANG 询问是否需要 ATS 自动切换柜，发送低噪音静音箱机型图片供买家确认，随后针对 10kW 发电机组报价 1200 美元并询问是否符合预算。买家未读卖家最后一条消息（2026-12-16 08:40:18）。"
+          },
+          {
+            "inquiry_time": "2026-12-15 06:06:03",
+            "buyer": "Alain DIASUKA",
+            "sales": "Mark Zhang",
+            "verdict": "合格",
+            "reason": "-",
+            "resp_time": "2 小时 27 分钟",
+            "track_count": "5",
+            "summary": "买家咨询超静音便携式柴油发电机组，询问一台 24kVA 机组的价格，说明用于家庭应急备用电源（secours résidentiel）。Mark Zhang 提供 24kW 四缸机组配置及品牌选择，发送图文视频，推荐含全自动 ATS 系统的家用应急机组报价 3250 美元；买家表示超出预算后，业务员指责其想法荒谬导致买家对沟通态度提出抗议。买家已读卖家最后一条消息（2026-12-16 14:05:27）。"
           }
         ]
       },
@@ -575,19 +625,19 @@
       "schedule": "0 16 * * *",
       "type": "询盘质检 (前一天全量重检)",
       "target": "双店 (贝诺美 + 诺瓦)",
-      "status": "待运行",
-      "last_run": "2026-12-15 16:10:27",
-      "next_run": "2026-12-16 16:00:00",
+      "status": "已完成",
+      "last_run": "2026-12-16 16:24:44",
+      "next_run": "2026-12-17 16:00:00",
       "sheets": [
         {
           "store": "贝诺美",
-          "name": "贝诺美询盘回复质量检查（12.14·16时）",
-          "url": "https://alidocs.dingtalk.com/i/nodes/7NkDwLng8ZgeQ3YrinAnMbKXWKMEvZBY"
+          "name": "贝诺美询盘回复质量检查（12.15·16时）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/a9E05BDRVQbGeLzqueOP0azDJ63zgkYA"
         },
         {
           "store": "诺瓦",
-          "name": "诺瓦询盘回复质量检查（12.14·16时）",
-          "url": "https://alidocs.dingtalk.com/i/nodes/ZX6GRezwJl3LYDoOUM2MQL9oVdqbropQ"
+          "name": "诺瓦询盘回复质量检查（12.15·16时）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/kDnRL6jAJMn7NAkOsOx9Mre58yMoPYe1"
         }
       ]
     },
