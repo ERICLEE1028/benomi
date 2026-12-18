@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/18 14:13:56",
+  "last_synced_at": "2026/12/18 14:44:58",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -38,10 +38,10 @@
         "date": "2026-12-17"
       },
       "risk": {
-        "latest_round": "10:00 轮",
+        "latest_round": "14:30 轮",
         "violations": 0,
         "order_alerts": 0,
-        "balance": 1592.46,
+        "balance": 1551.78,
         "balance_threshold": 1000,
         "rfq_quota": 11,
         "rfq_expire": "2026-12-30",
@@ -51,19 +51,19 @@
         "product_radar": "0 个 (暂无待整改任务)",
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
-        "balance_source": "广告消耗快照 (14:00轮)",
-        "balance_at": 1797574307000,
+        "balance_source": "风险监控 (14:30 轮)",
+        "balance_at": 1797576281919.0825,
         "order_pending_total": 10,
         "order_overdue": 0,
         "order_near_due": 0,
         "order_official_undelivered": 10,
-        "order_nearest_days": 18.24,
+        "order_nearest_days": 18.06,
         "order_nearest_date": "2027-01-04",
         "order_nearest_order": "37390704501040841",
         "order_nearest_amount": "USD 550.00",
         "order_nearest_route": "–→US",
-        "order_segment_at": "2026-12-18T02:09:30.655Z",
-        "order_source": "benomi_B_order.txt",
+        "order_segment_at": "2026-12-18T06:38:31.519Z",
+        "order_source": "benomi_B_order.json",
         "order_truncated": false
       },
       "inquiry_sync": {
@@ -246,9 +246,9 @@
         "breakdown_text": "纠纷 0 ｜ 拒付 0 ｜ 售后 0",
         "terminal_text": "完结 51 / 撤销 16 ｜ 银行已判责 7 ｜ 预警完结 2",
         "items": [],
-        "captured_at": "2026-12-18T02:16:54.848Z",
-        "round": "10:00 轮",
-        "at": 1797560214850.6072
+        "captured_at": "2026-12-18T06:43:23.521Z",
+        "round": "14:30 轮",
+        "at": 1797576203524.405
       },
       "review": {
         "available": true,
@@ -258,12 +258,12 @@
         "items": [],
         "window_items": [],
         "window_days": 30,
-        "window_start": "2026-11-18 10:16",
+        "window_start": "2026-11-18 14:43",
         "in_window_count": 1,
         "latest_time": "2026-12-02 15:55",
-        "captured_at": "2026-12-18T02:16:55.020Z",
-        "round": "10:00 轮",
-        "at": 1797560215021.3389
+        "captured_at": "2026-12-18T06:43:23.703Z",
+        "round": "14:30 轮",
+        "at": 1797576203703.989
       }
     },
     "nova": {
@@ -289,7 +289,7 @@
         "date": "2026-12-17"
       },
       "risk": {
-        "latest_round": "10:00 轮",
+        "latest_round": "14:30 轮",
         "violations": 0,
         "order_alerts": 0,
         "balance": 2736.58,
@@ -302,8 +302,8 @@
         "product_radar": "0 个 (暂无待整改任务)",
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
-        "balance_source": "广告消耗快照 (14:00轮)",
-        "balance_at": 1797574319000,
+        "balance_source": "风险监控 (14:30 轮)",
+        "balance_at": 1797576281919.0825,
         "order_pending_total": 0,
         "order_overdue": 0,
         "order_near_due": 0,
@@ -313,7 +313,7 @@
         "order_nearest_order": null,
         "order_nearest_amount": null,
         "order_nearest_route": null,
-        "order_segment_at": "2026-12-18T02:04:57.041Z",
+        "order_segment_at": "2026-12-18T06:33:31.856Z",
         "order_source": "nova_raw.json(order)",
         "order_truncated": false
       },
@@ -473,9 +473,9 @@
         "breakdown_text": "纠纷 0 ｜ 拒付 0 ｜ 售后 0",
         "terminal_text": "完结 3 / 撤销 1 ｜ 银行已判责 0 ｜ 预警完结 0",
         "items": [],
-        "captured_at": "2026-12-18T02:07:04.728Z",
-        "round": "10:00 轮",
-        "at": 1797559624729.3354
+        "captured_at": "2026-12-18T06:36:46.310Z",
+        "round": "14:30 轮",
+        "at": 1797575806311.4358
       },
       "review": {
         "available": true,
@@ -485,12 +485,12 @@
         "items": [],
         "window_items": [],
         "window_days": 30,
-        "window_start": "2026-11-18 10:07",
+        "window_start": "2026-11-18 14:36",
         "in_window_count": 0,
         "latest_time": "2026-11-06 17:51",
-        "captured_at": "2026-12-18T02:07:24.791Z",
-        "round": "10:00 轮",
-        "at": 1797559644791.6973
+        "captured_at": "2026-12-18T06:36:46.488Z",
+        "round": "14:30 轮",
+        "at": 1797575806489.068
       }
     }
   },
@@ -591,9 +591,9 @@
       "schedule": "30 14 * * *",
       "type": "风险与履约 (下午轮)",
       "target": "双店 (贝诺美 + 诺瓦)",
-      "status": "待运行",
-      "last_run": "2026-10-22 14:30:17",
-      "next_run": "2026-12-18 14:30:00",
+      "status": "已完成",
+      "last_run": "2026-12-18 14:30:17",
+      "next_run": "2026-12-19 14:30:00",
       "delivery": "Accio 机器人 Webhook 推送至专属通知群（@李冰）",
       "sheets": []
     },
