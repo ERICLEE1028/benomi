@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/22 15:16:12",
+  "last_synced_at": "2026/12/22 16:14:43",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -74,17 +74,17 @@
         "sheet_url": "https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz"
       },
       "daily_quality": {
-        "latest_round": "2026-12-20（16:00 轮）",
-        "target_date": "2026-12-20",
-        "total_checked": 4,
-        "passed": 3,
+        "latest_round": "2026-12-21（16:00 轮）",
+        "target_date": "2026-12-21",
+        "total_checked": 6,
+        "passed": 5,
         "failed": 1,
         "pending": 0,
-        "pass_rate": 75,
+        "pass_rate": 83.33,
         "gate_pass_rate": 100,
         "night_relax_hits": 1,
-        "sheet_name": "贝诺美询盘回复质量检查（12.20·16时）",
-        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/YMyQA2dXW7Ezo36Du34PzOYaJzlwrZgb",
+        "sheet_name": "贝诺美询盘回复质量检查（12.21·16时）",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/r1R7q3QmWem2lMoRFaEAwyoQWxkXOEP2",
         "records": [
           {
             "inquiry_time": "2026-10-14 03:56:12",
@@ -113,44 +113,64 @@
         ],
         "samples": [
           {
-            "inquiry_time": "2026-12-20 00:00:01",
-            "buyer": "Maria Penkou",
+            "inquiry_time": "2026-12-21 01:04:54",
+            "buyer": "Yudita Legyewa",
+            "sales": "Celin Wang",
+            "verdict": "合格",
+            "reason": "-",
+            "resp_time": "7 小时 22 分钟",
+            "track_count": "5",
+            "summary": "买家 Yudita Legyewa 用阿拉伯语询盘 Cryo Toning Shockwave EMS 冷热溶脂塑形仪（数量 1 台，备注希望讨论该产品）。OKKI 智能销售自动接待先说明冷热与 EMS/冲击波组合功能并询问使用场景与重点功能，随后 Celin Wang 人工用阿语介绍 18 年工厂、无尘车间、手柄配置与冷热交替原理，并多次配图跟进；买家首条后未再回复。买家未读卖家最后一条消息（2026-12-21 14:12:25）。"
+          },
+          {
+            "inquiry_time": "2026-12-21 03:22:37",
+            "buyer": "marius martinaitis",
+            "sales": "Yuli Guo",
+            "verdict": "合格",
+            "reason": "-",
+            "resp_time": "5 小时 11 分钟",
+            "track_count": "2",
+            "summary": "买家 marius martinaitis 询盘便携式专业人体成分分析仪，明确列出 8 点电极、5/50/250kHz 测量频率、立陶宛语报告打印、5–89 岁及 10–200kg 范围、BodyPass 或同类软件等规格要求。自动接待答复本店主营半导体激光脱毛、EMS 塑形、皮肤护理与 Tecar 等美容设备、暂无人体成分分析仪；随后 Yuli Guo 人工介绍公司经验，并于次日配 2 张图询问是否用于医院。买家未读卖家最后一条消息（2026-12-22 10:51:12）。"
+          },
+          {
+            "inquiry_time": "2026-12-21 05:44:18",
+            "buyer": "PGH PGH",
             "sales": "Daniel Wang",
             "verdict": "合格",
             "reason": "-",
-            "resp_time": "7 小时 42 分钟",
+            "resp_time": "1 小时 51 分钟",
             "track_count": "4",
-            "summary": "买家咨询 As1/Sa2/Ao3 400ml 水磨微雕面部精华液（S1/S2/S3 三款），询问各款成分功效、适用肤质、是否需稀释、保质期及推荐疗程方案。业务员 Daniel Wang 分批发送 AS1/SA2/AO3 图文介绍，答复无需稀释（预稀释即用）、未开封保质期 3 年且开封后 6 个月，并说明不提供推荐疗程方案。买家未读卖家最后一条消息（2026-12-21 09:14:28）。"
+            "summary": "买家 PGH PGH 发送深度修复面膜商品卡片（US$0.60-0.98，最小订购量 1 Box），无文字留言。Daniel Wang 人工先后发送多组产品图片及文字，介绍其为热销术后修护医用级天丝冷敷面膜及 6 项适用肤况，询问用于沙龙还是当地转售，并提及英国客户刚下单 100 盒以促回复；买家首条后未再回复。买家未读卖家最后一条消息（2026-12-21 10:05:19）。"
           },
           {
-            "inquiry_time": "2026-12-20 00:40:29",
-            "buyer": "Blandine Kengne",
+            "inquiry_time": "2026-12-21 05:50:00",
+            "buyer": "Kristine Teivane",
             "sales": "Jay Li",
             "verdict": "合格",
             "reason": "-",
-            "resp_time": "58 分钟",
-            "track_count": "2",
-            "summary": "买家用法语咨询 14 合 1 皮肤管理仪（14 in 1 Spa Treatment Systems Peeling Machine）可开展的护理项目。业务员 Jay Li 回复正在前往办公室稍后答复并发送 2 张图片，暂未见针对护理项目的文字解答。买家未读卖家最后一条消息（2026-12-21 16:41:39）。"
-          },
-          {
-            "inquiry_time": "2026-12-20 10:39:36",
-            "buyer": "Rosmira Vargas",
-            "sales": "Yuli Guo",
-            "verdict": "不合格",
-            "reason": "S1首响超时",
-            "resp_time": "1 小时 33 分钟",
+            "resp_time": "1 小时 48 分钟",
             "track_count": "3",
-            "summary": "买家咨询智能体脂秤（Smart Scale for Body Weight BMI Body Fat Scale，采购量 1 台）。业务员 Yuli Guo 介绍公司经验并分批发送多张产品功能图与文字说明（多端报告/投屏/折叠带打印/多语言、8 电极接触、25 项体成分指标），报价 1199 美元并询问是否有货代或是否需要发往哥伦比亚。买家未读卖家最后一条消息（2026-12-21 11:22:51）。"
+            "summary": "买家 Kristine Teivane 发送 StarCe AI 皮肤分析仪商品卡片（US$882-1,215），留言表示在看此机器并询问是否有演示视频。Jay Li 人工分批发送 2 段演示视频与图片，介绍 PRO 桌面版配置、15.6 英寸平板、一年整机保修及免费语言/Logo 定制，报价 DDP 总价 $1,547（机器 $1,270 + 空运含清关与税 $277，3–5 天组装测试、门到门 8–12 天），并提及圣诞季可测算更优折扣；买家首条后未再回复。买家未读卖家最后一条消息（2026-12-21 17:35:39）。"
           },
           {
-            "inquiry_time": "2026-12-20 22:34:41",
-            "buyer": "Enrique Reyes Munoz",
-            "sales": "Harper Mu",
+            "inquiry_time": "2026-12-21 08:06:12",
+            "buyer": "faiza mohamed",
+            "sales": "Yuli Guo",
             "verdict": "合格",
             "reason": "-",
-            "resp_time": "1 分钟",
-            "track_count": "2",
-            "summary": "买家咨询全身成分分析仪（Body Composition System，基础款/美标插头/1 台），询问发往墨西哥邮编 04380 的运费。业务员 Harper Mu 人工发送实拍图并告知正在向物流核实报价，次日补充图片并说明机器支持手机扫码、可折叠及连接电视投屏。买家未读卖家最后一条消息（2026-12-21 08:48:28）。"
+            "resp_time": "27 分钟",
+            "track_count": "3",
+            "summary": "买家 faiza mohamed 留言询问能否订购 12 件并附 400ml AS1/SA2/AO3 水氧溶液商品卡片，随后补充自己有 7 台水氧设备。自动接待说明最小订购量为 3 件且适配其设备并询问各型号配比；转人工后 Yuli Guo 配图介绍溶液功效、报 12 套价格 84 美元（不含运费）并索要邮编核运费，次日再分批配图补充 AO3/AS1/SA2 成分作用。买家未读卖家最后一条消息（2026-12-22 11:05:28）。"
+          },
+          {
+            "inquiry_time": "2026-12-21 22:04:56",
+            "buyer": "Diana Mansson",
+            "sales": "Jay Li",
+            "verdict": "不合格",
+            "reason": "S1首响(10 小时 19 分钟)",
+            "resp_time": "10 小时 19 分钟",
+            "track_count": "1",
+            "summary": "买家 Diana Mansson 留言想了解 t-shock 产品，系统附带 4 手柄便携式冷热冷冻塑形仪商品卡片（US$900-3,190，最小订购量 1 Set）。Jay Li 于次日 08:23 人工回复正在去办公室路上稍后详答，并随附 1 张产品图；未见后续参数或报价，买家首条后未再回复。买家未读卖家最后一条消息（2026-12-22 08:23:57）。"
           }
         ]
       },
@@ -333,49 +353,59 @@
         "sheet_url": "https://alidocs.dingtalk.com/i/nodes/ZgpG2NdyVX9gQO0MF7GypobKJMwvDqPk"
       },
       "daily_quality": {
-        "latest_round": "2026-12-20（16:00 轮）",
-        "target_date": "2026-12-20",
-        "total_checked": 3,
-        "passed": 1,
-        "failed": 2,
+        "latest_round": "2026-12-21（16:00 轮）",
+        "target_date": "2026-12-21",
+        "total_checked": 4,
+        "passed": 3,
+        "failed": 1,
         "pending": 0,
-        "pass_rate": 33.33,
+        "pass_rate": 75,
         "gate_pass_rate": 100,
         "night_relax_hits": 0,
         "notice": "源表截至11:00尚无10-14新增记录（最新为10-13 22:14:31），待15:00同步后于16:00轮全量复检",
-        "sheet_name": "诺瓦询盘回复质量检查（12.20·16时）",
-        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/KGZLxjv9VGpwGR90upKwlBd6J6EDybno",
+        "sheet_name": "诺瓦询盘回复质量检查（12.21·16时）",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/gwva2dxOW4EDkpd4uLlx1NP6Vbkz3BRL",
         "records": [],
         "samples": [
           {
-            "inquiry_time": "2026-12-20 09:30:14",
-            "buyer": "Rene Garcia",
+            "inquiry_time": "2026-12-21 03:38:03",
+            "buyer": "Patrick Lesssard",
+            "sales": "IVA ZHANG",
+            "verdict": "不合格",
+            "reason": "S3图文并茂(前2次均无同批图文)",
+            "resp_time": "4 小时 54 分钟",
+            "track_count": "2",
+            "summary": "买家 Patrick Lesssard 用法语询盘 50kVA 康明斯超静音柴油发电机组（60Hz/220V，1 台），要求黑色喷漆、送至加拿大魁北克 Warwick（J0A 1L0）并询问油箱容量。自动接待先确认黑色喷漆可行并称将向工厂核实油箱容量，随后 IVA ZHANG 人工两次仅发纯文本询问品牌偏好及是否需要 ATS（未答复油箱容量，亦无图片/视频）。买家未读卖家最后一条消息（2026-12-21 09:01:27）。"
+          },
+          {
+            "inquiry_time": "2026-12-21 03:44:25",
+            "buyer": "PinasTrevor Mashaba",
             "sales": "Mark Zhang",
             "verdict": "合格",
             "reason": "-",
-            "resp_time": "1 分钟",
+            "resp_time": "4 小时 46 分钟",
             "track_count": "5",
-            "summary": "买家咨询单相 20kW 康明斯静音柴油发电机组，询问是否为康明斯发动机、是否支持柴油/丙烷双燃料、全套家用接入配件及报价，并指出页面标价 200-1500。业务员 Mark Zhang 回复仅用柴油不支持双燃料，推荐配全自动 ATS 的静音型并报价 5200 美元，解释页面标价为平台促销展示价，次日补充多张机组实拍图与工厂介绍并跟进配置沟通。买家未读卖家最后一条消息（2026-12-21 15:32:17）。"
+            "summary": "买家 PinasTrevor Mashaba 询盘 50kW 三相柴油发电机组（1 台）。自动接待提及发往赞比亚并确认 400V/50Hz；转人工后 Mark Zhang 发送公司介绍、静音 50kW 机组视频与产品图片，介绍 ATS 与智能控制及 ISO9001/CE/RoHS/FDA 等认证，并多次跟进目的国、电压频率、开架/静音及品牌偏好。买家首条后未再回复。买家未读卖家最后一条消息（2026-12-22 15:25:35）。"
           },
           {
-            "inquiry_time": "2026-12-20 14:21:35",
-            "buyer": "Jean Antus",
+            "inquiry_time": "2026-12-21 05:11:01",
+            "buyer": "Elsie Agbelie",
             "sales": "IVA ZHANG",
-            "verdict": "不合格",
-            "reason": "S3图文并茂未达标",
-            "resp_time": "10 分钟",
-            "track_count": "2",
-            "summary": "买家咨询单相 20kW 康明斯静音柴油发电机组（采购量 1 台）。业务员 IVA ZHANG 人工回复确认是否需要 20kW 机组，次日发送纯文字介绍公司并询问所需功率、品牌要求及是否需要 ATS（未发图片/视频）。买家未读卖家最后一条消息（2026-12-21 09:02:14）。"
+            "verdict": "合格",
+            "reason": "-",
+            "resp_time": "1 小时 11 分钟",
+            "track_count": "3",
+            "summary": "买家 Elsie Agbelie 发送 60Hz/220V 康明斯超静音柴油发电机组商品卡片（5–50kVA，最小订购量 1 Set），无文字留言。自动接待询问所需功率（kVA 或 kW）；转人工后 IVA ZHANG 先后询问 kW 功率、品牌要求及是否需要 ATS，并配图确认买家是否在找该款低噪音机组。买家首条后未再回复。买家已读卖家最后一条消息（2026-12-21 11:41:35）。"
           },
           {
-            "inquiry_time": "2026-12-20 22:46:05",
-            "buyer": "Blahomde Bedemba BAOULE",
+            "inquiry_time": "2026-12-21 05:36:51",
+            "buyer": "Adetokunbo Adewale",
             "sales": "Mark Zhang",
-            "verdict": "不合格",
-            "reason": "S3图文并茂未达标",
-            "resp_time": "9 小时 41 分钟",
-            "track_count": "1",
-            "summary": "买家用法语多次询求 SDMO 品牌 5 kVA 发电机组，明确表示不接受其他品牌或替代型号并询问价格及起订量。自动接待已告知无 SDMO 后，业务员 Mark Zhang 人工纯文字致歉表示没有 SDMO 5 kVA 机组（未发图片/视频）。买家已读卖家最后一条消息（2026-12-21 08:26:45）。"
+            "verdict": "合格",
+            "reason": "-",
+            "resp_time": "2 小时 51 分钟",
+            "track_count": "7",
+            "summary": "买家 Adetokunbo Adewale 询盘静音柴油发电机组并询问是否有 50kVA 或 100kVA，随后多轮互动明确用于尼日利亚备用电源（带动空调、冰箱等电器），要求静音箱、ATS、50Hz、经济型与高端发动机对比、油耗质保及 EXW 出厂价。Mark Zhang 配图介绍工厂后，推荐经济型 Ricardo 系列并在次日报出 50kVA 出厂价 $2,540、100kVA 出厂价 $4,500（均含静音箱与全自动 ATS）及不同负载油耗。买家未读卖家最后一条消息（2026-12-22 14:09:58）。"
           }
         ]
       },
@@ -595,19 +625,19 @@
       "schedule": "0 16 * * *",
       "type": "询盘质检 (前一天全量重检)",
       "target": "双店 (贝诺美 + 诺瓦)",
-      "status": "待运行",
-      "last_run": "2026-12-21 16:47:54",
-      "next_run": "2026-12-22 16:00:00",
+      "status": "已完成",
+      "last_run": "2026-12-22 16:14:25",
+      "next_run": "2026-12-23 16:00:00",
       "sheets": [
         {
           "store": "贝诺美",
-          "name": "贝诺美询盘回复质量检查（12.20·16时）",
-          "url": "https://alidocs.dingtalk.com/i/nodes/YMyQA2dXW7Ezo36Du34PzOYaJzlwrZgb"
+          "name": "贝诺美询盘回复质量检查（12.21·16时）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/r1R7q3QmWem2lMoRFaEAwyoQWxkXOEP2"
         },
         {
           "store": "诺瓦",
-          "name": "诺瓦询盘回复质量检查（12.20·16时）",
-          "url": "https://alidocs.dingtalk.com/i/nodes/KGZLxjv9VGpwGR90upKwlBd6J6EDybno"
+          "name": "诺瓦询盘回复质量检查（12.21·16时）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/gwva2dxOW4EDkpd4uLlx1NP6Vbkz3BRL"
         }
       ]
     },
