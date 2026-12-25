@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/25 14:38:02",
+  "last_synced_at": "2026/12/25 14:38:44",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -52,17 +52,17 @@
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
         "balance_source": "风险监控 (14:30 轮)",
-        "balance_at": 1798180672196.4607,
-        "order_pending_total": 9,
+        "balance_at": 1798180714859.9648,
+        "order_pending_total": 5,
         "order_overdue": 0,
         "order_near_due": 0,
-        "order_official_undelivered": 9,
-        "order_nearest_days": 19.21,
+        "order_official_undelivered": 5,
+        "order_nearest_days": 13.06,
         "order_nearest_date": "2027-01-06",
         "order_nearest_order": "323794931001025976",
         "order_nearest_amount": "USD 3,400.00",
         "order_nearest_route": "UK→GB",
-        "order_segment_at": "2026-12-19T02:58:12.472Z",
+        "order_segment_at": "2026-12-25T06:35:29.305Z",
         "order_source": "benomi_B_order.txt",
         "order_truncated": false
       },
@@ -291,7 +291,7 @@
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
         "balance_source": "风险监控 (14:30 轮)",
-        "balance_at": 1798180672196.4607,
+        "balance_at": 1798180714859.9648,
         "order_pending_total": 0,
         "order_overdue": 0,
         "order_near_due": 0,
