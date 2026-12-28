@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/28 14:36:28",
+  "last_synced_at": "2026/12/28 15:16:52",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -52,7 +52,7 @@
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
         "balance_source": "风险监控 (14:30 轮)",
-        "balance_at": 1798439777953.5908,
+        "balance_at": 1798439850173.264,
         "order_pending_total": 5,
         "order_overdue": 0,
         "order_near_due": 0,
@@ -67,8 +67,8 @@
         "order_truncated": false
       },
       "inquiry_sync": {
-        "latest_round": "2026-12-25 15:14 轮",
-        "incremental_count": 5,
+        "latest_round": "2026-12-28 15:16 轮",
+        "incremental_count": 20,
         "latest_assign_time": "2026-12-17 14:01:16",
         "sheet_name": "贝诺美询盘分配与客户沉淀总表",
         "sheet_url": "https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz"
@@ -291,7 +291,7 @@
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
         "balance_source": "风险监控 (14:30 轮)",
-        "balance_at": 1798439777953.5908,
+        "balance_at": 1798439850173.264,
         "order_pending_total": 0,
         "order_overdue": 0,
         "order_near_due": 0,
@@ -306,8 +306,8 @@
         "order_truncated": false
       },
       "inquiry_sync": {
-        "latest_round": "2026-12-25 15:14 轮",
-        "incremental_count": 2,
+        "latest_round": "2026-12-28 15:16 轮",
+        "incremental_count": 11,
         "latest_assign_time": "2026-12-16 23:14:31",
         "sheet_name": "诺瓦询盘分配与客户沉淀总表",
         "sheet_url": "https://alidocs.dingtalk.com/i/nodes/ZgpG2NdyVX9gQO0MF7GypobKJMwvDqPk"
@@ -603,9 +603,9 @@
       "schedule": "0 15 * * *",
       "type": "询盘分配与CRM",
       "target": "双店 (贝诺美 + 诺瓦)",
-      "status": "待运行",
-      "last_run": "2026-10-22 15:00:00",
-      "next_run": "2026-12-28 15:00:00",
+      "status": "已完成",
+      "last_run": "2026-12-28 15:15:00",
+      "next_run": "2026-12-29 15:00:00",
       "sheets": [
         {
           "store": "贝诺美",
