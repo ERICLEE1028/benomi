@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/28 16:00:32",
+  "last_synced_at": "2026/12/28 16:15:40",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -74,17 +74,17 @@
         "sheet_url": "https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz"
       },
       "daily_quality": {
-        "latest_round": "2026-12-24（16:00 轮）",
-        "target_date": "2026-12-24",
-        "total_checked": 2,
-        "passed": 2,
+        "latest_round": "2026-12-27（16:00 轮）",
+        "target_date": "2026-12-27",
+        "total_checked": 8,
+        "passed": 8,
         "failed": 0,
         "pending": 0,
         "pass_rate": 100,
         "gate_pass_rate": 100,
         "night_relax_hits": 1,
-        "sheet_name": "贝诺美询盘回复质量检查（12.24·16时）",
-        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/mExel2BLV5ePgXdvHq2qwrXmVgk9rpMq",
+        "sheet_name": "贝诺美询盘回复质量检查（12.27·16时）",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47TGld92Q1JyeZqMmz",
         "records": [
           {
             "inquiry_time": "2026-10-14 03:56:12",
@@ -113,24 +113,84 @@
         ],
         "samples": [
           {
-            "inquiry_time": "2026-12-24 06:30:51",
-            "buyer": "User name",
-            "sales": "Yuli Guo",
+            "inquiry_time": "2026-12-27 00:20:36",
+            "buyer": "Cynthia Ferrat",
+            "sales": "Celin Wang",
             "verdict": "合格",
             "reason": "-",
             "resp_time": "2 分钟",
             "track_count": "4",
-            "summary": "买家（西班牙穆尔西亚，邮编 30562）以西语询盘四波长（755/808/940/1064nm）半导体激光脱毛机（卡片 US$800-1,200，MOQ 1 Set）含运费价格，要求临床大功率、16 bar 及欧规插头。自动接待先收集数量与邮编；转人工后 Yuli Guo 配视频与多张图文说明 1600W 手柄功率、16 bar、美国 Coherent 激光、TEC+蓝宝石+风冷水冷制冷及多光斑尺寸，先后报出机器 $2,580 + 空运 $830 = 总计 $3,410（12–15 天包清关关税到门）以及次日回应买家询问的陆运方案（$680，总计 $3,260，35–40 天包清关关税到门）。买家未读卖家最后一条消息（2026-12-25 10:56:12）。"
+            "summary": "买家（法国马赛，邮编 13015）以法语询盘四波长（755/808/940/1064nm）半导体激光脱毛机（1 台），询问最优价格、运费与定制，并提及美容师使用相似机型、询问在马赛是否有客户。OKKI 智能销售先说明四波长与定制范围；转人工后 Celin Wang 解释质量与法国销售情况（不透露客户信息），次日多图详细介绍水泵、台湾明纬电源、TEC 制冷、一体式水箱、PP 滤芯、美国 Coherent 激光器及 350g 手柄等卖点，并发送实拍视频，报出机器 $2,250 + 海运包清关关税 $466 = 总计 $2,716（组装测试 3–5 天、海运到门 30–45 天）。买家已读卖家最后一条消息（2026-12-28 11:01:01）。"
           },
           {
-            "inquiry_time": "2026-12-24 16:06:37",
-            "buyer": "ahmd lam",
+            "inquiry_time": "2026-12-27 03:37:21",
+            "buyer": "Malgorzata Kowza-Dzwonkowska",
+            "sales": "Daniel Wang",
+            "verdict": "合格",
+            "reason": "-",
+            "resp_time": "3 小时 25 分钟",
+            "track_count": "4",
+            "summary": "买家（syneviamed.com）询盘 2025 新款便携式 755/808/1064nm 半导体激光脱毛仪（1 套），索要说明书与更多照片，并追问适用于专业机构还是家用、是否具备 CE/MDR 证书。Daniel Wang 无自动接待，分两批发送产品图片，回复兼顾家用与商用、具备 CE/ISO/MDR/FDA 认证，次日再发图片询问买家是沙龙自用、家用还是当地转售。买家未读卖家最后一条消息（2026-12-28 08:50:20）。"
+          },
+          {
+            "inquiry_time": "2026-12-27 10:50:50",
+            "buyer": "muoi nelson",
+            "sales": "Jay Li",
+            "verdict": "合格",
+            "reason": "-",
+            "resp_time": "5 分钟",
+            "track_count": "4",
+            "summary": "买家询盘私标草本足浴包（1 Piece 卡片价 US$2.60–3.90），询问每件内含袋数及贴牌批发价。Jay Li 无自动接待，先礼貌说明正在去办公室并配图，后续追问需求数量并说明周末次日回报价；次日配图回复每包内含 30 小袋（原文另有一句写 3 small packets），可免费定制外包装或做素色包装，并报出阶梯价：1 包 $3.9、≥5 包 $3.5/包、≥10 包 $3.2/包、≥100 包 $2.6/包。买家未读卖家最后一条消息（2026-12-28 09:28:41）。"
+          },
+          {
+            "inquiry_time": "2026-12-27 11:59:36",
+            "buyer": "Claudia Mendoza",
+            "sales": "Yuli Guo",
+            "verdict": "合格",
+            "reason": "-",
+            "resp_time": "2 分钟",
+            "track_count": "3",
+            "summary": "买家（墨西哥）以西语询盘热卖融合等离子美容仪（1 台），询问是否有使用说明书或培训。自动接待先确认包含手册、视频、参数文件及免费在线培训与终身技术支持；转人工后 Yuli Guo 介绍冷等离子（30–70℃）与温等离子（120–400℃）双模及 11 款操作头，随后发送产品视频，次日再发 7 张图片及杀菌、促愈合、抗衰、改善肤质、消炎五大功效并确认提供使用与操作指导。买家未读卖家最后一条消息（2026-12-28 11:17:29）。"
+          },
+          {
+            "inquiry_time": "2026-12-27 13:26:00",
+            "buyer": "andreina giraldo",
             "sales": "Harper Mu",
             "verdict": "合格",
             "reason": "-",
-            "resp_time": "1 分钟",
-            "track_count": "5",
-            "summary": "买家以阿语询盘迷你便携式 755/808/1064nm 半导体激光脱毛机（询盘单号 100000050376888，1 Set，卡片询问品牌指南与 ISO 9001 证书），对话中希望推荐性价比高、质量好的全身脱毛设备并询问操作难度、是否支持阿语界面及发往埃及/亚美尼亚价格与付款方式（后确认收货地为埃及，并追问有无“布朗”机器）。Harper Mu 全程无自动接待，多轮图文及视频介绍自有工厂品牌便携款（3kg、40J/cm²、英语界面+阿语手册、1 年质保），报单波长 808nm 价 $589 + DHL 运费至埃及 $165（5–7 天）/ 亚美尼亚 $172，说明支持平台或银行转账，次日补充无尘车间图片说明品质。买家未读卖家最后一条消息（2026-12-25 10:04:00）。"
+            "resp_time": "6 分钟",
+            "track_count": "4",
+            "summary": "买家以西语询盘 980nm 半导体激光祛红血丝/灰指甲设备，追问是否为“三波长”、单台价格与机型照片。OKKI 智能销售先澄清该款为单波长 980nm（另有 980+1470+635nm 三波长系列）并介绍参数；转人工后 Harper Mu 展示新外观图片并说明也可做 980+1470+635nm 溶脂版本，先后发送实测视频、2 张图片讲解自研封装/监测与美国进口芯片优势，买家追问三波长成本后，次日再发询价收货地消息及发货前实测视频。买家未读卖家最后一条消息（2026-12-28 14:18:05）。"
+          },
+          {
+            "inquiry_time": "2026-12-27 20:51:05",
+            "buyer": "Alihan Nasrullaev",
+            "sales": "Celin Wang",
+            "verdict": "合格",
+            "reason": "-",
+            "resp_time": "9 分钟",
+            "track_count": "4",
+            "summary": "买家（俄罗斯，220V）以俄语询盘 Tesla Sculpt 磁波塑形仪（不含 RF 功能），询问设备功耗。OKKI 智能销售收集电压、国家及无需 RF 后转交人工；Celin Wang 初报功耗 300–5000W 并询问邮编，随后分批图文介绍双大线圈手柄、可双人同步训练、30 分钟等同 30000 次收缩、绑带式免手持、可插拔手柄、10.4 寸彩屏定制 Logo 与深层 7cm 增肌减脂原理，最后专门发送更正说明实际功耗为 300–3000W。买家未读卖家最后一条消息（2026-12-28 11:15:20）。"
+          },
+          {
+            "inquiry_time": "2026-12-27 22:30:29",
+            "buyer": "Naury Gonzalez",
+            "sales": "Daniel Wang",
+            "verdict": "合格",
+            "reason": "-",
+            "resp_time": "7 分钟",
+            "track_count": "4",
+            "summary": "买家以西语连续两次提交同款 Aqua Hydra As1 Sa2 Ao3 400ml 水磨护理溶液/精华询盘（数量 3 件，询盘单号 20515749905 与 20517037127）并表达购买意向。Daniel Wang 无自动接待，快速回应后于次日凌晨及上午分三批发送产品实拍图与宣传图，说明该套精华 1 套含 3 瓶、最小起订 10 套（30 瓶），并英文介绍深层清洁、去角质、杀菌祛痘、补水修复等功效，询问是沙龙自用还是当地转售。买家未读卖家最后一条消息（2026-12-28 09:00:43）。"
+          },
+          {
+            "inquiry_time": "2026-12-27 22:55:50",
+            "buyer": "anil sharma",
+            "sales": "Jay Li",
+            "verdict": "合格",
+            "reason": "-",
+            "resp_time": "9 小时 53 分钟",
+            "track_count": "1",
+            "summary": "买家提交三合一淋巴排毒红外按摩气压美容仪商品卡片（US$399–590，MOQ 1 件）。Jay Li 无自动接待，次日上午礼貌回复即将详复并发送 1 张图片；买家未发送文字需求。买家已读卖家最后一条消息（2026-12-28 08:50:39）。"
           }
         ]
       },
@@ -295,99 +355,69 @@
         "sheet_url": "https://alidocs.dingtalk.com/i/nodes/ZgpG2NdyVX9gQO0MF7GypobKJMwvDqPk"
       },
       "daily_quality": {
-        "latest_round": "2026-12-24（16:00 轮）",
-        "target_date": "2026-12-24",
-        "total_checked": 8,
-        "passed": 7,
-        "failed": 1,
+        "latest_round": "2026-12-27（16:00 轮）",
+        "target_date": "2026-12-27",
+        "total_checked": 5,
+        "passed": 5,
+        "failed": 0,
         "pending": 0,
-        "pass_rate": 87.5,
+        "pass_rate": 100,
         "gate_pass_rate": 100,
         "night_relax_hits": 0,
         "notice": "源表截至11:00尚无10-14新增记录（最新为10-13 22:14:31），待15:00同步后于16:00轮全量复检",
-        "sheet_name": "诺瓦询盘回复质量检查（12.24·16时）",
-        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47TGYGzBgvJyeZqMmz",
+        "sheet_name": "诺瓦询盘回复质量检查（12.27·16时）",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/KGZLxjv9VGpwGR90upjEgKMEJ6EDybno",
         "records": [],
         "samples": [
           {
-            "inquiry_time": "2026-12-24 05:02:38",
-            "buyer": "Russo CoillarCoyllo",
+            "inquiry_time": "2026-12-27 02:23:20",
+            "buyer": "Frank diete",
             "sales": "Mark Zhang",
             "verdict": "合格",
             "reason": "-",
-            "resp_time": "3 小时 36 分钟",
+            "resp_time": "7 小时 17 分钟",
             "track_count": "3",
-            "summary": "买家（秘鲁）询盘 30kW 三相 380/440V 60Hz 带 AVR 柴油发电机组并发送 3 张焊机铭牌/手册图片，说明用于 3 台焊机（2 台同时工作、有时 3 台）。自动接待依据铭牌（MIG/MMA-500A 等）算出 3 台约 64–67 kVA、建议上 80 kVA 并完成转交；转人工后 Mark Zhang 确认焊接用途，配视频与多图报出 30kW 价 $2,550（2000×970×1300mm）与 80kW 价 $4,550（2900×1100×1700mm），次日再次图文跟进介绍源头工厂与定制发货能力。买家未读卖家最后一条消息（2026-12-25 14:54:45）。"
+            "summary": "买家（德国 63776 Mömbris，公司 LPT-Feuerwerke）以德语询盘 20kW 三相柴油发电机组（要求包清关到门 DDP），沟通中确认用于应急备用（每年约 5 次）、2026 年 5 月到货即可、选择性价比高的开架式与 Ricardo 发动机、现场有叉车卸货并索要报价单。自动接待完整确认需求与收货地址；转人工后 Mark Zhang 发送视频确认需求，次日再报出 20kW 开架式 $3,750、静音式 $4,650 的 DDP 到门价（均含出口木箱，生产 3–5 天、至港口 4 天、运输 55–65 天）。买家未读卖家最后一条消息（2026-12-28 10:19:59）。"
           },
           {
-            "inquiry_time": "2026-12-24 05:29:28",
-            "buyer": "Jibril Yahaya",
+            "inquiry_time": "2026-12-27 04:19:31",
+            "buyer": "Alfonso Osorio",
             "sales": "IVA ZHANG",
             "verdict": "合格",
             "reason": "-",
-            "resp_time": "1 小时 53 分钟",
-            "track_count": "5",
-            "summary": "买家询盘 30kW/30kVA 单相静音康明斯柴油发电机组（1 台，发往加纳、要送广州白云货代仓 Anna Li Cargo 并贴指定唛头与电话、带 ATS）。自动接待锁定配置并确认交期 5–7 天及 24 个月/2000 小时质保；转人工后 IVA ZHANG 配图先报 NOVA 品牌 30kVA 带 ATS 价 $2,450，买家追问康明斯后改报 $5,200 并引发价差疑问，卖家解释品牌不同并推荐潍柴 $3,800，随后跟进最低给到康明斯 $5,100，买家表示“很快”采购，次日 IVA ZHANG 继续跟进询问。买家已读卖家最后一条消息（2026-12-25 09:32:25）。"
-          },
-          {
-            "inquiry_time": "2026-12-24 06:45:04",
-            "buyer": "Ana Maria Rodriguez",
-            "sales": "Mark Zhang",
-            "verdict": "合格",
-            "reason": "-",
-            "resp_time": "1 小时 52 分钟",
-            "track_count": "4",
-            "summary": "买家（阿根廷）以西语询盘家用静音柴油发电机组（带一台冰箱与一台 3000 大卡空调，地址圣地亚哥德尔埃斯特罗邮编 4200，无中国货代、要门到门 DDP）。自动接待完成功率与地址收集后转交；转人工后 Mark Zhang 配图说明 8kW 单相机型尺寸 980×560×760mm、重 180kg，买家一度嫌大（想要 50×50cm）并担心室外 40°C 高温暴晒，卖家解释防雨防晒静音箱体适合户外且出口沙特等高温地区，核实完整地址后于次日给出 8kW 门到门 DDP 总价 $2,450（含海运、清关、关税及尾程派送）。买家未读卖家最后一条消息（2026-12-25 14:57:31）。"
-          },
-          {
-            "inquiry_time": "2026-12-24 08:32:26",
-            "buyer": "hibo franck hermann",
-            "sales": "IVA ZHANG",
-            "verdict": "合格",
-            "reason": "-",
-            "resp_time": "1 分钟",
-            "track_count": "4",
-            "summary": "买家以法语询盘 80kVA 三相静音柴油发电机组（用于专业印刷厂），追求高性能且经济可靠，并询问质保、耗材易购性与测试视频。IVA ZHANG 无自动接待快速人工介入，先配图报静音款带 ATS 价 $4,500，了解常用/高品质诉求后改推潍柴 80kVA 静音带 ATS 款 $6,300（说明质保 1 年、潍柴全球服务配件易购、交期 5–10 天）并发送测试视频，买家确认有中国货代，随后跟进确认视频情况。买家未读卖家最后一条消息（2026-12-24 10:15:16）。"
-          },
-          {
-            "inquiry_time": "2026-12-24 10:05:36",
-            "buyer": "prasiththi xuthasphathna",
-            "sales": "Mark Zhang",
-            "verdict": "合格",
-            "reason": "-",
-            "resp_time": "1 分钟",
+            "resp_time": "2 小时 17 分钟",
             "track_count": "3",
-            "summary": "买家以泰语提交 1 台 10–100kW 康明斯柴油发电机组询盘（询问能否打印买家型号）。Mark Zhang 无自动接待秒级介入打招呼，随后发 3 张产品图并泰语介绍 ISO9001/CE/RoHS/FDA 认证，询问所需功率与常用/备用用途，次日再次泰语跟进介绍源头工厂与定制发货能力；买家后续未再回复。买家未读卖家最后一条消息（2026-12-25 14:53:48）。"
+            "summary": "买家以西语询盘 60Hz 220V 康明斯超静音远程启动柴油发电机组（1 套，卡片涵盖 5–50kVA）。自动接待两次追问功率及家用/工业场景后无买家回复；IVA ZHANG 人工介入询问所需 kW 功率，次日补充说明 20/25/30/50kVA 选项、20 年工厂经验与 2 张产品图片。买家未读卖家最后一条消息（2026-12-28 10:36:53）。"
           },
           {
-            "inquiry_time": "2026-12-24 12:44:52",
-            "buyer": "Tshepo Aubrey",
-            "sales": "IVA ZHANG",
-            "verdict": "合格",
-            "reason": "-",
-            "resp_time": "1 分钟",
-            "track_count": "2",
-            "summary": "买家提交 2 台 20kW 康明斯便携静音柴油发电机组询盘（三相 20kW 与单相 20kW 各 1 台）。IVA ZHANG 无自动接待快速介入询问是否需要 20kW 及品牌要求，数小时后发 1 张低噪发电机组图片并追问是否可接受；买家全程未再回复。买家未读卖家最后一条消息（2026-12-24 16:01:21）。"
-          },
-          {
-            "inquiry_time": "2026-12-24 12:45:36",
-            "buyer": "Moubarak Gnogno",
+            "inquiry_time": "2026-12-27 04:57:11",
+            "buyer": "Joe Occhiuzzo",
             "sales": "Mark Zhang",
             "verdict": "合格",
             "reason": "-",
-            "resp_time": "1 分钟",
-            "track_count": "7",
-            "summary": "买家以法语询盘 10kVA 单相柴油发电机组并指定找 Mark，对卖家初推便携款不满意后发 3 张竞品对比图。自动接待仅发 1 条即由 Mark Zhang 人工接管，解释外箱尺寸差异并报 10kVA 出厂价 $1,450；随后多图及测试视频展示 NV15D（15kVA 价 $1,650，说明单/三相价格相同，10kVA 单相无现货需现做、2–3 天交付），次日继续法语跟进询问推荐机型意见。买家未读卖家最后一条消息（2026-12-25 14:52:17）。"
+            "resp_time": "4 小时 45 分钟",
+            "track_count": "2",
+            "summary": "买家询盘 20kW 黑色交流单相低噪柴油发电机组（1 台，卡片含康明斯/潍柴/玉柴）。自动接待告知有货且适用美国 60Hz 并索要邮编算海运费；Mark Zhang 人工介入询问目的国、电压频率、开架/静音偏好及品牌/认证要求，次日再发 3 张图片并说明具备 ISO9001/CE/RoHS/FDA 认证、询问功率与常用/备用用途。买家未读卖家最后一条消息（2026-12-28 09:03:54）。"
           },
           {
-            "inquiry_time": "2026-12-24 21:53:30",
-            "buyer": "Haneif BunKamara",
+            "inquiry_time": "2026-12-27 05:53:17",
+            "buyer": "Draigon Arcangel",
             "sales": "IVA ZHANG",
-            "verdict": "不合格",
-            "reason": "S1首响(8 小时 10 分钟)；S3图文并茂(前2次均无同批图文)",
-            "resp_time": "8 小时 10 分钟",
+            "verdict": "合格",
+            "reason": "-",
+            "resp_time": "43 分钟",
+            "track_count": "3",
+            "summary": "买家以西语询盘康明斯便携静音柴油发电机组（US$200–1,500，MOQ 1 台）并询问准确价格。自动接待询问所需功率（20/30/40/50kW）及电压（220/380V）；IVA ZHANG 人工介入询问 kW 容量，次日西语解释价格取决于功率并送上新年祝福，随后再发 2 张产品图及 20 年工厂介绍。买家未读卖家最后一条消息（2026-12-28 10:21:34）。"
+          },
+          {
+            "inquiry_time": "2026-12-27 19:59:47",
+            "buyer": "Anders Martensson",
+            "sales": "Mark Zhang",
+            "verdict": "合格",
+            "reason": "-",
+            "resp_time": "13 分钟",
             "track_count": "2",
-            "summary": "买家提交 1 台 60Hz 220V 康明斯超静音远程启动柴油发电机组询盘（卡片范围 5/20/25/30/50kVA）并再发同款商品卡片。自动接待先问功率及家用/商用；超过 8 小时后 IVA ZHANG 于次日 06:03 首次人工纯文字询问所需 kW 功率，08:59 再次纯文字介绍 Nova 工厂并追问功率、品牌与 ATS 需求；买家后续未再回复。买家未读卖家最后一条消息（2026-12-25 08:59:53）。"
+            "summary": "买家提交三相超静音/开架 20–25kVA 柴油发电机组询盘（1 套）。自动接待询问所需功率；Mark Zhang 人工介入询问目的国、电压频率、开架/静音及品牌/认证偏好，次日发送 3 张图片介绍 ISO9001/CE/RoHS/FDA 认证并再次追问功率与常用/备用用途。买家未读卖家最后一条消息（2026-12-28 08:56:12）。"
           }
         ]
       },
@@ -634,19 +664,19 @@
       "schedule": "0 16 * * *",
       "type": "询盘质检 (前一天全量重检)",
       "target": "双店 (贝诺美 + 诺瓦)",
-      "status": "待运行",
-      "last_run": "2026-12-25 16:10:18",
+      "status": "已完成",
+      "last_run": "2026-12-28 16:15:31",
       "next_run": "2026-12-29 16:00:00",
       "sheets": [
         {
           "store": "贝诺美",
-          "name": "贝诺美询盘回复质量检查（12.24·16时）",
-          "url": "https://alidocs.dingtalk.com/i/nodes/mExel2BLV5ePgXdvHq2qwrXmVgk9rpMq"
+          "name": "贝诺美询盘回复质量检查（12.27·16时）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47TGld92Q1JyeZqMmz"
         },
         {
           "store": "诺瓦",
-          "name": "诺瓦询盘回复质量检查（12.24·16时）",
-          "url": "https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47TGYGzBgvJyeZqMmz"
+          "name": "诺瓦询盘回复质量检查（12.27·16时）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/KGZLxjv9VGpwGR90upjEgKMEJ6EDybno"
         }
       ]
     },
