@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/30 08:58:24",
+  "last_synced_at": "2026/12/30 09:12:10",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -51,8 +51,8 @@
         "product_radar": "0 个 (暂无待整改任务)",
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
-        "balance_source": "风险监控 (10:00 轮)",
-        "balance_at": 1798591985854.0024,
+        "balance_source": "风险监控 (14:30 轮)",
+        "balance_at": 1798593129653.7617,
         "order_pending_total": 9,
         "order_overdue": 0,
         "order_near_due": 0,
@@ -276,9 +276,9 @@
         "breakdown_text": "纠纷 0 ｜ 拒付 0 ｜ 售后 0",
         "terminal_text": "完结 51 / 撤销 16 ｜ 银行已判责 7 ｜ 预警完结 2",
         "items": [],
-        "captured_at": "2026-12-30T00:52:37.822Z",
-        "round": "10:00 轮",
-        "at": 1798591957823.1921
+        "captured_at": "2026-12-30T01:08:17.766Z",
+        "round": "14:30 轮",
+        "at": 1798592897768.2383
       },
       "review": {
         "available": true,
@@ -288,12 +288,12 @@
         "items": [],
         "window_items": [],
         "window_days": 30,
-        "window_start": "2026-11-30 08:52",
+        "window_start": "2026-11-30 09:08",
         "in_window_count": 1,
         "latest_time": "2026-12-02 15:55",
-        "captured_at": "2026-12-30T00:52:38.906Z",
-        "round": "10:00 轮",
-        "at": 1798591958907.6606
+        "captured_at": "2026-12-30T01:08:53.354Z",
+        "round": "14:30 轮",
+        "at": 1798592933354.682
       }
     },
     "nova": {
@@ -324,16 +324,16 @@
         "order_alerts": 0,
         "balance": 7155.38,
         "balance_threshold": 1000,
-        "rfq_quota": 68,
+        "rfq_quota": 66,
         "rfq_expire": "2027-02-17",
-        "rfq_used_detail": "本月已用 50 条（按业务员：IVA ZHANG 25 条、Mark Zhang 25 条）",
+        "rfq_used_detail": "本月已用 52 条（按业务员：IVA ZHANG 27 条、Mark Zhang 25 条）",
         "status": "normal",
         "rfq_warning": "权益充裕",
         "product_radar": "0 个 (暂无待整改任务)",
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
         "balance_source": "风险监控 (14:30 轮)",
-        "balance_at": 1798592230296.4905,
+        "balance_at": 1798593129653.7617,
         "order_pending_total": 0,
         "order_overdue": 0,
         "order_near_due": 0,
@@ -512,9 +512,9 @@
         "breakdown_text": "纠纷 0 ｜ 拒付 0 ｜ 售后 0",
         "terminal_text": "完结 3 / 撤销 1 ｜ 银行已判责 0 ｜ 预警完结 0",
         "items": [],
-        "captured_at": "2026-12-30T00:49:39.413Z",
-        "round": "10:00 轮",
-        "at": 1798591779416.7915
+        "captured_at": "2026-12-30T01:08:18.037Z",
+        "round": "14:30 轮",
+        "at": 1798592898039.5127
       },
       "review": {
         "available": true,
@@ -524,12 +524,12 @@
         "items": [],
         "window_items": [],
         "window_days": 30,
-        "window_start": "2026-11-30 08:49",
+        "window_start": "2026-11-30 09:08",
         "in_window_count": 0,
         "latest_time": "2026-11-06 17:51",
-        "captured_at": "2026-12-30T00:49:46.222Z",
-        "round": "10:00 轮",
-        "at": 1798591786222.3416
+        "captured_at": "2026-12-30T01:08:53.569Z",
+        "round": "14:30 轮",
+        "at": 1798592933571.0083
       }
     }
   },
