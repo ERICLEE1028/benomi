@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/30 08:53:20",
+  "last_synced_at": "2026/12/30 08:53:56",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -33,8 +33,8 @@
           "62893450912",
           "62879012345"
         ],
-        "sheet_name": "贝诺美 · 直通车消耗与转化统计（2026-12-29）·9时",
-        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/mExel2BLV5ePgXdvHqzjgOqoVgk9rpMq",
+        "sheet_name": "贝诺美 · 直通车消耗与转化统计（2026-12-29）",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/2Amq4vjg89EnZqdMuD9pMNOg83kdP0wQ",
         "date": "2026-12-29"
       },
       "risk": {
@@ -614,7 +614,8 @@
       "sheets": [
         {
           "store": "贝诺美",
-          "name": "贝诺美 · 直通车消耗与转化统计（2026-12-29）"
+          "name": "贝诺美 · 直通车消耗与转化统计（2026-12-29）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/2Amq4vjg89EnZqdMuD9pMNOg83kdP0wQ"
         },
         {
           "store": "诺瓦",
