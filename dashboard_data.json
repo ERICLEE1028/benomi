@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/30 08:48:07",
+  "last_synced_at": "2026/12/30 08:53:20",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -23,7 +23,7 @@
       "node_id": "YQBnd5ExVErqam47T602eEwnJyeZqMmz",
       "base_sheet_url": "https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz",
       "ads": {
-        "latest_round": "09:00 轮 (PT 2026-12-29 真实数据)",
+        "latest_round": "14:00 轮 (PT 2026-12-29 真实数据)",
         "spend": 524.88,
         "active_campaigns": 2,
         "paused_excluded": 1,
@@ -52,18 +52,18 @@
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
         "balance_source": "风险监控 (10:00 轮)",
-        "balance_at": 1798591677168.0293,
-        "order_pending_total": 7,
+        "balance_at": 1798591985854.0024,
+        "order_pending_total": 9,
         "order_overdue": 0,
         "order_near_due": 0,
-        "order_official_undelivered": 7,
-        "order_nearest_days": 8.3,
+        "order_official_undelivered": 9,
+        "order_nearest_days": 19.21,
         "order_nearest_date": "2027-01-06",
         "order_nearest_order": "323794931001025976",
         "order_nearest_amount": "USD 3,400.00",
         "order_nearest_route": "UK→GB",
-        "order_segment_at": "2026-12-30T00:47:10.719Z",
-        "order_source": "benomi_B_order.json",
+        "order_segment_at": "2026-12-19T02:58:12.472Z",
+        "order_source": "benomi_B_order.txt",
         "order_truncated": false
       },
       "inquiry_sync": {
@@ -276,9 +276,9 @@
         "breakdown_text": "纠纷 0 ｜ 拒付 0 ｜ 售后 0",
         "terminal_text": "完结 51 / 撤销 16 ｜ 银行已判责 7 ｜ 预警完结 2",
         "items": [],
-        "captured_at": "2026-12-28T06:35:51.163Z",
-        "round": "14:30 轮",
-        "at": 1798439751164.9656
+        "captured_at": "2026-12-30T00:52:37.822Z",
+        "round": "10:00 轮",
+        "at": 1798591957823.1921
       },
       "review": {
         "available": true,
@@ -288,12 +288,12 @@
         "items": [],
         "window_items": [],
         "window_days": 30,
-        "window_start": "2026-11-28 14:35",
+        "window_start": "2026-11-30 08:52",
         "in_window_count": 1,
         "latest_time": "2026-12-02 15:55",
-        "captured_at": "2026-12-28T06:35:51.718Z",
-        "round": "14:30 轮",
-        "at": 1798439751719.3308
+        "captured_at": "2026-12-30T00:52:38.906Z",
+        "round": "10:00 轮",
+        "at": 1798591958907.6606
       }
     },
     "nova": {
@@ -304,7 +304,7 @@
       "node_id": "ZgpG2NdyVX9gQO0MF7GypobKJMwvDqPk",
       "base_sheet_url": "https://alidocs.dingtalk.com/i/nodes/ZgpG2NdyVX9gQO0MF7GypobKJMwvDqPk",
       "ads": {
-        "latest_round": "09:00 轮 (PT 2026-12-29 真实数据)",
+        "latest_round": "14:00 轮 (PT 2026-12-29 真实数据)",
         "spend": 238.03,
         "active_campaigns": 1,
         "paused_excluded": 0,
@@ -314,8 +314,8 @@
           "71029384757",
           "71029384758"
         ],
-        "sheet_name": "诺瓦 · 直通车消耗与转化统计（2026-12-29）·9时",
-        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/mExel2BLV5ePgXdvHqzjZmLEVgk9rpMq",
+        "sheet_name": "诺瓦 · 直通车消耗与转化统计（2026-12-29）",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7JnKOpM1wHQKrRMqw82LD0oRE",
         "date": "2026-12-29"
       },
       "risk": {
@@ -333,7 +333,7 @@
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
         "balance_source": "风险监控 (10:00 轮)",
-        "balance_at": 1798591677168.0293,
+        "balance_at": 1798591985854.0024,
         "order_pending_total": 0,
         "order_overdue": 0,
         "order_near_due": 0,
@@ -512,9 +512,9 @@
         "breakdown_text": "纠纷 0 ｜ 拒付 0 ｜ 售后 0",
         "terminal_text": "完结 3 / 撤销 1 ｜ 银行已判责 0 ｜ 预警完结 0",
         "items": [],
-        "captured_at": "2026-12-28T06:35:51.445Z",
-        "round": "14:30 轮",
-        "at": 1798439751448.004
+        "captured_at": "2026-12-30T00:49:39.413Z",
+        "round": "10:00 轮",
+        "at": 1798591779416.7915
       },
       "review": {
         "available": true,
@@ -524,12 +524,12 @@
         "items": [],
         "window_items": [],
         "window_days": 30,
-        "window_start": "2026-11-28 14:35",
+        "window_start": "2026-11-30 08:49",
         "in_window_count": 0,
         "latest_time": "2026-11-06 17:51",
-        "captured_at": "2026-12-28T06:35:51.990Z",
-        "round": "14:30 轮",
-        "at": 1798439751991.6362
+        "captured_at": "2026-12-30T00:49:46.222Z",
+        "round": "10:00 轮",
+        "at": 1798591786222.3416
       }
     }
   },
@@ -608,19 +608,18 @@
       "schedule": "0 14 * * *",
       "type": "广告快照 (终态轮)",
       "target": "双店 (贝诺美 + 诺瓦)",
-      "status": "待运行",
-      "last_run": "2026-10-22 14:04:00",
-      "next_run": "2026-12-30 14:00:00",
+      "status": "已完成",
+      "last_run": "2026-12-30 08:52",
+      "next_run": "2026-12-31 14:00:00",
       "sheets": [
         {
           "store": "贝诺美",
-          "name": "贝诺美 · 直通车消耗与转化统计（2026-10-21）",
-          "url": "https://alidocs.dingtalk.com/i/nodes/R1zknDm0WRYLzeZKSdQgnQEd8BQEx5rG"
+          "name": "贝诺美 · 直通车消耗与转化统计（2026-12-29）"
         },
         {
           "store": "诺瓦",
-          "name": "诺瓦 · 直通车消耗与转化统计（2026-10-21）",
-          "url": "https://alidocs.dingtalk.com/i/nodes/m9bN7RYPWdaEPgB7TRP3y90LVZd1wyK0"
+          "name": "诺瓦 · 直通车消耗与转化统计（2026-12-29）",
+          "url": "https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7JnKOpM1wHQKrRMqw82LD0oRE"
         }
       ]
     },
