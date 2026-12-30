@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/30 14:38:34",
+  "last_synced_at": "2026/12/30 15:08:06",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -67,10 +67,10 @@
         "order_truncated": false
       },
       "inquiry_sync": {
-        "latest_round": "2026-12-30 08:44 轮",
-        "incremental_count": 13,
-        "latest_assign_time": "2026/12/30 3:55:01",
-        "sheet_name": "贝诺美询盘分配与客户沉淀总表",
+        "latest_round": "2026-12-30 15:00 轮",
+        "incremental_count": 2,
+        "latest_assign_time": "2026/12/30 13:34:40",
+        "sheet_name": "贝诺美询盘统计在线表格",
         "sheet_url": "https://alidocs.dingtalk.com/i/nodes/YQBnd5ExVErqam47T602eEwnJyeZqMmz"
       },
       "daily_quality": {
@@ -348,10 +348,10 @@
         "order_truncated": false
       },
       "inquiry_sync": {
-        "latest_round": "2026-12-30 08:44 轮",
-        "incremental_count": 4,
-        "latest_assign_time": "2026/12/29 19:29:14",
-        "sheet_name": "诺瓦询盘分配与客户沉淀总表",
+        "latest_round": "2026-12-30 15:00 轮",
+        "incremental_count": 1,
+        "latest_assign_time": "2026/12/30 9:24:50",
+        "sheet_name": "诺瓦询盘统计在线表格",
         "sheet_url": "https://alidocs.dingtalk.com/i/nodes/ZgpG2NdyVX9gQO0MF7GypobKJMwvDqPk"
       },
       "daily_quality": {
