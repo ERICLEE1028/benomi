@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/30 15:08:06",
+  "last_synced_at": "2026/12/30 16:09:32",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -83,8 +83,8 @@
         "pass_rate": 75,
         "gate_pass_rate": 100,
         "night_relax_hits": 1,
-        "sheet_name": "贝诺美询盘回复质量检查（12.29·16时）",
-        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/KGZLxjv9VGpwGR90upR1Lw0PJ6EDybno",
+        "sheet_name": "贝诺美询盘回复质量检查（12.29·16时）(1)",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/Gl6Pm2Db8DNaQmKnupmobGzPVxLq0Ee4",
         "records": [
           {
             "inquiry_time": "2026-10-14 03:56:12",
@@ -120,7 +120,7 @@
             "reason": "-",
             "resp_time": "2 小时 1 分钟",
             "track_count": "4",
-            "summary": "买家 Karina Kashaeva 俄语询盘 400ml 水光小气泡溶液（As1/Sa2/Ao3，采购 3 套），询问品牌 Logo 定制、安全数据表及标准备件起订量。卖家 Daniel Wang 致意后回复可定制 Logo 但起订需超 1000 套（3000 瓶），并分批发送三款溶液功效说明及产品图片。 买家未读卖家最后一条消息（2026-12-29 11:22:57）。"
+            "summary": "买家 Karina Kashaeva 俄语询盘 400ml 水光小气泡溶液（As1/Sa2/Ao3，采购 3 件），询问品牌 Logo 定制、安全数据表及标准备件起订量。卖家 Daniel Wang 致意后回复可定制 Logo 但单次起订须超 1000 套（3000 瓶），并分批发送三款溶液功效说明及产品实拍图。 买家未读卖家最后一条消息（2026-12-29 11:22:57）。"
           },
           {
             "inquiry_time": "2026-12-29 02:33:42",
@@ -139,8 +139,8 @@
             "verdict": "合格",
             "reason": "-",
             "resp_time": "1 分钟",
-            "track_count": "2",
-            "summary": "买家 Andrea Garcia 询盘便携桌面式 EMS 塑形机（1 台），确认用途为个人使用。卖家 Yuli Guo 快速接手并发送产品视频与 13 特斯拉技术介绍，报价双把手配置 $1,399（不含运费），随后补发图文视频并询问是否考虑其他家用机型。 买家未读卖家最后一条消息（2026-12-29 11:36:03）。"
+            "track_count": "3",
+            "summary": "买家 Andrea Garcia 询盘便携桌面式 EMS 塑形机（1 台），确认用途为个人使用。卖家 Yuli Guo 接手后分批发送产品视频、13 特斯拉技术与双把手配置介绍并报价 $1,399（不含运费），次日 10:50 继续发送图文介绍绑带式操作及可插拔手柄便于维护。 买家未读卖家最后一条消息（2026-12-30 10:51:36）。"
           },
           {
             "inquiry_time": "2026-12-29 11:12:13",
@@ -149,8 +149,8 @@
             "verdict": "合格",
             "reason": "-",
             "resp_time": "1 分钟",
-            "track_count": "4",
-            "summary": "买家 ruben castiloso 用西班牙语询盘超声及冲击波双技术理疗仪，询问单价、最小订购量与交期。卖家 Harper Mu 回复 MOQ 为 1 台、交期约 3–5 个工作日，并分批发送外观图、双技术原理、治疗头尺寸及 10.4 寸触屏介绍，原文中暂未给出具体单价。 买家未读卖家最后一条消息（2026-12-29 15:35:14）。"
+            "track_count": "5",
+            "summary": "买家 ruben castiloso 用西班牙语询盘超声及冲击波双技术理疗仪，询问单价、最小订购量与交期。卖家 Harper Mu 回复 MOQ 为 1 台、交期约 3–5 个工作日，分批发送外观图、双技术原理、治疗头尺寸及 10.4 寸触屏介绍，次日 09:56 补发治疗图片与功效说明，原文暂未给出具体单价。 买家未读卖家最后一条消息（2026-12-30 09:57:20）。"
           },
           {
             "inquiry_time": "2026-12-29 11:17:09",
@@ -160,7 +160,7 @@
             "reason": "-",
             "resp_time": "1 分钟",
             "track_count": "3",
-            "summary": "买家 Fabio Dutra 发送问候“ola”，系统附带便携式皮秒激光洗纹身机产品卡（页面价 US$2,100-2,980）。卖家 Celin Wang 致意后分批发送图片、选择性光热原理及 360° 导光臂介绍，并询问买家是否有合作的货代，尚未报价。 买家未读卖家最后一条消息（2026-12-29 13:48:02）。"
+            "summary": "买家 Fabio Dutra 发送问候“ola”，系统附带便携式皮秒激光洗纹身机产品卡（页面价 US$2,100-2,980）。卖家 Celin Wang 致意后分批发送图片、选择性光热原理及 360° 导光臂介绍，并询问买家是否有合作的货代，原文尚未报价。 买家未读卖家最后一条消息（2026-12-29 13:48:02）。"
           },
           {
             "inquiry_time": "2026-12-29 21:44:00",
@@ -169,8 +169,8 @@
             "verdict": "合格",
             "reason": "-",
             "resp_time": "33 分钟",
-            "track_count": "2",
-            "summary": "买家 Raquel RamosMendoza 用西班牙语询盘 Cryo T-Shock 冷冻塑形冲击波 EMS 仪（1 套）。卖家 Daniel Wang 先发送图片询问偏好的手柄配置，次日早间继续分批发送多张手柄配图并介绍 4 手柄、冷热水机型与部位用途，追问用于沙龙还是本地转售。 买家未读卖家最后一条消息（2026-12-30 09:02:03）。"
+            "track_count": "3",
+            "summary": "买家 Raquel RamosMendoza 用西班牙语询盘 Cryo T-Shock 冷冻塑形冲击波 EMS 仪（1 套）。卖家 Daniel Wang 先发送图片询问手柄配置偏好，次日早间分批发送 4 手柄与冷热水机型图文介绍，并补充 10.2 寸触屏及温度参数（圆柄最低 -18°C、方柄最低 -10°C、最高 45°C），两次追问用于沙龙还是本地转售。 买家未读卖家最后一条消息（2026-12-30 09:16:18）。"
           },
           {
             "inquiry_time": "2026-12-29 22:07:01",
@@ -180,17 +180,17 @@
             "reason": "-",
             "resp_time": "54 分钟",
             "track_count": "1",
-            "summary": "买家 José Miguel Cabero Fernández 用西班牙语询盘便携式 EMS 塑形仪（1 套），询问产品详情与是否支持定制。卖家 Jay Li 在 54 分钟内回复致意并表示稍后详细答复，同时发送一张产品图片，尚未展开详情与定制说明。 买家已读卖家最后一条消息（2026-12-29 23:00:51）。"
+            "summary": "买家 José Miguel Cabero Fernández 用西班牙语询盘便携式 EMS 塑形仪（1 套），询问产品详情与是否支持定制。卖家 Jay Li 于 23:00 回复致意并表示稍后详细答复，同时发送一张产品图片，尚未展开详情与定制说明。 买家已读卖家最后一条消息（2026-12-29 23:00:51）。"
           },
           {
             "inquiry_time": "2026-12-29 22:17:25",
             "buyer": "Carlos Quintana",
             "sales": "Yuli Guo",
             "verdict": "不合格",
-            "reason": "S1 首响无人工回复；S2 追踪不足（窗口未满需 ≥1 次，实为 0 次）；S3 前 3 次人工追踪无图文同批（无追踪）",
-            "resp_time": "无人工回复",
-            "track_count": "0",
-            "summary": "买家 Carlos Quintana 用西班牙语询盘 Cryo T-Shock 冷冻塑形仪（1 套）。会话内仅有 1 条自动接待消息介绍 5 种手柄配置并询问商用或自用，截至采集时尚无人工跟进。 买家未读卖家最后一条消息（2026-12-29 22:17:48）（自动）。"
+            "reason": "S1 首响超时（12 小时 35 分钟，阈值 60 分钟）",
+            "resp_time": "12 小时 35 分钟",
+            "track_count": "1",
+            "summary": "买家 Carlos Quintana 用西班牙语询盘 Cryo T-Shock 冷冻塑形仪（1 套）。自动接待于 22:17 先介绍 5 种手柄配置并询问商用或自用；卖家 Yuli Guo 次日 10:52 人工接手并分批发送视频、图文介绍 Cryo T Shock 4.0 四手柄（2 固定板+2 移动圆柄）及部位用途，追问所需手柄组合。 买家未读卖家最后一条消息（2026-12-30 10:56:29）。"
           }
         ]
       },
@@ -365,8 +365,8 @@
         "gate_pass_rate": 100,
         "night_relax_hits": 0,
         "notice": "源表截至11:00尚无10-14新增记录（最新为10-13 22:14:31），待15:00同步后于16:00轮全量复检",
-        "sheet_name": "诺瓦询盘回复质量检查（12.29·16时）",
-        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/o14dA3GK8g7wkNobs2dKeQd289ekBD76",
+        "sheet_name": "诺瓦询盘回复质量检查（12.29·16时）(1)",
+        "sheet_url": "https://alidocs.dingtalk.com/i/nodes/QOG9lyrgJP0XLO25T7ZaQyBPJzN67Mw4",
         "records": [],
         "samples": [
           {
@@ -386,8 +386,8 @@
             "verdict": "不合格",
             "reason": "S1 首响负差异常（1 分钟；首响原始为负差（-24414 秒），已按 1 分钟计，阈值 120 分钟）",
             "resp_time": "1 分钟",
-            "track_count": "4",
-            "summary": "内部转交会话（Nova Li 转交 Mark Zhang）：卖家先发消息询问 60kVA 柴油发电机需求并发送 NOVA 机组视频，买家随后用法语询问 50kW 价格。卖家在 1 分 30 秒内用法语报价视频同款出厂价 $3,150（含静音罩及全自动 ATS），并再次跟进确认。 买家未读卖家最后一条消息（2026-12-29 15:46:10）。"
+            "track_count": "5",
+            "summary": "内部转交会话（Nova Li 转交 Mark Zhang）：卖家先发消息询问 60kVA 柴油发电机需求并发送 NOVA 机组视频，买家随后用法语询问 50kW 价格。卖家在 1 分 30 秒内用法语报价视频同款出厂价 $3,150（含静音罩及全自动 ATS），并于 15:46 及次日 13:44 两次法语跟进确认。 买家已读卖家最后一条消息（2026-12-30 13:44:13）。"
           },
           {
             "inquiry_time": "2026-12-29 19:29:14",
@@ -645,18 +645,18 @@
       "type": "询盘质检 (前一天全量重检)",
       "target": "双店 (贝诺美 + 诺瓦)",
       "status": "已完成",
-      "last_run": "2026-12-30 09:20:56",
+      "last_run": "2026-12-30 16:09:20",
       "next_run": "2026-12-31 16:00:00",
       "sheets": [
         {
           "store": "贝诺美",
-          "name": "贝诺美询盘回复质量检查（12.29·16时）",
-          "url": "https://alidocs.dingtalk.com/i/nodes/KGZLxjv9VGpwGR90upR1Lw0PJ6EDybno"
+          "name": "贝诺美询盘回复质量检查（12.29·16时）(1)",
+          "url": "https://alidocs.dingtalk.com/i/nodes/Gl6Pm2Db8DNaQmKnupmobGzPVxLq0Ee4"
         },
         {
           "store": "诺瓦",
-          "name": "诺瓦询盘回复质量检查（12.29·16时）",
-          "url": "https://alidocs.dingtalk.com/i/nodes/o14dA3GK8g7wkNobs2dKeQd289ekBD76"
+          "name": "诺瓦询盘回复质量检查（12.29·16时）(1)",
+          "url": "https://alidocs.dingtalk.com/i/nodes/QOG9lyrgJP0XLO25T7ZaQyBPJzN67Mw4"
         }
       ]
     },
