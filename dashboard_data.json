@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026/12/30 09:21:06",
+  "last_synced_at": "2026/12/30 10:12:52",
   "system_status": {
     "benomi_relay": {
       "channel": "默认 Chrome 中继扩展 (Port 9236)",
@@ -38,10 +38,10 @@
         "date": "2026-12-29"
       },
       "risk": {
-        "latest_round": "14:30 轮",
+        "latest_round": "10:00 轮",
         "violations": 0,
         "order_alerts": 0,
-        "balance": 9506.89,
+        "balance": 9470.17,
         "balance_threshold": 1000,
         "rfq_quota": 8,
         "rfq_expire": "2026-12-31",
@@ -51,8 +51,8 @@
         "product_radar": "0 个 (暂无待整改任务)",
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
-        "balance_source": "风险监控 (14:30 轮)",
-        "balance_at": 1798593218441.323,
+        "balance_source": "风险监控 (10:00 轮)",
+        "balance_at": 1798596771358.9348,
         "order_pending_total": 9,
         "order_overdue": 0,
         "order_near_due": 0,
@@ -276,9 +276,9 @@
         "breakdown_text": "纠纷 0 ｜ 拒付 0 ｜ 售后 0",
         "terminal_text": "完结 51 / 撤销 16 ｜ 银行已判责 7 ｜ 预警完结 2",
         "items": [],
-        "captured_at": "2026-12-30T01:08:17.766Z",
-        "round": "14:30 轮",
-        "at": 1798592897768.2383
+        "captured_at": "2026-12-30T02:12:36.767Z",
+        "round": "10:00 轮",
+        "at": 1798596756768.5188
       },
       "review": {
         "available": true,
@@ -288,12 +288,12 @@
         "items": [],
         "window_items": [],
         "window_days": 30,
-        "window_start": "2026-11-30 09:08",
+        "window_start": "2026-11-30 10:12",
         "in_window_count": 1,
         "latest_time": "2026-12-02 15:55",
-        "captured_at": "2026-12-30T01:08:53.354Z",
-        "round": "14:30 轮",
-        "at": 1798592933354.682
+        "captured_at": "2026-12-30T02:12:36.981Z",
+        "round": "10:00 轮",
+        "at": 1798596756982.1792
       }
     },
     "nova": {
@@ -319,21 +319,21 @@
         "date": "2026-12-29"
       },
       "risk": {
-        "latest_round": "14:30 轮",
+        "latest_round": "10:00 轮",
         "violations": 0,
         "order_alerts": 0,
-        "balance": 7155.38,
+        "balance": 7068.24,
         "balance_threshold": 1000,
-        "rfq_quota": 66,
+        "rfq_quota": 65,
         "rfq_expire": "2027-02-17",
-        "rfq_used_detail": "本月已用 52 条（按业务员：IVA ZHANG 27 条、Mark Zhang 25 条）",
+        "rfq_used_detail": "本月已用 53 条（按业务员：IVA ZHANG 27 条、Mark Zhang 26 条）",
         "status": "normal",
         "rfq_warning": "权益充裕",
         "product_radar": "0 个 (暂无待整改任务)",
         "delivery_type": "webhook",
         "delivery_desc": "Accio 机器人 Webhook 专属群推送",
-        "balance_source": "风险监控 (14:30 轮)",
-        "balance_at": 1798593218441.323,
+        "balance_source": "风险监控 (10:00 轮)",
+        "balance_at": 1798596771358.9348,
         "order_pending_total": 0,
         "order_overdue": 0,
         "order_near_due": 0,
@@ -343,7 +343,7 @@
         "order_nearest_order": null,
         "order_nearest_amount": null,
         "order_nearest_route": null,
-        "order_segment_at": "2026-12-30T00:56:51.472Z",
+        "order_segment_at": "2026-12-30T02:02:37.225Z",
         "order_source": "nova_raw.json(order)",
         "order_truncated": false
       },
@@ -492,9 +492,9 @@
         "breakdown_text": "纠纷 0 ｜ 拒付 0 ｜ 售后 0",
         "terminal_text": "完结 3 / 撤销 1 ｜ 银行已判责 0 ｜ 预警完结 0",
         "items": [],
-        "captured_at": "2026-12-30T01:08:18.037Z",
-        "round": "14:30 轮",
-        "at": 1798592898039.5127
+        "captured_at": "2026-12-30T02:06:34.888Z",
+        "round": "10:00 轮",
+        "at": 1798596394889.7222
       },
       "review": {
         "available": true,
@@ -504,12 +504,12 @@
         "items": [],
         "window_items": [],
         "window_days": 30,
-        "window_start": "2026-11-30 09:08",
+        "window_start": "2026-11-30 10:06",
         "in_window_count": 0,
         "latest_time": "2026-11-06 17:51",
-        "captured_at": "2026-12-30T01:08:53.569Z",
-        "round": "14:30 轮",
-        "at": 1798592933571.0083
+        "captured_at": "2026-12-30T02:06:35.133Z",
+        "round": "10:00 轮",
+        "at": 1798596395134.0693
       }
     }
   },
